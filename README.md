@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml) [![Deploy](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml) [![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)](LICENSE)
 
-**An open-source voice AI sales coach.** Pick a buyer persona, hold the mic button and run the call out loud. The AI buyer answers with its voice, keeps its problems hidden until you ask good questions, and pushes back when you pitch too early. When you hang up you get a weighted rubric score, talk analytics and the three things to fix next.
+**A voice AI sales coach.** Pick a buyer persona, hold the mic button and run the call out loud. The AI buyer answers with its voice, keeps its problems hidden until you ask good questions, and pushes back when you pitch too early. When you hang up you get a weighted rubric score, talk analytics and the three things to fix next.
 
 > **Live demo: https://kevinbenii.github.io/pitchperfect/** (try [a sample scorecard](https://kevinbenii.github.io/pitchperfect/?demo=cfo)) · Stack: JavaScript, React, Vite, Web Speech API, OpenAI-compatible + Anthropic LLM APIs, Vitest, GitHub Actions
 >
@@ -109,8 +109,8 @@ docs/          plan, screenshots
 See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, persona builder, progress over time, server relay for a shared free-tier key.
 
 ## Background
-This builds on my work on GAMA, a voice AI role-play system with LLM personas and a weighted rubric. PitchPerfect is a fresh, open-source codebase that adds an offline mode, swappable providers and a measured evaluation of the scorer.
+This builds on my work on GAMA, a voice AI role-play system with LLM personas and a weighted rubric. PitchPerfect is a fresh codebase that adds an offline mode, swappable providers and a measured evaluation of the scorer.
 
 ## License, privacy and security
-MIT licensed (see [LICENSE](LICENSE)). What happens to your voice, transcript and API key:
+Code © Kevin Beni, all rights reserved (see [LICENSE](LICENSE)); it is public so reviewers can read it. What happens to your voice, transcript and API key:
 [LEGAL.md](LEGAL.md). How to report a security problem: [SECURITY.md](SECURITY.md).

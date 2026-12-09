@@ -2,8 +2,8 @@
   "name": "pitchperfect",
   "private": true,
   "version": "0.1.0",
-  "description": "Open-source voice AI sales coach: practice calls with AI buyer personas, get rubric scores and talk analytics.",
-  "license": "MIT",
+  "description": "Voice AI sales coach: practice calls with AI buyer personas, get rubric scores and talk analytics.",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vite",
