@@ -1,6 +1,6 @@
 # PitchPerfect 🎙️
 
-[![CI](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml) [![Deploy](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml) [![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)](LICENSE) [![Version](https://img.shields.io/github/v/tag/kevinbenii/pitchperfect?label=version)](https://github.com/kevinbenii/pitchperfect/tags)
+[![CI](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml) [![Deploy](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml) [![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)](LICENSE)
 
 **An open-source voice AI sales coach.** Pick a buyer persona, hold the mic button and run the call out loud. The AI buyer answers with its voice, keeps its problems hidden until you ask good questions, and pushes back when you pitch too early. When you hang up you get a weighted rubric score, talk analytics and the three things to fix next.
 
