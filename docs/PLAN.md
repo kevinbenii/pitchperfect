@@ -16,7 +16,7 @@ scoring model behind it. Live demo by **Feb 7, 2027** (recruiting checkpoint).
 ## Milestones to Feb 7
 | Week of | Milestone |
 |---|---|
-| Jan 11 | Push repo, Pages live. Try all three personas on Groq + Gemini free tiers; fix prompt issues |
+| Jan 11 | (Repo + Pages live since Dec 9.) Try all three personas on Groq + Gemini free tiers; fix prompt issues |
 | Jan 18 | Collect 30 real practice calls (some by friends), hand-score blind (eval/HAND_SCORING.md) |
 | Jan 25 | Run heuristic + LLM judge on the hand-scored set; tune on a dev half, report on the test half |
 | Feb 1 | Persona builder (paste a product + buyer description), progress chart across calls, 60-second demo video |

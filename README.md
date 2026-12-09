@@ -2,7 +2,7 @@
 
 **An open-source voice AI sales coach.** Pick a buyer persona, hold the mic button and run the call out loud. The AI buyer answers with its voice, keeps its problems hidden until you ask good questions, and pushes back when you pitch too early. When you hang up you get a weighted rubric score, talk analytics and the three things to fix next.
 
-> Live demo: _coming soon (GitHub Pages)_ · Stack: JavaScript, React, Vite, Web Speech API, OpenAI-compatible + Anthropic LLM APIs, Vitest, GitHub Actions
+> **Live demo: https://kevinbenii.github.io/pitchperfect/** (try [a sample scorecard](https://kevinbenii.github.io/pitchperfect/?demo=cfo)) · Stack: JavaScript, React, Vite, Web Speech API, OpenAI-compatible + Anthropic LLM APIs, Vitest, GitHub Actions
 >
 > Costs nothing to run: the offline mode needs no API key, and the LLM mode works with free tiers (Groq, Gemini) or a local model (Ollama).
 
