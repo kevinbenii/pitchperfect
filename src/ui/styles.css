@@ -117,3 +117,5 @@ body { margin: 0; background: var(--kb-bg); }
   .analytics { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) { .bubble { max-width: 90%; } .pp-hero__cta .kb-btn { flex: 1; } .persona { padding: var(--kb-s4); } }
+.pp-progress { display: grid; gap: var(--kb-s3, 12px); margin-bottom: var(--kb-s4, 16px); }
+.pp-spark { width: 100%; max-width: 360px; height: 72px; color: var(--kb-accent); background: var(--kb-surface-2, #f1f5f9); border-radius: var(--kb-r-sm, 6px); }

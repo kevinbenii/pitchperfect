@@ -19,6 +19,7 @@
 - **Offline mode with no API key**, or bring your own key for Groq, Gemini, OpenRouter, Ollama, OpenAI or Anthropic
 - **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next
 - **Talk analytics**: talk share, questions asked, filler words, pace, longest monologue
+- **Progress tracking:** average, best score, trend and your weakest rubric skill across saved calls, with a score sparkline
 - **Call history and a hand-scoring tool** for building a real validation set
 - **Measured evaluation**: scripted strong vs weak reps and scorer-vs-label agreement, rebuilt with one command
 
@@ -106,7 +107,7 @@ docs/          plan, screenshots
 - Product facts and reference customers in the personas are fictional.
 
 ## Roadmap
-See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, persona builder, progress over time, server relay for a shared free-tier key.
+See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, persona builder, server relay for a shared free-tier key.
 
 ## Background
 This builds on my work on GAMA, a voice AI role-play system with LLM personas and a weighted rubric. PitchPerfect is a fresh codebase that adds an offline mode, swappable providers and a measured evaluation of the scorer.

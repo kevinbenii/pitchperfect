@@ -1,4 +1,5 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
+import { progressSummary, sparkPoints } from '../core/progress.js'
 
 const STEPS = [
   ['Pick a buyer', 'Three personas with real objections, from an easy café owner to a hard-nosed CFO.'],
@@ -64,6 +65,8 @@ export default function Home({ history, onStart, onOpen, onSample }) {
             <p>Your scored calls are saved in this browser only. Finish a call to start tracking your progress.</p>
           </div>
         ) : (
+          <>
+          <Progress history={history} />
           <div className="kb-table-wrap">
             <table className="kb-table">
               <thead><tr><th>When</th><th>Buyer</th><th>Outcome</th><th className="num">Score</th><th><span className="kb-sr">Open</span></th></tr></thead>
@@ -80,8 +83,31 @@ export default function Home({ history, onStart, onOpen, onSample }) {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
+    </div>
+  )
+}
+
+function Progress({ history }) {
+  const p = progressSummary(history)
+  if (!p) return null
+  const trendText = p.trend == null ? 'Do one more call to see a trend' : `${p.trend >= 0 ? '+' : ''}${p.trend} points, latest calls vs your first`
+  return (
+    <div className="pp-progress kb-card kb-card--pad-sm" aria-label="Your progress">
+      <div className="kb-kpis">
+        <div className="kb-kpi"><b className="kb-kpi__value">{p.calls}</b><span className="kb-kpi__label">scored calls</span></div>
+        <div className="kb-kpi"><b className="kb-kpi__value">{p.average}</b><span className="kb-kpi__label">average score / 100</span></div>
+        <div className="kb-kpi"><b className="kb-kpi__value">{p.best}</b><span className="kb-kpi__label">best score</span></div>
+        <div className="kb-kpi"><b className="kb-kpi__value">{p.trend == null ? '—' : `${p.trend >= 0 ? '+' : ''}${p.trend}`}</b><span className="kb-kpi__label">trend</span></div>
+      </div>
+      {p.series.length > 1 && (
+        <svg className="pp-spark" viewBox="0 0 160 40" preserveAspectRatio="none" role="img" aria-label={`Scores over your last ${p.series.length} calls: ${p.series.join(', ')}`}>
+          <polyline points={sparkPoints(p.series)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      )}
+      <p className="muted small">{trendText}.{p.weakest && <> Focus next on <b>{p.weakest.label}</b> (average {p.weakest.avg}/5).</>}</p>
     </div>
   )
 }
