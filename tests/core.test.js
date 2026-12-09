@@ -1,0 +1,160 @@
+import { describe, it, expect, vi } from 'vitest'
+import { PERSONAS, getPersona } from '../src/core/personas.js'
+import { analyze } from '../src/core/analytics.js'
+import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
+import { scoreHeuristic, overallScore, coachingTips, RUBRIC } from '../src/core/rubric.js'
+import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
+import { chat, resolveConfig } from '../src/core/providers.js'
+import { parseJudge, scoreWithJudge } from '../src/core/judge.js'
+import { buyerSystemPrompt } from '../src/core/prompts.js'
+import { newSession, repTurn } from '../src/core/session.js'
+import { simulate } from '../eval/simulate_calls.js'
+import { SCRIPTS } from '../eval/scripts.js'
+import { makeCall } from '../eval/generate_synthetic.js'
+import { spearman, qwk, mae } from '../eval/stats.js'
+
+const T = (...pairs) => ({ turns: pairs.map(([speaker, text]) => ({ speaker, text })) })
+
+describe('text helpers', () => {
+  it('finds questions and tells open from closed', () => {
+    const qs = questions('Thanks. What does your process look like? Do you use Excel?')
+    expect(qs).toHaveLength(2)
+    expect(isOpenQuestion(qs[0])).toBe(true)
+    expect(isOpenQuestion(qs[1])).toBe(false)
+  })
+  it('ignores pleasantries as discovery questions', () => {
+    expect(questions('Hi Priya! How are you?')).toHaveLength(0)
+  })
+  it('counts fillers but not "I would like"', () => {
+    expect(fillerCount('Um, it is like, you know, basically great')).toBe(4)
+    expect(fillerCount('I would like to show you')).toBe(0)
+  })
+})
+
+describe('analytics', () => {
+  it('computes talk ratio, questions and pace', () => {
+    const a = analyze({ turns: [
+      { speaker: 'buyer', text: 'one two three four five six', startMs: 0, endMs: 0 },
+      { speaker: 'rep', text: 'what is your biggest problem today?', startMs: 1000, endMs: 4000 },
+    ] })
+    expect(a.talkRatio).toBeCloseTo(6 / 12)
+    expect(a.openQuestions).toBe(1)
+    expect(a.wpm).toBe(120)
+  })
+  it('skips pace for typed turns', () => {
+    expect(analyze(T(['rep', 'hello there'])).wpm).toBeNull()
+  })
+})
+
+describe('heuristic rubric', () => {
+  it('weights sum to 1 and maps scores to 0-100', () => {
+    expect(RUBRIC.reduce((a, d) => a + d.weight, 0)).toBeCloseTo(1)
+    expect(overallScore({ discovery: 5, listening: 5, value: 5, objections: 5, close: 5 })).toBe(100)
+    expect(overallScore({ discovery: 1, listening: 1, value: 1, objections: 1, close: 1 })).toBe(0)
+  })
+  it('gives no-next-step calls a 1 on close', () => {
+    expect(scoreHeuristic(T(['buyer', 'Hi'], ['rep', 'Thanks for your time.'])).scores.close).toBe(1)
+  })
+  it('rewards acknowledge + clarify + evidence on objections', () => {
+    const good = scoreHeuristic(T(['buyer', "It's too expensive for us, I'm not sure."], ['rep', "That's fair. What budget did you have in mind? Our customers save 12% in 6 months."]))
+    const bad = scoreHeuristic(T(['buyer', "It's too expensive for us, I'm not sure."], ['rep', 'No it is not.']))
+    expect(good.scores.objections).toBeGreaterThan(bad.scores.objections)
+  })
+  it('coaching tips target the weakest dimensions', () => {
+    const tips = coachingTips({ discovery: 1, listening: 5, value: 4, objections: 2, close: 5 })
+    expect(tips.map((t) => t.id)).toEqual(['discovery', 'objections', 'value'])
+  })
+})
+
+describe('offline buyer', () => {
+  it('pushes back on a pitch before discovery', () => {
+    const p = getPersona('cfo')
+    const r = offlineReply(p, createBuyerState(p), 'Our platform is the best AI routing tool, we offer dashboards.')
+    expect(r.reply).toMatch(/haven't asked/)
+  })
+  it('reveals a pain that matches the question', () => {
+    const p = getPersona('it')
+    const r = offlineReply(p, createBuyerState(p), 'Do clinicians ever text patient info on personal phones?')
+    expect(r.state.revealed).toEqual(['shadow'])
+  })
+  it('does not mutate the previous state', () => {
+    const p = getPersona('owner'); const s = createBuyerState(p)
+    offlineReply(p, s, 'How do customers come back today?')
+    expect(s.revealed).toEqual([])
+  })
+  for (const p of PERSONAS) {
+    it(`${p.id}: strong scripted rep books a next step and outscores the weak rep`, async () => {
+      const strong = await simulate(p, SCRIPTS[p.id].strong)
+      const weak = await simulate(p, SCRIPTS[p.id].weak)
+      expect(strong.session.outcome).toBe('won')
+      expect(weak.session.outcome).not.toBe('won')
+      expect(strong.score.overall - weak.score.overall).toBeGreaterThanOrEqual(30)
+    })
+  }
+  it('hangs up on a rep who keeps rambling', async () => {
+    const p = getPersona('cfo')
+    const ramble = 'We offer an amazing platform. '.repeat(30)
+    const { session } = await simulate(p, Array(6).fill(ramble))
+    expect(session.outcome).toBe('lost')
+  })
+})
+
+describe('providers (mocked fetch)', () => {
+  const ok = (body) => vi.fn(async () => ({ ok: true, json: async () => body }))
+  it('calls OpenAI-compatible chat/completions with a bearer key', async () => {
+    const f = ok({ choices: [{ message: { content: ' Hi there ' } }] })
+    const r = await chat({ provider: 'groq', apiKey: 'k' }, [{ role: 'user', content: 'hi' }], { fetchImpl: f })
+    expect(r.text).toBe('Hi there')
+    const [url, init] = f.mock.calls[0]
+    expect(url).toBe('https://api.groq.com/openai/v1/chat/completions')
+    expect(init.headers.authorization).toBe('Bearer k')
+  })
+  it('calls Anthropic messages with system split out', async () => {
+    const f = ok({ content: [{ type: 'text', text: 'Hello' }] })
+    await chat({ provider: 'anthropic', apiKey: 'k' }, [{ role: 'system', content: 'S' }, { role: 'user', content: 'hi' }], { fetchImpl: f })
+    const body = JSON.parse(f.mock.calls[0][1].body)
+    expect(body.system).toBe('S')
+    expect(body.messages).toEqual([{ role: 'user', content: 'hi' }])
+  })
+  it('lets the user override model and base URL', () => {
+    expect(resolveConfig({ provider: 'ollama', model: 'qwen3', baseUrl: '' })).toMatchObject({ model: 'qwen3', baseUrl: 'http://localhost:11434/v1' })
+  })
+  it('refuses to call without a key', async () => {
+    await expect(chat({ provider: 'openai' }, [])).rejects.toThrow(/API key/)
+  })
+  it('LLM session sends rep turns as user and buyer turns as assistant', async () => {
+    const f = ok({ choices: [{ message: { content: 'Go on.' } }] })
+    const p = getPersona('cfo')
+    const s = await repTurn(newSession(p), p, { provider: 'groq', apiKey: 'k' }, { text: 'Hi Marcus' }, { fetchImpl: f })
+    const msgs = JSON.parse(f.mock.calls[0][1].body).messages
+    expect(msgs[0].content).toBe(buyerSystemPrompt(p))
+    expect(msgs.slice(1).map((m) => m.role)).toEqual(['user', 'assistant', 'user'])
+    expect(s.turns.at(-1)).toMatchObject({ speaker: 'buyer', text: 'Go on.' })
+  })
+})
+
+describe('LLM judge', () => {
+  const json = JSON.stringify(Object.fromEntries(RUBRIC.map((d, i) => [d.id, { score: i + 1, evidence: 'e', tip: 't' }])))
+  it('parses JSON even when wrapped in prose', () => {
+    expect(parseJudge(`Here you go:\n${json}\nThanks`).scores).toEqual({ discovery: 1, listening: 2, value: 3, objections: 4, close: 5 })
+  })
+  it('falls back to the heuristic when the judge fails', async () => {
+    const f = vi.fn(async () => ({ ok: false, status: 429, text: async () => 'rate limited' }))
+    const r = await scoreWithJudge({ provider: 'groq', apiKey: 'k' }, T(['buyer', 'hi'], ['rep', 'hello']), getPersona('cfo'), { fetchImpl: f })
+    expect(r.method).toBe('heuristic')
+    expect(r.judgeError).toMatch(/429/)
+  })
+})
+
+describe('evaluation harness', () => {
+  it('synthetic calls are deterministic and labeled 1-5', () => {
+    const a = makeCall(3)
+    expect(Object.values(a.labels).every((v) => v >= 1 && v <= 5)).toBe(true)
+    expect(a.turns.every((t, i) => i === 0 || t.speaker !== a.turns[i - 1].speaker)).toBe(true)
+  })
+  it('stats behave', () => {
+    expect(spearman([1, 2, 3], [10, 20, 30])).toBeCloseTo(1)
+    expect(qwk([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])).toBeCloseTo(1)
+    expect(mae([1, 2], [2, 4])).toBe(1.5)
+  })
+})

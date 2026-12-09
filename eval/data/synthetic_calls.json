@@ -1,0 +1,2243 @@
+[
+  {
+    "id": "synthetic-01",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 4,
+      "listening": 2,
+      "value": 2,
+      "objections": 4,
+      "close": 4
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise helps companies work better and save time. AI route planning and fuel analytics for trucking fleets. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "That's fair. Customers cut fuel spend 8-12% in the first 6 months. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes next Tuesday at 10 am to go deeper? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "I'm not sure yet. Let me check with my team."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-02",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 5,
+      "listening": 4,
+      "value": 2,
+      "objections": 3,
+      "close": 1
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "And how is that affecting the business?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "It adds up. It is a real problem for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "What happens when clinicians need to share patient details quickly?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Clinicians text patient details on personal phones. That showed up as a finding in our last HIPAA audit."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does your team have on its plate right now?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "My team is six people and we're mid-way through an Epic upgrade. Anything new has to be light to roll out."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat helps companies work better and save time. HIPAA-compliant secure messaging for clinical teams. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "SOC 2 Type II and HIPAA compliant, BAA included.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm. We're in the middle of an Epic upgrade. I can't take on a big integration project right now."
+      },
+      {
+        "speaker": "rep",
+        "text": "Single sign-on with Azure AD / Entra ID, Epic integration via FHIR.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Well, thanks for your time today.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, take care."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-03",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 2,
+      "listening": 4,
+      "value": 1,
+      "objections": 1,
+      "close": 4
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you have a loyalty program?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback has dashboards, alerts, integrations, mobile apps and reporting. It has lots of features. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "Everyone says that at first. It's fine.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes next Tuesday at 10 am to go deeper?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "I'm not sure yet. Let me check with my team."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-04",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 2,
+      "listening": 4,
+      "value": 1,
+      "objections": 5,
+      "close": 4
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you track fuel by truck?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise has dashboards, alerts, integrations, mobile apps and reporting. It has lots of features. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "That's a fair concern. What would you need to see to feel comfortable? Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. At $45 a truck that's over $160K a year for us. That's real money in a 4% margin business."
+      },
+      {
+        "speaker": "rep",
+        "text": "Good question. What would you need to see to feel comfortable? Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes next Tuesday at 10 am to go deeper?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "I'm not sure yet. Let me check with my team."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-05",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 3,
+      "listening": 5,
+      "value": 5,
+      "objections": 1,
+      "close": 2
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "You mentioned that our nurses still use pagers and. SOC 2 Type II and HIPAA compliant, BAA included, and Midlands Medical cut paging delays 40%.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "I don't think that's really an issue.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "I'll follow up with some information at some point.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-06",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 5,
+      "listening": 4,
+      "value": 5,
+      "objections": 5,
+      "close": 5
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you get customers to come back today?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "We get a lot of first-timers from the university, but I don't know how many come back. Feels like not many."
+      },
+      {
+        "speaker": "rep",
+        "text": "And how is that affecting the business?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "It adds up. It is a real problem for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "What do you use for rewards right now?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "We do paper punch cards. People lose them and honestly some of my staff stamp them twice."
+      },
+      {
+        "speaker": "rep",
+        "text": "What happens to sales in the summer?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Summers kill us when the students leave. Sales drop maybe 30 percent from May to August."
+      },
+      {
+        "speaker": "rep",
+        "text": "You mentioned that we get a lot of first-timers. Cafes see repeat visits rise 15-20% within 3 months, and Main Street Bagels added $3,100/month in repeat sales. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's a fair concern. What would you need to see to feel comfortable? Cafes see repeat visits rise 15-20% within 3 months, and Main Street Bagels added $3,100/month in repeat sales.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. I don't have time to learn some complicated system. I'm behind the counter half the day."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's a fair concern. What would you need to see to feel comfortable? Works with Square and Clover; setup takes one afternoon, and Main Street Bagels added $3,100/month in repeat sales.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes Thursday at 2 pm with your team to plan a pilot?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, that works. Send the invite."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-07",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 4,
+      "listening": 3,
+      "value": 3,
+      "objections": 2,
+      "close": 3
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "For a business like yours, RouteWise could help with that. AI route planning and fuel analytics for trucking fleets. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise is a great product and aI route planning and fuel analytics for trucking fleets. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Would you be open to a demo sometime? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Maybe. Send me some information first and I'll look at it."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-08",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 3,
+      "listening": 1,
+      "value": 3,
+      "objections": 4,
+      "close": 1
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "For a business like yours, CareChat could help with that. HIPAA-compliant secure messaging for clinical teams. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "I hear you. SOC 2 Type II and HIPAA compliant, BAA included. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. We're in the middle of an Epic upgrade. I can't take on a big integration project right now."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's fair. Single sign-on with Azure AD / Entra ID, Epic integration via FHIR. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "OK, I appreciate you hearing me out. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, take care."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-09",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 1,
+      "listening": 3,
+      "value": 3,
+      "objections": 2,
+      "close": 2
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "For a business like yours, Loopback could help with that. Point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback is a great product and point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "I'll follow up with some information at some point. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-10",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 1,
+      "listening": 2,
+      "value": 1,
+      "objections": 3,
+      "close": 4
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. We've grown a lot this year and the whole team is really excited about where things are heading. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise has dashboards, alerts, integrations, mobile apps and reporting. It has lots of features. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Customers cut fuel spend 8-12% in the first 6 months. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm. At $45 a truck that's over $160K a year for us. That's real money in a 4% margin business."
+      },
+      {
+        "speaker": "rep",
+        "text": "Customers cut fuel spend 8-12% in the first 6 months. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes next Tuesday at 10 am to go deeper? And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "I'm not sure yet. Let me check with my team."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-11",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 2,
+      "listening": 2,
+      "value": 2,
+      "objections": 2,
+      "close": 4
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat helps companies work better and save time. HIPAA-compliant secure messaging for clinical teams. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat is a great product and hIPAA-compliant secure messaging for clinical teams. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes next Tuesday at 10 am to go deeper? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "I'm not sure yet. Let me check with my team."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-12",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 3,
+      "listening": 2,
+      "value": 4,
+      "objections": 3,
+      "close": 2
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you get customers to come back today? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "We get a lot of first-timers from the university, but I don't know how many come back. Feels like not many."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you have a loyalty program? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback would help with that. Cafes see repeat visits rise 15-20% within 3 months. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "Cafes see repeat visits rise 15-20% within 3 months. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm. I don't have time to learn some complicated system. I'm behind the counter half the day."
+      },
+      {
+        "speaker": "rep",
+        "text": "Works with Square and Clover; setup takes one afternoon. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "I'll follow up with some information at some point. We've grown a lot this year and the whole team is really excited about where things are heading. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-13",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 1,
+      "listening": 1,
+      "value": 3,
+      "objections": 3,
+      "close": 3
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "For a business like yours, RouteWise could help with that. AI route planning and fuel analytics for trucking fleets. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Customers cut fuel spend 8-12% in the first 6 months. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Would you be open to a demo sometime? We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Maybe. Send me some information first and I'll look at it."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-14",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 3,
+      "listening": 2,
+      "value": 2,
+      "objections": 5,
+      "close": 5
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers? And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat helps companies work better and save time. HIPAA-compliant secure messaging for clinical teams. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's a fair concern. What would you need to see to feel comfortable? SOC 2 Type II and HIPAA compliant, BAA included, and Midlands Medical cut paging delays 40%. We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. We're in the middle of an Epic upgrade. I can't take on a big integration project right now."
+      },
+      {
+        "speaker": "rep",
+        "text": "Good question. What would you need to see to feel comfortable? Single sign-on with Azure AD / Entra ID, Epic integration via FHIR, and Midlands Medical cut paging delays 40%. We've grown a lot this year and the whole team is really excited about where things are heading. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes Thursday at 2 pm with your team to plan a pilot? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, let's do it. Put it on my calendar."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-15",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 4,
+      "listening": 5,
+      "value": 4,
+      "objections": 4,
+      "close": 2
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you get customers to come back today?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "We get a lot of first-timers from the university, but I don't know how many come back. Feels like not many."
+      },
+      {
+        "speaker": "rep",
+        "text": "What do you use for rewards right now?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "We do paper punch cards. People lose them and honestly some of my staff stamp them twice."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback would help with that. Cafes see repeat visits rise 15-20% within 3 months.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "I hear you. Cafes see repeat visits rise 15-20% within 3 months.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "I'll follow up with some information at some point.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-16",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 5,
+      "listening": 1,
+      "value": 5,
+      "objections": 5,
+      "close": 4
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "Why hasn't that been fixed yet? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "It adds up. It is a real problem for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? And honestly the onboarding team is amazing, everybody who works with them ends up loving them. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you report cost per mile to the board? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Honestly, I can't tell the board our cost per mile by lane. The data lives in three systems that don't talk to each other."
+      },
+      {
+        "speaker": "rep",
+        "text": "You mentioned that fuel is our second-biggest line item. Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "I completely understand. What would you need to see to feel comfortable? Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. At $45 a truck that's over $160K a year for us. That's real money in a 4% margin business."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's a fair concern. What would you need to see to feel comfortable? Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes next Tuesday at 10 am to go deeper? We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "I'm not sure yet. Let me check with my team."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-17",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 2,
+      "listening": 5,
+      "value": 1,
+      "objections": 1,
+      "close": 5
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat has dashboards, alerts, integrations, mobile apps and reporting. It has lots of features.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "No, that won't be a problem, trust me.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes Thursday at 2 pm with your team to plan a pilot?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, let's do it. Put it on my calendar."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-18",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 1,
+      "listening": 4,
+      "value": 2,
+      "objections": 4,
+      "close": 5
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback helps companies work better and save time. Point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's fair. Cafes see repeat visits rise 15-20% within 3 months.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. I don't have time to learn some complicated system. I'm behind the counter half the day."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's fair. Works with Square and Clover; setup takes one afternoon.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes Thursday at 2 pm with your team to plan a pilot?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, let's do it. Put it on my calendar."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-19",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 5,
+      "listening": 3,
+      "value": 5,
+      "objections": 1,
+      "close": 3
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "And how is that affecting the business? We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "It adds up. It is a real problem for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you report cost per mile to the board? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Honestly, I can't tell the board our cost per mile by lane. The data lives in three systems that don't talk to each other."
+      },
+      {
+        "speaker": "rep",
+        "text": "You mentioned that fuel is our second-biggest line item. Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "No, that won't be a problem, trust me. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Would you be open to a demo sometime? And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Maybe. Send me some information first and I'll look at it."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-20",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 5,
+      "listening": 5,
+      "value": 1,
+      "objections": 2,
+      "close": 1
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "And how is that affecting the business?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "It adds up. It is a real problem for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "What happens when clinicians need to share patient details quickly?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Clinicians text patient details on personal phones. That showed up as a finding in our last HIPAA audit."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does your team have on its plate right now?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "My team is six people and we're mid-way through an Epic upgrade. Anything new has to be light to roll out."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat has dashboards, alerts, integrations, mobile apps and reporting. It has lots of features.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat is a great product and hIPAA-compliant secure messaging for clinical teams.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm. We're in the middle of an Epic upgrade. I can't take on a big integration project right now."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat is a great product and hIPAA-compliant secure messaging for clinical teams.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "OK, I appreciate you hearing me out.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, take care."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-21",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 1,
+      "listening": 5,
+      "value": 3,
+      "objections": 2,
+      "close": 3
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback would help with that. Cafes see repeat visits rise 15-20% within 3 months.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback is a great product and point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Would you be open to a demo sometime?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Maybe. Send me some information first and I'll look at it."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-22",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 4,
+      "listening": 3,
+      "value": 1,
+      "objections": 5,
+      "close": 2
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise has dashboards, alerts, integrations, mobile apps and reporting. It has lots of features. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "I completely understand. What would you need to see to feel comfortable? Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. At $45 a truck that's over $160K a year for us. That's real money in a 4% margin business."
+      },
+      {
+        "speaker": "rep",
+        "text": "Good question. What would you need to see to feel comfortable? Customers cut fuel spend 8-12% in the first 6 months, and Low Country Logistics saved $410K in year one. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "I'll follow up with some information at some point. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-23",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 3,
+      "listening": 5,
+      "value": 3,
+      "objections": 3,
+      "close": 5
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "For a business like yours, CareChat could help with that. HIPAA-compliant secure messaging for clinical teams.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "SOC 2 Type II and HIPAA compliant, BAA included.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes Thursday at 2 pm with your team to plan a pilot?",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, that works. Send the invite."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-24",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 3,
+      "listening": 2,
+      "value": 2,
+      "objections": 1,
+      "close": 2
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you get customers to come back today? And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "We get a lot of first-timers from the university, but I don't know how many come back. Feels like not many."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you have a loyalty program? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback helps companies work better and save time. Point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "No, that won't be a problem, trust me. We've grown a lot this year and the whole team is really excited about where things are heading. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm. I don't have time to learn some complicated system. I'm behind the counter half the day."
+      },
+      {
+        "speaker": "rep",
+        "text": "I don't think that's really an issue. We've grown a lot this year and the whole team is really excited about where things are heading. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "I'll follow up with some information at some point. We've grown a lot this year and the whole team is really excited about where things are heading. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-25",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 5,
+      "listening": 1,
+      "value": 4,
+      "objections": 3,
+      "close": 1
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "What has that cost you so far? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "It adds up. It is a real problem for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do you report cost per mile to the board? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Honestly, I can't tell the board our cost per mile by lane. The data lives in three systems that don't talk to each other."
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise would help with that. Customers cut fuel spend 8-12% in the first 6 months. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Customers cut fuel spend 8-12% in the first 6 months. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "OK, I appreciate you hearing me out. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, take care."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-26",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 4,
+      "listening": 3,
+      "value": 5,
+      "objections": 5,
+      "close": 1
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "How do your clinical teams reach physicians today? I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our nurses still use pagers and call-backs. A code team can wait several minutes just to reach the right physician."
+      },
+      {
+        "speaker": "rep",
+        "text": "What happens when clinicians need to share patient details quickly? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Clinicians text patient details on personal phones. That showed up as a finding in our last HIPAA audit."
+      },
+      {
+        "speaker": "rep",
+        "text": "You mentioned that our nurses still use pagers and. SOC 2 Type II and HIPAA compliant, BAA included, and Midlands Medical cut paging delays 40%. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "Good question. What would you need to see to feel comfortable? SOC 2 Type II and HIPAA compliant, BAA included, and Midlands Medical cut paging delays 40%. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. We're in the middle of an Epic upgrade. I can't take on a big integration project right now."
+      },
+      {
+        "speaker": "rep",
+        "text": "Good question. What would you need to see to feel comfortable? Single sign-on with Azure AD / Entra ID, Epic integration via FHIR, and Midlands Medical cut paging delays 40%. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Well, thanks for your time today. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, take care."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-27",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 2,
+      "listening": 3,
+      "value": 3,
+      "objections": 2,
+      "close": 3
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you have a loyalty program? We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "Cafes see repeat visits rise 15-20% within 3 months. Main Street Bagels added $3,100/month in repeat sales. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "Loopback is a great product and point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Would you be open to a demo sometime? We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Maybe. Send me some information first and I'll look at it."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-28",
+    "personaId": "cfo",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 4,
+      "listening": 1,
+      "value": 4,
+      "objections": 1,
+      "close": 3
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Marcus Reed. I've got about ten minutes, so what's this about?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about RouteWise. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "What does fuel spend look like for you this year? Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%."
+      },
+      {
+        "speaker": "rep",
+        "text": "How are your routes planned today? We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls."
+      },
+      {
+        "speaker": "rep",
+        "text": "RouteWise would help with that. Customers cut fuel spend 8-12% in the first 6 months. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?"
+      },
+      {
+        "speaker": "rep",
+        "text": "No, that won't be a problem, trust me. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We've grown a lot this year and the whole team is really excited about where things are heading. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm. At $45 a truck that's over $160K a year for us. That's real money in a 4% margin business."
+      },
+      {
+        "speaker": "rep",
+        "text": "No, that won't be a problem, trust me. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Hmm."
+      },
+      {
+        "speaker": "rep",
+        "text": "Would you be open to a demo sometime? We've grown a lot this year and the whole team is really excited about where things are heading. We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Maybe. Send me some information first and I'll look at it."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-29",
+    "personaId": "it",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 2,
+      "listening": 1,
+      "value": 3,
+      "objections": 4,
+      "close": 5
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "This is Priya. I'm between meetings, what can I do for you?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about CareChat. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "Do you use pagers? We've grown a lot this year and the whole team is really excited about where things are heading. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. And honestly the onboarding team is amazing, everybody who works with them ends up loving them.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, more or less."
+      },
+      {
+        "speaker": "rep",
+        "text": "CareChat would help with that. SOC 2 Type II and HIPAA compliant, BAA included. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. We have a really strong roadmap too, with a lot of new things coming next quarter that I could walk you through. And honestly the onboarding team is amazing, everybody who works with them ends up loving them. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "How do I know your platform is secure enough? A breach would be a disaster for us."
+      },
+      {
+        "speaker": "rep",
+        "text": "I hear you. SOC 2 Type II and HIPAA compliant, BAA included. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. We've grown a lot this year and the whole team is really excited about where things are heading. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "Can we book 30 minutes Thursday at 2 pm with your team to plan a pilot? We've grown a lot this year and the whole team is really excited about where things are heading. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years. I always tell people we are more of a partner than a vendor, and that is something we take a lot of pride in.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Yes, that works. Send the invite."
+      }
+    ]
+  },
+  {
+    "id": "synthetic-30",
+    "personaId": "owner",
+    "source": "synthetic",
+    "labels": {
+      "discovery": 1,
+      "listening": 4,
+      "value": 3,
+      "objections": 4,
+      "close": 1
+    },
+    "turns": [
+      {
+        "speaker": "buyer",
+        "text": "Hey, this is Tony at Bean There! What's up?"
+      },
+      {
+        "speaker": "rep",
+        "text": "Hi, thanks for taking my call. I'm calling about Loopback.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, go ahead."
+      },
+      {
+        "speaker": "rep",
+        "text": "For a business like yours, Loopback could help with that. Point-of-sale add-on with a digital loyalty program and automated texts to lapsed customers. Our founders actually came out of this industry, so they built it based on what they saw on the ground for years.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Seventy-nine bucks a month times three shops adds up. Money's tight."
+      },
+      {
+        "speaker": "rep",
+        "text": "That's fair. Cafes see repeat visits rise 15-20% within 3 months.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps. I don't have time to learn some complicated system. I'm behind the counter half the day."
+      },
+      {
+        "speaker": "rep",
+        "text": "I hear you. Works with Square and Clover; setup takes one afternoon.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "OK, that helps."
+      },
+      {
+        "speaker": "rep",
+        "text": "OK, I appreciate you hearing me out.",
+        "typed": true
+      },
+      {
+        "speaker": "buyer",
+        "text": "Sure, take care."
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "file": "eval/data/synthetic_calls.json",
+  "n": 30,
+  "generatedAt": "2026-12-09T00:44:50.044Z",
+  "heuristic": {
+    "dims": {
+      "discovery": {
+        "spearman": 0.899,
+        "qwk": 0.877,
+        "mae": 0.4,
+        "exact": 0.67,
+        "within1": 0.93,
+        "baselineMae": 1.2
+      },
+      "listening": {
+        "spearman": 0.922,
+        "qwk": 0.76,
+        "mae": 0.83,
+        "exact": 0.27,
+        "within1": 0.9,
+        "baselineMae": 1.2
+      },
+      "value": {
+        "spearman": 0.391,
+        "qwk": 0.396,
+        "mae": 1.03,
+        "exact": 0.3,
+        "within1": 0.73,
+        "baselineMae": 1.07
+      },
+      "objections": {
+        "spearman": 0.917,
+        "qwk": 0.895,
+        "mae": 0.4,
+        "exact": 0.6,
+        "within1": 1,
+        "baselineMae": 1.2
+      },
+      "close": {
+        "spearman": 0.777,
+        "qwk": 0.783,
+        "mae": 0.73,
+        "exact": 0.37,
+        "within1": 0.93,
+        "baselineMae": 1.2
+      }
+    },
+    "overall": {
+      "pearson": 0.846,
+      "spearman": 0.86,
+      "mae": 10.6
+    },
+    "msPerCall": 0.58
+  }
+}

@@ -1,0 +1,100 @@
+# PitchPerfect 🎙️
+
+**An open-source voice AI sales coach.** Pick a buyer persona, hold the mic button and run the call out loud. The AI buyer answers with its voice, keeps its problems hidden until you ask good questions, and pushes back when you pitch too early. When you hang up you get a weighted rubric score, talk analytics and the three things to fix next.
+
+> Live demo: _coming soon (GitHub Pages)_ · Stack: JavaScript, React, Vite, Web Speech API, OpenAI-compatible + Anthropic LLM APIs, Vitest, GitHub Actions
+>
+> Costs nothing to run: the offline mode needs no API key, and the LLM mode works with free tiers (Groq, Gemini) or a local model (Ollama).
+
+![scorecard](docs/screenshot.png)
+
+## Results (v0.1)
+
+**Does the coach tell good calls from bad ones?** Scripted reps played against the offline buyer (`npm run simulate`):
+
+| Persona | Strong rep | Weak rep |
+|---|---|---|
+| Marcus Reed, CFO (hard) | **86**/100, next step booked | 28/100, no next step |
+| Priya Shah, IT director (medium) | **93**/100, next step booked | 27/100, no next step |
+| Tony Alvarez, cafe owner (easy) | **86**/100, next step booked | 29/100, no next step |
+
+Strong reps averaged **88 vs 28** and booked the next step in 3 of 3 calls; weak reps booked 0 of 3.
+
+**Does the scorer agree with labels?** 30 labeled synthetic calls (`npm run eval`). Each call is built from intended behavior levels 1-5 per dimension, following the rubric anchors, with varied phrasing:
+
+| Dimension (weight) | Spearman | Quadratic-weighted kappa | MAE (1-5 scale) | Always-3 baseline MAE | Within ±1 |
+|---|---|---|---|---|---|
+| Discovery (25%) | 0.90 | 0.88 | **0.40** | 1.20 | 93% |
+| Listening & talk ratio (15%) | 0.92 | 0.76 | **0.83** | 1.20 | 90% |
+| Value articulation (20%) | 0.39 | 0.40 | 1.03 | 1.07 | 73% |
+| Objection handling (25%) | 0.92 | 0.90 | **0.40** | 1.20 | 100% |
+| Next step / close (15%) | 0.78 | 0.78 | **0.73** | 1.20 | 93% |
+| **Overall 0-100 score** | Pearson **0.85** | | 10.6 points | | |
+
+Scoring takes about 0.6 ms per call offline. 25 Vitest tests run in CI, including mocked-fetch tests of every provider and of the browser LLM path.
+
+**Honest read of the numbers.**
+- These labels are synthetic, and I wrote both the generator and the scorer, so this is a sanity check, not validation. The real test is 30 real practice calls scored blind by a person ([eval/HAND_SCORING.md](eval/HAND_SCORING.md)). That's the next milestone, and the app has a built-in hand-scoring tool for it.
+- **Value articulation is the weak spot (0.39).** Keyword overlap can't tell whether a benefit is tied to *this* buyer's problem ("that would help with that"). That's exactly what the LLM judge is for, and the hand-scored set will show whether it actually does better.
+- Listening ranks calls well (0.92) but is often one level off (27% exact). Its talk-ratio thresholds still need calibrating on real calls.
+
+## How it works
+
+```
+mic ──► push-to-talk speech-to-text (browser Web Speech API, or Whisper via Groq/OpenAI)
+            │
+            ▼
+   rep turn ──► buyer engine ──────────────────────────────► buyer reply ──► speech synthesis
+                 ├─ offline: rule-based state machine (pains revealed by discovery,
+                 │   objections raised on pitch, patience meter, next-step rule)
+                 └─ LLM: persona system prompt → any provider (one chat() interface)
+            │
+   hang up ─► analytics (talk share, questions, fillers, pace, longest turn)
+            ─► rubric score: LLM judge (JSON, strict parse) ── falls back to ──► heuristic scorer
+            ─► scorecard, coaching tips, history, hand-scoring → eval harness
+```
+
+**Buyer personas** (`src/core/personas.js`) are full scenarios: who the buyer is, the product the rep is selling (with facts to use), three hidden pains with the topics that unlock them, two or three objections with what it takes to resolve them, and the rule for agreeing to a next step. The offline engine and the LLM prompt use the same data, so both modes play the same character.
+
+**Rubric** (`src/core/rubric.js`): Discovery 25%, Listening 15%, Value 20%, Objection handling 25%, Next step 15%, each 1-5 with written anchors. The heuristic scorer is transparent: every score comes with the evidence it used (for example, "3 objections; average reply quality 3.7/5 (acknowledge, clarify, evidence)").
+
+**Swappable LLM providers** (`src/core/providers.js`): Groq, Google Gemini, OpenRouter, Ollama, OpenAI and Anthropic, through one `chat(config, messages)` function. Model and base URL can be overridden, so any OpenAI-compatible endpoint works. Keys are stored only in the user's browser.
+
+## Run it
+
+```bash
+npm install
+npm run dev          # http://localhost:5173  (Chrome or Edge for browser speech recognition)
+npm test             # Vitest
+npm run simulate     # strong vs weak scripted reps → reports/simulations.json
+npm run eval         # scorer agreement on labeled calls → reports/eval.json
+# LLM judge on the same calls (free Groq key from console.groq.com):
+PP_PROVIDER=groq PP_API_KEY=... npm run eval
+```
+
+Deep links: `?call=cfo|it|owner` opens a call, `?demo=cfo|it|owner` opens a sample scorecard.
+
+## Project layout
+
+```
+src/core/      personas, offline buyer, providers, prompts, analytics, rubric, LLM judge, session
+src/ui/        React app: home, call screen (push-to-talk), scorecard, settings, speech hooks
+eval/          scripted reps, synthetic call generator, eval runner + stats, hand-scoring protocol
+tests/         Vitest suite
+reports/       simulations.json, eval.json (generated)
+docs/          plan, screenshots
+```
+
+## Limitations
+- Browser speech recognition works in Chrome and Edge, not Firefox. Typing always works, and Whisper mode works anywhere with a key.
+- Calling an LLM provider directly from the browser exposes the user's own key to their own browser only. A shared public key would need a small server relay (planned).
+- The offline buyer is a rule-based state machine. It's good for practicing structure, not for natural conversation.
+- Product facts and reference customers in the personas are fictional.
+
+## Roadmap
+See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, persona builder, progress over time, server relay for a shared free-tier key.
+
+## Background
+This builds on my work on GAMA, a voice AI role-play system with LLM personas and a weighted rubric. PitchPerfect is a fresh, open-source codebase that adds an offline mode, swappable providers and a measured evaluation of the scorer.
+
+MIT licensed.
