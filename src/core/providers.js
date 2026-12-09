@@ -12,6 +12,23 @@ export const PROVIDERS = {
   anthropic: { label: 'Anthropic Claude', kind: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', model: 'claude-haiku-5-5', needsKey: true },
 }
 
+// Where an API key may be sent. A custom base URL must be https, except a model running on
+// this computer (Ollama, LM Studio). This stops a typo or a pasted link from sending the
+// key in clear text. The site's Content-Security-Policy (vite.config.js) additionally limits
+// requests to the providers listed above plus localhost.
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
+export function validateBaseUrl(url) {
+  let u
+  try { u = new URL(url) } catch { throw new Error(`Base URL is not a valid URL: ${String(url).slice(0, 80)}`) }
+  if (u.username || u.password) throw new Error('Base URL must not contain a username or password')
+  if (u.protocol === 'https:') return u.href.replace(/\/$/, '')
+  if (u.protocol === 'http:' && LOCAL_HOSTS.has(u.hostname)) return u.href.replace(/\/$/, '')
+  throw new Error('Base URL must use https (plain http is allowed only for localhost)')
+}
+
+// Hosts the site may call, used to build the Content-Security-Policy connect-src.
+export const PROVIDER_ORIGINS = [...new Set(Object.values(PROVIDERS).filter((p) => p.baseUrl).map((p) => new URL(p.baseUrl).origin))]
+
 export function resolveConfig(cfg = {}) {
   const base = PROVIDERS[cfg.provider] ?? PROVIDERS.offline
   return { provider: cfg.provider in PROVIDERS ? cfg.provider : 'offline', ...base, ...stripEmpty(cfg) }
@@ -23,6 +40,7 @@ export async function chat(cfg, messages, { temperature = 0.7, maxTokens = 400, 
   const c = resolveConfig(cfg)
   if (c.kind === 'offline') throw new Error('The offline provider does not call an LLM')
   if (c.needsKey && !c.apiKey) throw new Error(`${c.label} needs an API key`)
+  c.baseUrl = validateBaseUrl(c.baseUrl)
   const started = Date.now()
   let res, text
   if (c.kind === 'anthropic') {
@@ -61,6 +79,7 @@ async function readJson(res, c) {
 export async function transcribe(cfg, blob, { fetchImpl = globalThis.fetch, model = 'whisper-large-v3-turbo' } = {}) {
   const c = resolveConfig(cfg)
   if (c.kind !== 'openai' || !c.apiKey) throw new Error('Whisper transcription needs an OpenAI-compatible provider with a key')
+  c.baseUrl = validateBaseUrl(c.baseUrl)
   const form = new FormData()
   form.append('file', blob, 'turn.webm')
   form.append('model', c.provider === 'openai' ? 'whisper-1' : model)

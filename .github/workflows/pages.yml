@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm }
       - run: npm ci && npm run build
+      - run: node scripts/check_dist_security.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

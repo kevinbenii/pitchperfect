@@ -57,7 +57,7 @@ export default function App() {
         {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>
       {showSettings && <Settings settings={settings} onChange={updateSettings} onClose={() => setShowSettings(false)} />}
-      <footer>Open source (MIT). Runs in your browser; API keys never leave it except to call the provider you choose. <a href="https://github.com/kevinbenii/pitchperfect">GitHub</a></footer>
+      <footer>Runs in your browser; API keys never leave it except to call the provider you choose. Practice tool: AI feedback can be wrong. <a href="https://github.com/kevinbenii/pitchperfect/blob/main/LEGAL.md">Privacy &amp; terms</a> · <a href="https://github.com/kevinbenii/pitchperfect">GitHub</a></footer>
     </div>
   )
 }
