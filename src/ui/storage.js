@@ -2,12 +2,35 @@ const KEY_SETTINGS = 'pp.settings.v1'
 const KEY_HISTORY = 'pp.history.v1'
 const KEY_LABELS = 'pp.handScores.v1'
 
-export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true }
-const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
-const write = (k, v) => localStorage.setItem(k, JSON.stringify(v))
+const KEY_APIKEY = 'pp.apiKey.v1'
 
-export const loadSettings = () => ({ ...DEFAULT_SETTINGS, ...read(KEY_SETTINGS, {}) })
-export const saveSettings = (s) => write(KEY_SETTINGS, s)
+export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true }
+const read = (k, d, store = localStorage) => { try { return JSON.parse(store.getItem(k)) ?? d } catch { return d } }
+const write = (k, v, store = localStorage) => store.setItem(k, JSON.stringify(v))
+
+// The API key is kept apart from the other settings. By default it lives in sessionStorage,
+// so it is gone when the tab closes. Only if the user ticks "remember" does it go to
+// localStorage. It is never sent anywhere except the provider the user picked.
+export function loadSettings() {
+  const saved = read(KEY_SETTINGS, {})
+  const { apiKey: legacyKey, ...rest } = saved
+  const s = { ...DEFAULT_SETTINGS, ...rest }
+  if (legacyKey) { // settings saved before this change kept the key in localStorage: keep honouring that choice
+    s.rememberKey = true
+    write(KEY_SETTINGS, { ...rest, rememberKey: true })
+    localStorage.setItem(KEY_APIKEY, legacyKey)
+  }
+  s.apiKey = (s.rememberKey ? localStorage.getItem(KEY_APIKEY) : sessionStorage.getItem(KEY_APIKEY)) ?? ''
+  return s
+}
+
+export function saveSettings(settings) {
+  const { apiKey = '', ...rest } = settings
+  write(KEY_SETTINGS, rest)
+  localStorage.removeItem(KEY_APIKEY)
+  sessionStorage.removeItem(KEY_APIKEY)
+  if (apiKey) (settings.rememberKey ? localStorage : sessionStorage).setItem(KEY_APIKEY, apiKey)
+}
 export const loadHistory = () => read(KEY_HISTORY, [])
 export const saveCall = (call) => write(KEY_HISTORY, [call, ...loadHistory().filter((c) => c.id !== call.id)].slice(0, 50))
 export const loadHandScores = () => read(KEY_LABELS, [])

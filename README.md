@@ -97,4 +97,6 @@ See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, persona build
 ## Background
 This builds on my work on GAMA, a voice AI role-play system with LLM personas and a weighted rubric. PitchPerfect is a fresh, open-source codebase that adds an offline mode, swappable providers and a measured evaluation of the scorer.
 
-MIT licensed.
+## License, privacy and security
+MIT licensed (see [LICENSE](LICENSE)). What happens to your voice, transcript and API key:
+[LEGAL.md](LEGAL.md). How to report a security problem: [SECURITY.md](SECURITY.md).

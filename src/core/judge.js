@@ -3,6 +3,9 @@ import { chat } from './providers.js'
 import { judgePrompt } from './prompts.js'
 import { RUBRIC, overallScore, scoreHeuristic } from './rubric.js'
 
+// Model output is untrusted: keep only short plain strings.
+const cleanText = (v) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 400)
+
 export function parseJudge(text) {
   const m = text.match(/\{[\s\S]*\}/)
   if (!m) throw new Error('Judge returned no JSON')
@@ -13,8 +16,8 @@ export function parseJudge(text) {
     const s = Number(typeof v === 'object' ? v?.score : v)
     if (!Number.isFinite(s)) throw new Error(`Judge JSON missing ${d.id}`)
     scores[d.id] = Math.max(1, Math.min(5, Math.round(s)))
-    evidence[d.id] = v?.evidence ?? ''
-    tips[d.id] = v?.tip ?? ''
+    evidence[d.id] = cleanText(v?.evidence)
+    tips[d.id] = cleanText(v?.tip)
   }
   return { scores, evidence, tips }
 }

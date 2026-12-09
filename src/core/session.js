@@ -17,7 +17,12 @@ export function newSession(persona, cfg = { provider: 'offline' }) {
 
 const END_HINTS = /\b(have to (go|jump|run)|send me an email|goodbye|bye now|i'll let you go)\b/i
 
+// Long inputs cost money on a paid provider and make prompt injection easier. A real
+// spoken turn is rarely over 300 words, so cap each one.
+export const MAX_TURN_CHARS = 2000
+
 export async function repTurn(session, persona, cfg, repTurnObj, opts = {}) {
+  repTurnObj = { ...repTurnObj, text: String(repTurnObj.text ?? '').slice(0, MAX_TURN_CHARS) }
   const s = { ...session, turns: [...session.turns, { speaker: 'rep', ...repTurnObj }] }
   let reply, meta = {}
   if (!cfg || cfg.provider === 'offline') {
