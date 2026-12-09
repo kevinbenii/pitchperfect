@@ -8,6 +8,7 @@ import Home from './Home.jsx'
 import Call from './Call.jsx'
 import Scorecard from './Scorecard.jsx'
 import Settings from './Settings.jsx'
+import { KbHeader, KbFooter } from './kb/KbChrome.jsx'
 
 // Plays a scripted strong rep against the offline buyer: used for the "sample scorecard" button.
 export async function sampleCall(personaId = 'cfo') {
@@ -42,22 +43,26 @@ export default function App() {
   const updateSettings = (s) => { setSettings(s); saveSettings(s) }
   const finish = (call) => { if (!call.sample) { saveCall(call); setHistory(loadHistory()) } setView({ name: 'score', call }) }
 
+  const providerLabel = settings.provider === 'offline' ? 'Offline mode' : `${settings.provider}${settings.model ? ` · ${settings.model}` : ''}`
+
   return (
-    <div className="app">
-      <header>
-        <button className="brand" onClick={() => setView({ name: 'home' })}>🎙️ PitchPerfect</button>
-        <span className="tag">voice AI sales coach</span>
-        <span className="spacer" />
-        <span className="provider-pill" title="LLM provider">{settings.provider === 'offline' ? 'Offline mode' : `${settings.provider}${settings.model ? ` · ${settings.model}` : ''}`}</span>
-        <button className="ghost" onClick={() => setShowSettings(true)}>Settings</button>
-      </header>
-      <main>
+    <div className="kb kb-root app" data-kb-project="pitchperfect">
+      <a className="kb-skip" href="#main">Skip to content</a>
+      <KbHeader project="pitchperfect">
+        <span className="kb-chip" title="LLM provider">{providerLabel}</span>
+        <button onClick={() => setShowSettings(true)} aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 5h8M15 5h2M3 10h3M10 10h7M3 15h9M16 15h1" /><circle cx="13" cy="5" r="2" /><circle cx="8" cy="10" r="2" /><circle cx="14" cy="15" r="2" /></svg>
+          <span className="kb-nav__label">Settings</span>
+        </button>
+      </KbHeader>
+      <main id="main" className="pp-main">
         {view.name === 'home' && <Home history={history} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
         {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>
       {showSettings && <Settings settings={settings} onChange={updateSettings} onClose={() => setShowSettings(false)} />}
-      <footer>Runs in your browser; API keys never leave it except to call the provider you choose. Practice tool: AI feedback can be wrong. <a href="https://github.com/kevinbenii/pitchperfect/blob/main/LEGAL.md">Privacy &amp; terms</a> · <a href="https://github.com/kevinbenii/pitchperfect">GitHub</a></footer>
+      <KbFooter project="pitchperfect" legalHref="https://github.com/kevinbenii/pitchperfect/blob/main/LEGAL.md"
+        note="Runs in your browser; API keys never leave it except to call the provider you choose. Practice tool: AI feedback can be wrong." />
     </div>
   )
 }

@@ -1,5 +1,7 @@
 # PitchPerfect 🎙️
 
+[![CI](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/ci.yml) [![Deploy](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml/badge.svg)](https://github.com/kevinbenii/pitchperfect/actions/workflows/pages.yml) [![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)](LICENSE)
+
 **A voice AI sales coach.** Pick a buyer persona, hold the mic button and run the call out loud. The AI buyer answers with its voice, keeps its problems hidden until you ask good questions, and pushes back when you pitch too early. When you hang up you get a weighted rubric score, talk analytics and the three things to fix next.
 
 > **Live demo: https://kevinbenii.github.io/pitchperfect/** (try [a sample scorecard](https://kevinbenii.github.io/pitchperfect/?demo=cfo)) · Stack: JavaScript, React, Vite, Web Speech API, OpenAI-compatible + Anthropic LLM APIs, Vitest, GitHub Actions
@@ -7,6 +9,18 @@
 > Costs nothing to run: the offline mode needs no API key, and the LLM mode works with free tiers (Groq, Gemini) or a local model (Ollama).
 
 ![scorecard](docs/screenshot.png)
+
+**Contents:** [Features](#features) · [Results (v0.1)](#results-v01) · [How it works](#how-it-works) · [Run it](#run-it) · [Project layout](#project-layout) · [Limitations](#limitations) · [Roadmap](#roadmap) · [Background](#background) · [License, privacy and security](#license-privacy-and-security)
+
+## Features
+
+- **Three buyer personas** (CFO, IT director, cafe owner) with hidden pains, real objections and a rule for when they agree to a next step
+- **Push-to-talk voice calls**: speech-to-text in, spoken buyer replies out; typing always works too
+- **Offline mode with no API key**, or bring your own key for Groq, Gemini, OpenRouter, Ollama, OpenAI or Anthropic
+- **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next
+- **Talk analytics**: talk share, questions asked, filler words, pace, longest monologue
+- **Call history and a hand-scoring tool** for building a real validation set
+- **Measured evaluation**: scripted strong vs weak reps and scorer-vs-label agreement, rebuilt with one command
 
 ## Results (v0.1)
 

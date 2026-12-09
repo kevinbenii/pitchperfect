@@ -32,7 +32,8 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
   const ptt = usePushToTalk({ mode: sttMode, onFinal: (t, ms) => send(t, { durationMs: ms }), transcribeBlob: (b) => transcribe(settings, b) })
 
   useEffect(() => { if (settings.tts) speak(persona.opener, persona.voice); return stopSpeaking }, [])
-  useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth' }) }, [session.turns.length, ptt.interim])
+  // Scroll only the transcript pane, never the whole page (keeps the header and brief in view on phones)
+  useEffect(() => { const box = bottom.current?.parentElement; if (box) box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }) }, [session.turns.length, ptt.interim])
   useEffect(() => {
     if (sttMode === 'typing') return
     const down = (e) => { if (e.code === 'Space' && e.target.tagName !== 'INPUT' && !e.repeat) { e.preventDefault(); ptt.start() } }
@@ -52,7 +53,7 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
   const offline = settings.provider === 'offline'
 
   return (
-    <div className="call">
+    <div className="call kb-container kb-container--wide">
       <aside className="brief">
         <h3>Call brief</h3>
         <p><b>{persona.name}</b>, {persona.title}<br /><span className="muted">{persona.company}</span></p>
@@ -64,7 +65,8 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
         <p>Uncover their problems, handle objections, and book a specific next step.</p>
       </aside>
       <section className="convo">
-        <div className="turns">
+        <div className="convo-head"><div className="avatar sm" aria-hidden="true">{persona.name.split(' ').map((x) => x[0]).join('')}</div><div><b>{persona.name}</b><div className="muted small">{persona.title} · {session.ended ? 'call ended' : 'on the line'}</div></div><span className={`live-dot ${session.ended ? 'off' : ''}`} aria-hidden="true" /></div>
+        <div className="turns" aria-live="polite">
           {session.turns.map((t, i) => (
             <div key={i} className={`bubble ${t.speaker}`}>
               <div className="who">{t.speaker === 'rep' ? 'You' : persona.name}</div>
@@ -72,11 +74,11 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
             </div>
           ))}
           {ptt.interim && <div className="bubble rep interim"><div className="who">You (listening…)</div>{ptt.interim}</div>}
-          {busy && <div className="bubble buyer typing"><div className="who">{persona.name}</div>…</div>}
+          {busy && <div className="bubble buyer typing" aria-label={`${persona.name} is replying`}><div className="who">{persona.name}</div><span className="dots"><i /><i /><i /></span></div>}
           {session.ended && <div className={`ended ${session.outcome}`}>{session.outcome === 'won' ? '✅ The buyer agreed to a next step.' : '❌ The buyer ended the call.'} Hang up to see your score.</div>}
           <div ref={bottom} />
         </div>
-        {error && <div className="error">{error}</div>}
+        {error && <div className="kb-callout kb-callout--bad call-error" role="alert">{error}</div>}
         <div className="controls">
           {sttMode !== 'typing' && (
             <button className={`mic ${ptt.listening ? 'on' : ''}`} disabled={busy || session.ended}
@@ -86,12 +88,12 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
             </button>
           )}
           <form onSubmit={(e) => { e.preventDefault(); send(draft, { typed: true }); setDraft('') }}>
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={sttMode === 'typing' ? 'Type what you would say…' : '…or type instead'} disabled={busy || session.ended} />
-            <button type="submit" disabled={busy || session.ended || !draft.trim()}>Send</button>
+            <input className="kb-input" aria-label="Your reply" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={sttMode === 'typing' ? 'Type what you would say…' : '…or type instead'} disabled={busy || session.ended} />
+            <button className="kb-btn kb-btn--primary" type="submit" disabled={busy || session.ended || !draft.trim()}>Send</button>
           </form>
           <div className="row">
-            <button className="danger" onClick={hangUp} disabled={scoring || session.turns.length < 3}>{scoring ? 'Scoring…' : 'Hang up & score'}</button>
-            <button className="ghost" onClick={() => { stopSpeaking(); onCancel() }}>Cancel</button>
+            <button className="kb-btn hangup" onClick={hangUp} disabled={scoring || session.turns.length < 3}>{scoring ? <><span className="kb-spinner" /> Scoring…</> : 'Hang up & score'}</button>
+            <button className="kb-btn kb-btn--ghost" onClick={() => { stopSpeaking(); onCancel() }}>Cancel</button>
           </div>
         </div>
       </section>
