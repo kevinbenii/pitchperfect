@@ -15,20 +15,22 @@ export default function Scorecard({ call, onHome, onRetry }) {
   const handDone = RUBRIC.every((d) => hand[d.id])
 
   return (
-    <div className="score">
+    <div className="score kb-container">
       <section className="score-top">
-        <div className={`big grade-${grade(score.overall)}`}>
-          <div className="num">{score.overall}</div>
-          <div className="of">/100 · {grade(score.overall)}</div>
-        </div>
-        <div>
-          <h2>Call with {p.name} <span className="muted">({p.title}, {p.product.name})</span></h2>
-          <div className={`outcome ${call.outcome ?? 'open'}`}>{call.outcome === 'won' ? '✅ Next step booked' : call.outcome === 'lost' ? '❌ Buyer hung up' : '… No next step yet'}</div>
+        <ScoreRing value={score.overall} letter={grade(score.overall)} />
+        <div className="score-meta">
+          <span className="kb-eyebrow">Scorecard</span>
+          <h1 className="score-title">Call with {p.name}</h1>
+          <div className="muted">{p.title} · selling {p.product.name}</div>
+          <div className="score-badges">
+            {call.outcome === 'won' ? <span className="kb-pill kb-pill--good">✓ Next step booked</span> : call.outcome === 'lost' ? <span className="kb-pill kb-pill--bad">Buyer hung up</span> : <span className="kb-pill kb-pill--neutral">No next step yet</span>}
+            {call.sample && <span className="kb-pill">Sample call</span>}
+          </div>
           <div className="muted small">Scored by {score.method === 'heuristic' ? 'the built-in heuristic rubric (offline)' : `LLM judge (${score.method.slice(4)})`}{score.judgeError ? ` · LLM judge failed (${score.judgeError}), heuristic used` : ''}{call.sample ? ' · sample call played by a scripted rep' : ''}</div>
           <div className="row">
-            <button onClick={onRetry}>Try again</button>
-            <button className="ghost" onClick={() => download(`${call.id}.json`, call)}>Download transcript</button>
-            <button className="ghost" onClick={onHome}>Home</button>
+            <button className="kb-btn kb-btn--primary" onClick={onRetry}>Try again</button>
+            <button className="kb-btn kb-btn--secondary" onClick={() => download(`${call.id}.json`, call)}>Download transcript</button>
+            <button className="kb-btn kb-btn--ghost" onClick={onHome}>All buyers</button>
           </div>
         </div>
       </section>
@@ -70,12 +72,12 @@ export default function Scorecard({ call, onHome, onRetry }) {
           {RUBRIC.map((d) => (
             <div key={d.id} className="hand-row">
               <span>{d.label}</span>
-              {[1, 2, 3, 4, 5].map((n) => <button key={n} className={`pill ${hand[d.id] === n ? 'on' : ''}`} onClick={() => { setHand({ ...hand, [d.id]: n }); setSaved(false) }}>{n}</button>)}
+              {[1, 2, 3, 4, 5].map((n) => <button key={n} className={`pill ${hand[d.id] === n ? 'on' : ''}`} aria-pressed={hand[d.id] === n} aria-label={`${d.label} ${n}`} onClick={() => { setHand({ ...hand, [d.id]: n }); setSaved(false) }}>{n}</button>)}
             </div>
           ))}
           <div className="row">
-            <button disabled={!handDone} onClick={() => { saveHandScore({ id: call.id, personaId: call.personaId, source: 'hand', labels: hand, turns: call.turns }); setSaved(true) }}>{saved ? 'Saved ✓' : 'Save score'}</button>
-            <button className="ghost" onClick={() => download('hand_scored_calls.json', loadHandScores())}>Export all ({loadHandScores().length})</button>
+            <button className="kb-btn kb-btn--primary" disabled={!handDone} onClick={() => { saveHandScore({ id: call.id, personaId: call.personaId, source: 'hand', labels: hand, turns: call.turns }); setSaved(true) }}>{saved ? 'Saved ✓' : 'Save score'}</button>
+            <button className="kb-btn kb-btn--secondary" onClick={() => download('hand_scored_calls.json', loadHandScores())}>Export all ({loadHandScores().length})</button>
           </div>
         </div>
       </section>
@@ -84,3 +86,17 @@ export default function Scorecard({ call, onHome, onRetry }) {
 }
 
 const Tile = ({ label, v, sub }) => <div className="tile"><div className="muted small">{label}</div><div className="v">{v}</div>{sub && <div className="muted small">{sub}</div>}</div>
+
+function ScoreRing({ value, letter }) {
+  const r = 52, c = 2 * Math.PI * r
+  const tone = value >= 70 ? 'good' : value >= 55 ? 'mid' : 'low'
+  return (
+    <div className={`ring ring--${tone}`} role="img" aria-label={`Overall score ${value} out of 100, grade ${letter}`}>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r={r} className="ring__track" />
+        <circle cx="60" cy="60" r={r} className="ring__value" strokeDasharray={`${(value / 100) * c} ${c}`} transform="rotate(-90 60 60)" />
+      </svg>
+      <div className="ring__label"><b>{value}</b><span>/100 · {letter}</span></div>
+    </div>
+  )
+}

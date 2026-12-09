@@ -28,4 +28,5 @@ See `LICENSE`.
 ## Third-party software
 React and React DOM (MIT), Vite (MIT), Vitest (MIT), @vitejs/plugin-react (MIT). Production
 dependencies are all MIT. No model weights are bundled; models run at the provider you choose.
+Inter typeface (SIL Open Font License 1.1, self-hosted; license text in `src/ui/kb/fonts/OFL-Inter.txt`). GitHub mark from Octicons (MIT).
 
