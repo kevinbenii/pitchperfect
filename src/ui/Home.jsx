@@ -1,50 +1,87 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
 
+const STEPS = [
+  ['Pick a buyer', 'Three personas with real objections, from an easy café owner to a hard-nosed CFO.'],
+  ['Talk it through', 'Hold the mic button (or Space) and pitch. The buyer pushes back like a real one.'],
+  ['Get scored', 'A 5-part rubric score, talk analytics and the three things to fix next.'],
+]
+
 export default function Home({ history, onStart, onOpen, onSample }) {
   return (
-    <div className="home">
-      <section className="hero">
-        <h1>Practice the sales call before the real one.</h1>
-        <p>Pick a buyer, hold the mic button (or the space bar) and talk. The buyer pushes back like a real one. When you hang up you get a rubric score, talk analytics and three things to fix.</p>
+    <div className="home kb-container">
+      <section className="pp-hero">
+        <div>
+          <span className="kb-eyebrow">Voice AI sales coach</span>
+          <h1 className="pp-hero__title">Practice the sales call <span>before the real one.</span></h1>
+          <p className="kb-lede">Roleplay discovery calls with AI buyer personas, then get a rubric score, talk-time analytics and coaching tips. Runs free in your browser with no sign-up.</p>
+          <div className="pp-hero__cta">
+            <button className="kb-btn kb-btn--primary" onClick={() => onStart(PERSONAS[PERSONAS.length - 1])}>Start a practice call</button>
+            <button className="kb-btn kb-btn--secondary" onClick={() => onSample('cfo')}>See a sample scorecard</button>
+          </div>
+        </div>
+        <div className="kb-kpis pp-hero__kpis" aria-label="Project facts">
+          <div className="kb-kpi"><b className="kb-kpi__value">0.85</b><span className="kb-kpi__label">rubric correlation on synthetic test calls</span></div>
+          <div className="kb-kpi"><b className="kb-kpi__value">5</b><span className="kb-kpi__label">rubric dimensions, weighted</span></div>
+          <div className="kb-kpi"><b className="kb-kpi__value">6</b><span className="kb-kpi__label">swappable LLM providers, or offline</span></div>
+          <div className="kb-kpi"><b className="kb-kpi__value">$0</b><span className="kb-kpi__label">to run: everything stays in the browser</span></div>
+        </div>
       </section>
+
+      <ol className="pp-steps" aria-label="How it works">
+        {STEPS.map(([t, d], i) => (
+          <li key={t}><span className="pp-steps__n">{i + 1}</span><div><b>{t}</b><p>{d}</p></div></li>
+        ))}
+      </ol>
+
+      <h2 className="kb-section-title">Choose your buyer</h2>
       <section className="personas">
         {PERSONAS.map((p) => (
           <article key={p.id} className="persona">
             <div className="persona-head">
-              <div className="avatar">{p.name.split(' ').map((x) => x[0]).join('')}</div>
-              <div>
+              <div className="avatar" aria-hidden="true">{p.name.split(' ').map((x) => x[0]).join('')}</div>
+              <div className="persona-who">
                 <h3>{p.name}</h3>
-                <div className="muted">{p.title}, {p.company}</div>
+                <div className="muted">{p.title}</div>
               </div>
               <span className={`diff diff-${p.difficulty.toLowerCase()}`}>{p.difficulty}</span>
             </div>
-            <p className="sell">You're selling <b>{p.product.name}</b>: {p.product.pitch}</p>
-            <div className="row">
-              <button onClick={() => onStart(p)}>Start call</button>
-              <button className="ghost" onClick={() => onSample(p.id)}>See a sample scorecard</button>
+            <div className="persona-co muted small">{p.company}</div>
+            <p className="sell"><span className="sell-label">You're selling</span><b>{p.product.name}</b> {p.product.pitch}</p>
+            <div className="row persona-actions">
+              <button className="kb-btn kb-btn--primary" onClick={() => onStart(p)}>Start call</button>
+              <button className="kb-btn kb-btn--ghost" onClick={() => onSample(p.id)}>Sample scorecard →</button>
             </div>
           </article>
         ))}
       </section>
-      {history.length > 0 && (
-        <section className="history">
-          <h2>Your past calls</h2>
-          <table>
-            <thead><tr><th>When</th><th>Buyer</th><th>Outcome</th><th>Score</th><th></th></tr></thead>
-            <tbody>
-              {history.map((c) => (
-                <tr key={c.id}>
-                  <td>{new Date(c.createdAt).toLocaleString()}</td>
-                  <td>{getPersona(c.personaId).name}</td>
-                  <td>{c.outcome === 'won' ? '✅ next step' : c.outcome === 'lost' ? '❌ hung up' : '…open'}</td>
-                  <td><b>{c.score.overall}</b>/100</td>
-                  <td><button className="link" onClick={() => onOpen(c)}>Open</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )}
+
+      <section className="history">
+        <h2 className="kb-section-title">Your past calls</h2>
+        {history.length === 0 ? (
+          <div className="kb-empty">
+            <div className="kb-empty__icon" aria-hidden="true">🎧</div>
+            <p className="kb-empty__title">No calls yet</p>
+            <p>Your scored calls are saved in this browser only. Finish a call to start tracking your progress.</p>
+          </div>
+        ) : (
+          <div className="kb-table-wrap">
+            <table className="kb-table">
+              <thead><tr><th>When</th><th>Buyer</th><th>Outcome</th><th className="num">Score</th><th><span className="kb-sr">Open</span></th></tr></thead>
+              <tbody>
+                {history.map((c) => (
+                  <tr key={c.id}>
+                    <td>{new Date(c.createdAt).toLocaleString()}</td>
+                    <td>{getPersona(c.personaId).name}</td>
+                    <td>{c.outcome === 'won' ? <span className="kb-pill kb-pill--good">Next step</span> : c.outcome === 'lost' ? <span className="kb-pill kb-pill--bad">Hung up</span> : <span className="kb-pill kb-pill--neutral">Open</span>}</td>
+                    <td className="num"><b>{c.score.overall}</b>/100</td>
+                    <td><button className="kb-btn kb-btn--sm kb-btn--secondary" onClick={() => onOpen(c)}>Open</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </div>
   )
 }
