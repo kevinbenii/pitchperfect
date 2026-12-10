@@ -45,7 +45,7 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
   const hangUp = async () => {
     stopSpeaking(); setScoring(true)
     const score = await scoreWithJudge(settings.llmJudge ? settings : null, session, persona)
-    onFinish({ id: `call-${Date.now()}`, personaId: persona.id, createdAt: new Date().toISOString(), provider: settings.provider, outcome: session.outcome, turns: session.turns, score })
+    onFinish({ id: `call-${Date.now()}`, personaId: persona.id, personaName: persona.name, createdAt: new Date().toISOString(), provider: settings.provider, outcome: session.outcome, turns: session.turns, score })
   }
 
   const a = analyze(session)

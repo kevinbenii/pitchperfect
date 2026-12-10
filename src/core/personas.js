@@ -101,4 +101,10 @@ export const PERSONAS = [
   },
 ]
 
-export const getPersona = (id) => PERSONAS.find((p) => p.id === id) ?? PERSONAS[0]
+// Custom personas the user built (see customPersona.js). The UI registers them after loading
+// them from storage, so a saved call that used one can still show its buyer.
+let custom = []
+export const setCustomPersonas = (list) => { custom = Array.isArray(list) ? list : [] }
+export const getCustomPersonas = () => custom
+
+export const getPersona = (id) => PERSONAS.find((p) => p.id === id) ?? custom.find((p) => p.id === id) ?? PERSONAS[0]

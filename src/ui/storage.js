@@ -1,8 +1,11 @@
+import { LIMITS, sanitizeStoredPersonas } from '../core/customPersona.js'
+
 const KEY_SETTINGS = 'pp.settings.v1'
 const KEY_HISTORY = 'pp.history.v1'
 const KEY_LABELS = 'pp.handScores.v1'
 
 const KEY_APIKEY = 'pp.apiKey.v1'
+const KEY_PERSONAS = 'pp.personas.v1'
 
 export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true }
 const read = (k, d, store = localStorage) => { try { return JSON.parse(store.getItem(k)) ?? d } catch { return d } }
@@ -33,6 +36,9 @@ export function saveSettings(settings) {
 }
 export const loadHistory = () => read(KEY_HISTORY, [])
 export const saveCall = (call) => write(KEY_HISTORY, [call, ...loadHistory().filter((c) => c.id !== call.id)].slice(0, 50))
+// Custom buyers are rebuilt and re-validated every time they are read back (storage is untrusted).
+export const loadCustomPersonas = () => sanitizeStoredPersonas(read(KEY_PERSONAS, []))
+export const saveCustomPersonas = (list) => write(KEY_PERSONAS, list.slice(0, LIMITS.saved))
 export const loadHandScores = () => read(KEY_LABELS, [])
 export const saveHandScore = (call) => write(KEY_LABELS, [call, ...loadHandScores().filter((c) => c.id !== call.id)])
 

@@ -15,6 +15,7 @@
 ## Features
 
 - **Three buyer personas** (CFO, IT director, cafe owner) with hidden pains, real objections and a rule for when they agree to a next step
+- **Persona builder**: build your own buyer for the call you have coming up (company, product, hidden problems, objections); saved in your browser and played by both the offline and LLM buyers
 - **Push-to-talk voice calls**: speech-to-text in, spoken buyer replies out; typing always works too
 - **Offline mode with no API key**, or bring your own key for Groq, Gemini, OpenRouter, Ollama, OpenAI or Anthropic
 - **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next
@@ -107,7 +108,7 @@ docs/          plan, screenshots
 - Product facts and reference customers in the personas are fictional.
 
 ## Roadmap
-See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, persona builder, server relay for a shared free-tier key.
+See [docs/PLAN.md](docs/PLAN.md): real hand-scored validation set, paste-a-description persona generator, server relay for a shared free-tier key.
 
 ## Background
 This builds on my work on GAMA, a voice AI role-play system with LLM personas and a weighted rubric. PitchPerfect is a fresh codebase that adds an offline mode, swappable providers and a measured evaluation of the scorer.

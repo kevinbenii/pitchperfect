@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
-import { PERSONAS, getPersona } from '../core/personas.js'
+import { PERSONAS, getPersona, setCustomPersonas } from '../core/personas.js'
 import { newSession, repTurn } from '../core/session.js'
 import { scoreWithJudge } from '../core/judge.js'
 import { SCRIPTS } from '../../eval/scripts.js'
-import { loadSettings, saveSettings, loadHistory, saveCall } from './storage.js'
+import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas } from './storage.js'
 import Home from './Home.jsx'
 import Call from './Call.jsx'
 import Scorecard from './Scorecard.jsx'
 import Settings from './Settings.jsx'
+import PersonaBuilder from './PersonaBuilder.jsx'
 import { KbHeader, KbFooter } from './kb/KbChrome.jsx'
 
 // Plays a scripted strong rep against the offline buyer: used for the "sample scorecard" button.
@@ -32,6 +33,12 @@ export default function App() {
   const [settings, setSettings] = useState(loadSettings)
   const [showSettings, setShowSettings] = useState(false)
   const [history, setHistory] = useState(loadHistory)
+  const [customs, setCustoms] = useState(() => { const l = loadCustomPersonas(); setCustomPersonas(l); return l })
+  const [builder, setBuilder] = useState(null) // null | { persona?: existing custom persona }
+
+  const updateCustoms = (list) => { setCustomPersonas(list); saveCustomPersonas(list); setCustoms(list) }
+  const savePersona = (p) => { updateCustoms(customs.some((x) => x.id === p.id) ? customs.map((x) => (x.id === p.id ? p : x)) : [...customs, p]); setBuilder(null) }
+  const deletePersona = (id) => { updateCustoms(customs.filter((x) => x.id !== id)); setBuilder(null) }
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
@@ -56,10 +63,11 @@ export default function App() {
         </button>
       </KbHeader>
       <main id="main" className="pp-main">
-        {view.name === 'home' && <Home history={history} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
+        {view.name === 'home' && <Home history={history} customs={customs} onBuild={(persona) => setBuilder({ persona })} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
         {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>
+      {builder && <PersonaBuilder persona={builder.persona} onSave={savePersona} onDelete={deletePersona} onClose={() => setBuilder(null)} />}
       {showSettings && <Settings settings={settings} onChange={updateSettings} onClose={() => setShowSettings(false)} />}
       <KbFooter project="pitchperfect" legalHref="https://github.com/kevinbenii/pitchperfect/blob/main/LEGAL.md"
         note="Runs in your browser; API keys never leave it except to call the provider you choose. Practice tool: AI feedback can be wrong." />

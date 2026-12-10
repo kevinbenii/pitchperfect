@@ -1,13 +1,14 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
 import { progressSummary, sparkPoints } from '../core/progress.js'
+import { LIMITS } from '../core/customPersona.js'
 
 const STEPS = [
-  ['Pick a buyer', 'Three personas with real objections, from an easy café owner to a hard-nosed CFO.'],
+  ['Pick a buyer', 'Three personas with real objections, from an easy café owner to a hard-nosed CFO, or build your own.'],
   ['Talk it through', 'Hold the mic button (or Space) and pitch. The buyer pushes back like a real one.'],
   ['Get scored', 'A 5-part rubric score, talk analytics and the three things to fix next.'],
 ]
 
-export default function Home({ history, onStart, onOpen, onSample }) {
+export default function Home({ history, customs = [], onStart, onOpen, onSample, onBuild }) {
   return (
     <div className="home kb-container">
       <section className="pp-hero">
@@ -36,7 +37,7 @@ export default function Home({ history, onStart, onOpen, onSample }) {
 
       <h2 className="kb-section-title">Choose your buyer</h2>
       <section className="personas">
-        {PERSONAS.map((p) => (
+        {[...PERSONAS, ...customs].map((p) => (
           <article key={p.id} className="persona">
             <div className="persona-head">
               <div className="avatar" aria-hidden="true">{p.name.split(' ').map((x) => x[0]).join('')}</div>
@@ -50,10 +51,19 @@ export default function Home({ history, onStart, onOpen, onSample }) {
             <p className="sell"><span className="sell-label">You're selling</span><b>{p.product.name}</b> {p.product.pitch}</p>
             <div className="row persona-actions">
               <button className="kb-btn kb-btn--primary" onClick={() => onStart(p)}>Start call</button>
-              <button className="kb-btn kb-btn--ghost" onClick={() => onSample(p.id)}>Sample scorecard →</button>
+              {p.custom
+                ? <button className="kb-btn kb-btn--ghost" onClick={() => onBuild(p)}>Edit</button>
+                : <button className="kb-btn kb-btn--ghost" onClick={() => onSample(p.id)}>Sample scorecard →</button>}
             </div>
           </article>
         ))}
+        {customs.length < LIMITS.saved && (
+          <button type="button" className="persona persona--new" onClick={() => onBuild(null)}>
+            <span className="persona--new__plus" aria-hidden="true">+</span>
+            <b>Build your own buyer</b>
+            <span className="muted small">Set the company, product, hidden problems and objections for the call you have coming up.</span>
+          </button>
+        )}
       </section>
 
       <section className="history">
@@ -74,7 +84,7 @@ export default function Home({ history, onStart, onOpen, onSample }) {
                 {history.map((c) => (
                   <tr key={c.id}>
                     <td>{new Date(c.createdAt).toLocaleString()}</td>
-                    <td>{getPersona(c.personaId).name}</td>
+                    <td>{c.personaName ?? getPersona(c.personaId).name}</td>
                     <td>{c.outcome === 'won' ? <span className="kb-pill kb-pill--good">Next step</span> : c.outcome === 'lost' ? <span className="kb-pill kb-pill--bad">Hung up</span> : <span className="kb-pill kb-pill--neutral">Open</span>}</td>
                     <td className="num"><b>{c.score.overall}</b>/100</td>
                     <td><button className="kb-btn kb-btn--sm kb-btn--secondary" onClick={() => onOpen(c)}>Open</button></td>
