@@ -26,8 +26,8 @@
       {
         "speaker": "buyer",
         "text": "Fuel is our second-biggest line item. We spent about $6.2 million on diesel last year and it's up 14%.",
-        "startMs": 2,
-        "endMs": 2
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -37,8 +37,8 @@
       {
         "speaker": "buyer",
         "text": "Our dispatchers still plan routes on whiteboards and spreadsheets. I suspect 15 to 20 percent of our miles are empty backhauls.",
-        "startMs": 2,
-        "endMs": 2
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -48,8 +48,8 @@
       {
         "speaker": "buyer",
         "text": "Honestly, I can't tell the board our cost per mile by lane. The data lives in three systems that don't talk to each other.",
-        "startMs": 2,
-        "endMs": 2
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -59,8 +59,8 @@
       {
         "speaker": "buyer",
         "text": "Every vendor promises savings. Why should I believe your numbers apply to a fleet like ours?",
-        "startMs": 2,
-        "endMs": 2
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -70,8 +70,8 @@
       {
         "speaker": "buyer",
         "text": "A pilot with a measured baseline is fair. That I can take to my CEO.",
-        "startMs": 2,
-        "endMs": 2
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -81,8 +81,8 @@
       {
         "speaker": "buyer",
         "text": "My dispatchers have been doing this for 20 years. They won't trust a computer telling them where to go.",
-        "startMs": 2,
-        "endMs": 2
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -92,8 +92,8 @@
       {
         "speaker": "buyer",
         "text": "Letting dispatchers override it helps. They'll want control.",
-        "startMs": 3,
-        "endMs": 3
+        "startMs": 1,
+        "endMs": 1
       },
       {
         "speaker": "rep",
@@ -103,8 +103,8 @@
       {
         "speaker": "buyer",
         "text": "Alright. Send me a pilot proposal for 20 trucks and put 30 minutes on my calendar Thursday with our ops VP.",
-        "startMs": 3,
-        "endMs": 3
+        "startMs": 1,
+        "endMs": 1
       }
     ]
   },

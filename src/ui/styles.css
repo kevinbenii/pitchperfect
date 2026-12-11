@@ -136,3 +136,9 @@ body { margin: 0; background: var(--kb-bg); }
 .builder-delete { margin-right: auto; color: var(--kb-bad); }
 .builder .kb-callout ul { margin: 0; padding-left: 18px; }
 @media (max-width: 640px) { .builder-grid, .builder-row, .builder-row--3 { grid-template-columns: 1fr; } }
+
+/* Import a shared buyer file */
+.pp-import { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 24px; }
+.pp-import label { position: relative; cursor: pointer; }
+.pp-import__input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.pp-import label:focus-within { outline: 2px solid var(--kb-accent, #2563eb); outline-offset: 2px; }

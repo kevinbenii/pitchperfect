@@ -8,7 +8,7 @@ const STEPS = [
   ['Get scored', 'A 5-part rubric score, talk analytics and the three things to fix next.'],
 ]
 
-export default function Home({ history, customs = [], onStart, onOpen, onSample, onBuild }) {
+export default function Home({ history, customs = [], onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg }) {
   return (
     <div className="home kb-container">
       <section className="pp-hero">
@@ -52,7 +52,10 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
             <div className="row persona-actions">
               <button className="kb-btn kb-btn--primary" onClick={() => onStart(p)}>Start call</button>
               {p.custom
-                ? <button className="kb-btn kb-btn--ghost" onClick={() => onBuild(p)}>Edit</button>
+                ? <>
+                  <button className="kb-btn kb-btn--ghost" onClick={() => onBuild(p)}>Edit</button>
+                  <button className="kb-btn kb-btn--ghost" onClick={() => onExport(p)} aria-label={`Export ${p.name} as a file`}>Export</button>
+                </>
                 : <button className="kb-btn kb-btn--ghost" onClick={() => onSample(p.id)}>Sample scorecard →</button>}
             </div>
           </article>
@@ -65,6 +68,15 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
           </button>
         )}
       </section>
+      {customs.length < LIMITS.saved && (
+        <div className="pp-import">
+          <label className="kb-btn kb-btn--sm kb-btn--secondary">
+            Import a buyer file
+            <input type="file" accept=".json,application/json" className="pp-import__input" onChange={(e) => { onImport(e.target.files?.[0]); e.target.value = '' }} />
+          </label>
+          <span className="muted small" role="status">{importMsg || 'Share buyers with a teammate: Export saves a small .json file they can import here.'}</span>
+        </div>
+      )}
 
       <section className="history">
         <h2 className="kb-section-title">Your past calls</h2>

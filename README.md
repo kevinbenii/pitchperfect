@@ -16,6 +16,7 @@
 
 - **Three buyer personas** (CFO, IT director, cafe owner) with hidden pains, real objections and a rule for when they agree to a next step
 - **Persona builder**: build your own buyer for the call you have coming up (company, product, hidden problems, objections); saved in your browser and played by both the offline and LLM buyers
+- **Share buyers**: export a custom buyer as a small .json file and import it in another browser or on a teammate's machine (validated and length-capped on import)
 - **Push-to-talk voice calls**: speech-to-text in, spoken buyer replies out; typing always works too
 - **Offline mode with no API key**, or bring your own key for Groq, Gemini, OpenRouter, Ollama, OpenAI or Anthropic
 - **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next

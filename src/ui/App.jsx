@@ -3,7 +3,8 @@ import { PERSONAS, getPersona, setCustomPersonas } from '../core/personas.js'
 import { newSession, repTurn } from '../core/session.js'
 import { scoreWithJudge } from '../core/judge.js'
 import { SCRIPTS } from '../../eval/scripts.js'
-import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas } from './storage.js'
+import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas, download } from './storage.js'
+import { LIMITS, PERSONA_FILE, personaToFile, personaFromFile } from '../core/customPersona.js'
 import Home from './Home.jsx'
 import Call from './Call.jsx'
 import Scorecard from './Scorecard.jsx'
@@ -38,6 +39,17 @@ export default function App() {
 
   const updateCustoms = (list) => { setCustomPersonas(list); saveCustomPersonas(list); setCustoms(list) }
   const savePersona = (p) => { updateCustoms(customs.some((x) => x.id === p.id) ? customs.map((x) => (x.id === p.id ? p : x)) : [...customs, p]); setBuilder(null) }
+  const [importMsg, setImportMsg] = useState('')
+  const exportPersona = (p) => download(`pitchperfect-buyer-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'custom'}.json`, personaToFile(p))
+  const importPersona = async (file) => {
+    if (!file) return
+    if (file.size > PERSONA_FILE.maxBytes) { setImportMsg('That file is too large to be a PitchPerfect buyer.'); return }
+    if (customs.length >= LIMITS.saved) { setImportMsg(`You can save up to ${LIMITS.saved} custom buyers. Delete one first.`); return }
+    const { persona, errors } = personaFromFile(await file.text())
+    if (!persona) { setImportMsg(errors[0]); return }
+    updateCustoms([...customs, persona])
+    setImportMsg(`Imported ${persona.name}.`)
+  }
   const deletePersona = (id) => { updateCustoms(customs.filter((x) => x.id !== id)); setBuilder(null) }
 
   useEffect(() => {
@@ -63,7 +75,7 @@ export default function App() {
         </button>
       </KbHeader>
       <main id="main" className="pp-main">
-        {view.name === 'home' && <Home history={history} customs={customs} onBuild={(persona) => setBuilder({ persona })} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
+        {view.name === 'home' && <Home history={history} customs={customs} onBuild={(persona) => setBuilder({ persona })} onExport={exportPersona} onImport={importPersona} importMsg={importMsg} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
         {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>

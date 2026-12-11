@@ -111,3 +111,38 @@ export function sanitizeStoredPersonas(raw) {
   }
   return out
 }
+
+// Share a custom buyer as a small JSON file (for a teammate or another browser).
+export const PERSONA_FILE = { format: 'pitchperfect-buyer', version: 1, maxBytes: 32 * 1024 }
+
+/** File contents for one custom buyer: only the fields the builder uses, no id or history. */
+export function personaToFile(p) {
+  const { name, title, company, style, opener, product, pains, objections, nextStep } = p
+  return {
+    format: PERSONA_FILE.format,
+    version: PERSONA_FILE.version,
+    persona: {
+      name, title, company, style, opener,
+      product: { name: product.name, pitch: product.pitch, facts: product.facts },
+      pains: pains.map(({ text, keywords }) => ({ text, keywords })),
+      objections: objections.map(({ text, resolvers, satisfied }) => ({ text, resolvers, satisfied })),
+      nextStep: { accept: nextStep.accept },
+    },
+  }
+}
+
+/**
+ * Read a buyer file (untrusted text). Returns { persona, errors }. The persona is rebuilt
+ * through the same validator as the form and always gets a fresh id.
+ */
+export function personaFromFile(text) {
+  const fail = (msg) => ({ persona: null, errors: [msg] })
+  if (typeof text !== 'string' || text.length === 0) return fail('The file is empty.')
+  if (text.length > PERSONA_FILE.maxBytes) return fail('The file is too large to be a PitchPerfect buyer.')
+  let data
+  try { data = JSON.parse(text) } catch { return fail('The file is not valid JSON.') }
+  if (!data || data.format !== PERSONA_FILE.format || data.version !== PERSONA_FILE.version) return fail('This is not a PitchPerfect buyer file.')
+  const [persona] = sanitizeStoredPersonas([{ ...data.persona, id: undefined }])
+  if (!persona) return fail('The buyer in this file is missing required fields.')
+  return { persona, errors: [] }
+}

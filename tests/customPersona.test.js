@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { buildPersona, sanitizeStoredPersonas, parseKeywords, cleanText, personaToForm, LIMITS } from '../src/core/customPersona.js'
+import { buildPersona, sanitizeStoredPersonas, parseKeywords, cleanText, personaToForm, LIMITS, personaToFile, personaFromFile, PERSONA_FILE } from '../src/core/customPersona.js'
 import { getPersona, setCustomPersonas } from '../src/core/personas.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
 import { buyerSystemPrompt } from '../src/core/prompts.js'
@@ -89,5 +89,40 @@ describe('custom persona builder', () => {
     const p = buyerSystemPrompt(persona)
     expect(p).toContain('Dana Brooks')
     expect(p).toContain('SlotSync')
+  })
+})
+
+describe('buyer file export and import', () => {
+  it('round-trips a custom buyer with a fresh id', () => {
+    const { persona } = buildPersona(form(), { id: 'custom-abc' })
+    const text = JSON.stringify(personaToFile(persona))
+    expect(text).not.toContain('custom-abc')
+    const { persona: back, errors } = personaFromFile(text)
+    expect(errors).toEqual([])
+    expect(back.id).toMatch(/^custom-/)
+    expect(back.id).not.toBe('custom-abc')
+    expect(back.name).toBe('Dana Brooks')
+    expect(back.pains[0].keywords).toEqual(['appointment', 'calendar'])
+    expect(back.objections[0].resolvers).toEqual(['migrate', 'import', 'pilot'])
+  })
+
+  it('rejects files that are empty, oversized, not JSON or the wrong format', () => {
+    expect(personaFromFile('').persona).toBeNull()
+    expect(personaFromFile(undefined).persona).toBeNull()
+    expect(personaFromFile('x'.repeat(PERSONA_FILE.maxBytes + 1)).errors[0]).toMatch(/too large/)
+    expect(personaFromFile('{oops').errors[0]).toMatch(/not valid JSON/)
+    expect(personaFromFile(JSON.stringify({ format: 'other', version: 1, persona: {} })).errors[0]).toMatch(/not a PitchPerfect/)
+    expect(personaFromFile(JSON.stringify({ format: 'pitchperfect-buyer', version: 1, persona: { name: 'x' } })).persona).toBeNull()
+  })
+
+  it('cleans hostile content in an imported file', () => {
+    const { persona } = buildPersona(form())
+    const file = personaToFile(persona)
+    file.persona.name = '<img src=x onerror=alert(1)>\u0000' + 'A'.repeat(500)
+    file.persona.__proto__polluted = true
+    const { persona: back } = personaFromFile(JSON.stringify(file))
+    expect(back.name.length).toBeLessThanOrEqual(LIMITS.short)
+    expect(back).not.toHaveProperty('__proto__polluted')
+    expect(back.name).not.toMatch(/[\u0000-\u001f]/)
   })
 })
