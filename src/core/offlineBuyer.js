@@ -4,7 +4,7 @@
 import { questions, isOpenQuestion, includesAny, wordCount } from './text.js'
 
 const PITCH_WORDS = ['our platform', 'our product', 'our solution', 'we offer', 'we help', 'we provide', 'it helps', 'it lets', 'it will', 'feature', 'we can', 'our tool', 'our software']
-const CLOSE_WORDS = ['demo', 'meeting', 'pilot', 'trial', 'next step', 'calendar', 'schedule', 'book', 'set up', 'proposal', 'get started', 'come by', 'follow up', 'sign up']
+export const CLOSE_WORDS = ['demo', 'meeting', 'pilot', 'trial', 'next step', 'calendar', 'schedule', 'book', 'set up', 'proposal', 'get started', 'come by', 'follow up', 'sign up']
 const PRICE_WORDS = ['price', 'pricing', 'cost', 'how much', 'per month', 'per user', 'per truck', 'per location', '$']
 const SMALLTALK = ['how are you', "how's it going", 'how is your day', 'hope you', 'good morning', 'good afternoon']
 

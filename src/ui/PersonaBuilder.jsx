@@ -1,10 +1,24 @@
 import { useEffect, useState } from 'react'
 import { EMPTY_FORM, LIMITS, buildPersona, personaToForm } from '../core/customPersona.js'
+import { DESCRIPTION_MAX, draftPersona } from '../core/personaDraft.js'
 
 // Modal form for building or editing a custom buyer. All values are plain text.
-export default function PersonaBuilder({ persona, onSave, onDelete, onClose }) {
+export default function PersonaBuilder({ persona, settings, onSave, onDelete, onClose }) {
   const [form, setForm] = useState(() => (persona ? personaToForm(persona) : structuredClone(EMPTY_FORM)))
   const [errors, setErrors] = useState([])
+  const [description, setDescription] = useState('')
+  const [draft, setDraft] = useState({ busy: false, error: '', done: false })
+  const canDraft = Boolean(settings?.provider && settings.provider !== 'offline')
+  const runDraft = async () => {
+    setDraft({ busy: true, error: '', done: false })
+    try {
+      setForm(await draftPersona(settings, description))
+      setErrors([])
+      setDraft({ busy: false, error: '', done: true })
+    } catch (err) {
+      setDraft({ busy: false, error: String(err?.message ?? err).slice(0, 300), done: false })
+    }
+  }
   useEffect(() => {
     const esc = (e) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', esc)
@@ -25,6 +39,27 @@ export default function PersonaBuilder({ persona, onSave, onDelete, onClose }) {
       <form className="modal modal--wide builder" role="dialog" aria-modal="true" aria-labelledby="builder-title" onClick={(e) => e.stopPropagation()} onSubmit={save} noValidate>
         <h2 id="builder-title">{persona ? 'Edit your buyer' : 'Build your own buyer'}</h2>
         <p className="muted small">Practise the call you actually have coming up. Saved in this browser only. Don't enter real customer names or private data.</p>
+
+        {!persona && (
+          <fieldset className="builder-draft">
+            <legend>Start from a description (optional)</legend>
+            <label>Describe the buyer and what you sell
+              <textarea rows="2" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={DESCRIPTION_MAX}
+                placeholder="Practice manager at a 4-clinic pediatric group, tired of no-shows. I sell online scheduling with text reminders." />
+            </label>
+            <div className="row builder-draft__row">
+              <button type="button" className="kb-btn kb-btn--secondary kb-btn--sm" onClick={runDraft} disabled={!canDraft || draft.busy || description.trim().length < 10}>
+                {draft.busy ? 'Drafting…' : 'Draft with AI'}
+              </button>
+              <span className="muted small" aria-live="polite">
+                {!canDraft ? 'Uses your own AI provider. Pick one in Settings first.'
+                  : draft.done ? 'Draft filled in below. Review and edit it before saving.'
+                    : 'Fills the form below with your AI provider. Nothing is saved until you press Save.'}
+              </span>
+            </div>
+            {draft.error && <div className="kb-callout kb-callout--bad" role="alert">{draft.error}</div>}
+          </fieldset>
+        )}
 
         <fieldset>
           <legend>The buyer</legend>

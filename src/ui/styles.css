@@ -134,6 +134,8 @@ body { margin: 0; background: var(--kb-bg); }
 .builder-row--3 { grid-template-columns: 1.3fr 1fr 1fr; }
 .builder-actions { justify-content: flex-end; flex-wrap: wrap; }
 .builder-delete { margin-right: auto; color: var(--kb-bad); }
+.builder-draft { border-style: dashed; }
+.builder-draft__row { align-items: center; gap: var(--kb-s3); flex-wrap: wrap; }
 .builder .kb-callout ul { margin: 0; padding-left: 18px; }
 @media (max-width: 640px) { .builder-grid, .builder-row, .builder-row--3 { grid-template-columns: 1fr; } }
 

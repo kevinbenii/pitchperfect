@@ -79,7 +79,7 @@ export default function App() {
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
         {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>
-      {builder && <PersonaBuilder persona={builder.persona} onSave={savePersona} onDelete={deletePersona} onClose={() => setBuilder(null)} />}
+      {builder && <PersonaBuilder persona={builder.persona} settings={settings} onSave={savePersona} onDelete={deletePersona} onClose={() => setBuilder(null)} />}
       {showSettings && <Settings settings={settings} onChange={updateSettings} onClose={() => setShowSettings(false)} />}
       <KbFooter project="pitchperfect" legalHref="https://github.com/kevinbenii/pitchperfect/blob/main/LEGAL.md"
         note="Runs in your browser; API keys never leave it except to call the provider you choose. Practice tool: AI feedback can be wrong." />
