@@ -85,6 +85,7 @@ npm install
 npm run dev          # http://localhost:5173  (Chrome or Edge for browser speech recognition)
 npm test             # Vitest
 npm run simulate     # strong vs weak scripted reps → reports/simulations.json
+npm run demo:record  # 60-second captioned walkthrough video (see docs/demo/SCRIPT.md)
 npm run eval         # scorer agreement on labeled calls → reports/eval.json
 # LLM judge on the same calls (free Groq key from console.groq.com):
 PP_PROVIDER=groq PP_API_KEY=... npm run eval
@@ -100,7 +101,8 @@ src/ui/        React app: home, call screen (push-to-talk), scorecard, settings,
 eval/          scripted reps, synthetic call generator, eval runner + stats, hand-scoring protocol
 tests/         Vitest suite
 reports/       simulations.json, eval.json (generated)
-docs/          plan, screenshots
+docs/          plan, screenshots, demo video script (docs/demo/)
+scripts/       dist security check, demo video recorder
 ```
 
 ## Limitations

@@ -12,7 +12,8 @@
     "test": "vitest run",
     "eval:generate": "node eval/generate_synthetic.js",
     "eval": "node eval/run_eval.js",
-    "simulate": "node eval/simulate_calls.js"
+    "simulate": "node eval/simulate_calls.js",
+    "demo:record": "node scripts/record_demo.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
