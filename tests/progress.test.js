@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressSummary, sparkPoints } from '../src/core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, csvCell } from '../src/core/progress.js'
 
 const call = (day, overall, scores = {}) => ({ id: `c${day}`, createdAt: `2026-12-0${day}T10:00:00Z`, score: { overall, scores } })
 
@@ -33,5 +33,27 @@ describe('sparkPoints', () => {
   it('maps 0 to the bottom and 100 to the top', () => {
     expect(sparkPoints([0, 100], 100, 40, 0)).toBe('0.0,40.0 100.0,0.0')
     expect(sparkPoints([])).toBe('')
+  })
+})
+
+describe('historyToCsv', () => {
+  it('writes one row per scored call, oldest first, with rubric columns', () => {
+    const h = [
+      { ...call(3, 80, { discovery: 4, close: 5 }), outcome: 'won', personaName: 'Dana, CFO' },
+      { ...call(1, 40, { discovery: 2 }), outcome: 'lost', personaName: 'Sam' },
+      { id: 'x', createdAt: '2026-12-02T10:00:00Z', score: {} },
+    ]
+    const lines = historyToCsv(h).trim().split('\r\n')
+    expect(lines[0]).toBe('date,buyer,outcome,overall_0_100,discovery_1_5,listening_1_5,value_1_5,objections_1_5,close_1_5')
+    expect(lines).toHaveLength(3)
+    expect(lines[1]).toBe('2026-12-01T10:00:00.000Z,Sam,Hung up,40,2,,,,')
+    expect(lines[2]).toBe('2026-12-03T10:00:00.000Z,"Dana, CFO",Next step,80,4,,,,5')
+  })
+  it('neutralises spreadsheet formulas and quotes', () => {
+    expect(csvCell('=HYPERLINK("x")')).toBe(`"'=HYPERLINK(""x"")"`)
+    expect(csvCell('@SUM(A1)')).toBe("'@SUM(A1)")
+    expect(csvCell(-3)).toBe('-3')
+    expect(csvCell(NaN)).toBe('')
+    expect(historyToCsv(null)).toBe('date,buyer,outcome,overall_0_100,discovery_1_5,listening_1_5,value_1_5,objections_1_5,close_1_5\r\n')
   })
 })

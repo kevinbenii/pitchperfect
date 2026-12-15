@@ -43,3 +43,36 @@ export function sparkPoints(series, width = 160, height = 40, pad = 3) {
     .map((v, i) => `${(pad + i * step).toFixed(1)},${(height - pad - (v / 100) * (height - 2 * pad)).toFixed(1)}`)
     .join(' ')
 }
+
+// --- Call history export (CSV) -------------------------------------------------------------
+// One row per scored call so a rep (or later a coach) can chart progress in a spreadsheet.
+// Cells that a spreadsheet could run as a formula (= + - @, tab, CR) are prefixed with ' .
+export function csvCell(v) {
+  if (v == null) return ''
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : ''
+  let s = String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, 200)
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+const OUTCOMES = { won: 'Next step', lost: 'Hung up' }
+
+/** history: saved calls (any order). nameOf(call) gives the buyer name. Returns CSV text, oldest first. */
+export function historyToCsv(history, nameOf = (c) => c.personaName ?? c.personaId ?? '') {
+  const calls = (Array.isArray(history) ? history : [])
+    .filter((c) => num(c?.score?.overall) != null)
+    .slice()
+    .sort((a, b) => (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0))
+  const head = ['date', 'buyer', 'outcome', 'overall_0_100', ...RUBRIC.map((d) => `${d.id}_1_5`)]
+  const rows = calls.map((c) => {
+    const t = Date.parse(c.createdAt)
+    return [
+      Number.isFinite(t) ? new Date(t).toISOString() : '',
+      nameOf(c),
+      OUTCOMES[c.outcome] ?? 'Open',
+      Math.max(0, Math.min(100, c.score.overall)),
+      ...RUBRIC.map((d) => num(c.score.scores?.[d.id])),
+    ]
+  })
+  return [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
+}

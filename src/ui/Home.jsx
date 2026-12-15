@@ -1,5 +1,6 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
-import { progressSummary, sparkPoints } from '../core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv } from '../core/progress.js'
+import { downloadText } from './storage.js'
 import { LIMITS } from '../core/customPersona.js'
 
 const STEPS = [
@@ -89,6 +90,12 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
         ) : (
           <>
           <Progress history={history} />
+          <div className="pp-history-actions">
+            <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost" onClick={() => downloadText(`pitchperfect-calls-${new Date().toISOString().slice(0, 10)}.csv`, historyToCsv(history, (c) => c.personaName ?? getPersona(c.personaId).name))}>
+              Download call history (CSV)
+            </button>
+            <span className="muted small">Scores per call and per rubric skill, for a spreadsheet or your coach.</span>
+          </div>
           <div className="kb-table-wrap">
             <table className="kb-table">
               <thead><tr><th>When</th><th>Buyer</th><th>Outcome</th><th className="num">Score</th><th><span className="kb-sr">Open</span></th></tr></thead>
