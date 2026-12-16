@@ -146,3 +146,9 @@ body { margin: 0; background: var(--kb-bg); }
 .pp-import label:focus-within { outline: 2px solid var(--kb-accent, #2563eb); outline-offset: 2px; }
 
 .pp-history-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.75rem 0; }
+
+/* Next drill for the weakest rubric skill (Home > progress) */
+.pp-drill { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--kb-line); }
+.pp-drill__title { font-size: 1rem; margin: 0 0 6px; }
+.pp-drill__steps { margin: 0 0 10px; padding-left: 1.25rem; }
+.pp-drill__steps li { margin: 2px 0; }

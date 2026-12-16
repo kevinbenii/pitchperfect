@@ -76,3 +76,36 @@ export function historyToCsv(history, nameOf = (c) => c.personaName ?? c.persona
   })
   return [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
+
+// --- Focus drill ------------------------------------------------------------------------------
+// A short, concrete practice plan for the weakest rubric skill, with the built-in buyer that
+// tests that skill hardest. Steps follow the rubric's level-5 anchor so the scorer rewards them.
+export const DRILLS = {
+  discovery: { buyerId: 'owner', goal: 'Ask before you pitch.', steps: [
+    'Ask three open questions (what, how, why) before you mention your product.',
+    'When the buyer names a problem, ask what it costs them in time or money.',
+    'Sum up what you heard in one sentence, then pitch.' ] },
+  listening: { buyerId: 'owner', goal: 'Talk less than the buyer.', steps: [
+    'Keep every turn under three sentences.',
+    'Start each reply by using a word the buyer just said.',
+    'After a question, stop and wait for the answer.' ] },
+  value: { buyerId: 'it', goal: 'Tie every benefit to their pain.', steps: [
+    'Name the buyer\'s own problem before each benefit ("You said paging is slow, so...").',
+    'Put a number on it: minutes saved, % fewer errors, or a payback period.',
+    'Back it with proof: a customer, a pilot or a guarantee.' ] },
+  objections: { buyerId: 'cfo', goal: 'Acknowledge, clarify, then answer.', steps: [
+    'Acknowledge first ("That\'s a fair concern").',
+    'Ask one clarifying question before you answer.',
+    'Answer with evidence: a pilot, a reference customer or a measured baseline.' ] },
+  close: { buyerId: 'owner', goal: 'Leave with a dated next step.', steps: [
+    'Propose a specific next step: a pilot, a demo or a meeting.',
+    'Give a day and time ("Thursday at 10 am?").',
+    'Wait for the buyer to say yes before you end the call.' ] },
+}
+
+/** Drill for the weakest skill in a progressSummary result, or null when there is none. */
+export function focusDrill(summary) {
+  const w = summary?.weakest
+  if (!w || !Object.hasOwn(DRILLS, w.id)) return null
+  return { skill: w.id, label: w.label, avg: w.avg, ...DRILLS[w.id] }
+}

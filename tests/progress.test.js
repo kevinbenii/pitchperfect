@@ -57,3 +57,23 @@ describe('historyToCsv', () => {
     expect(historyToCsv(null)).toBe('date,buyer,outcome,overall_0_100,discovery_1_5,listening_1_5,value_1_5,objections_1_5,close_1_5\r\n')
   })
 })
+
+describe('focusDrill', () => {
+  it('returns the drill for the weakest skill with a built-in buyer', async () => {
+    const { focusDrill, DRILLS } = await import('../src/core/progress.js')
+    const { RUBRIC } = await import('../src/core/rubric.js')
+    const { PERSONAS } = await import('../src/core/personas.js')
+    for (const d of RUBRIC) {
+      expect(DRILLS[d.id].steps.length).toBe(3)
+      expect(PERSONAS.some((p) => p.id === DRILLS[d.id].buyerId)).toBe(true)
+    }
+    const d = focusDrill({ weakest: { id: 'objections', label: 'Objection handling', avg: 2.1 } })
+    expect(d).toMatchObject({ skill: 'objections', buyerId: 'cfo', avg: 2.1 })
+  })
+  it('returns null for no summary, no weakest skill or an unknown id', async () => {
+    const { focusDrill } = await import('../src/core/progress.js')
+    expect(focusDrill(null)).toBeNull()
+    expect(focusDrill({ weakest: null })).toBeNull()
+    expect(focusDrill({ weakest: { id: 'constructor' } })).toBeNull()
+  })
+})

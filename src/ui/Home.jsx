@@ -1,5 +1,5 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
-import { progressSummary, sparkPoints, historyToCsv } from '../core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, focusDrill } from '../core/progress.js'
 import { downloadText } from './storage.js'
 import { LIMITS } from '../core/customPersona.js'
 
@@ -89,7 +89,7 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
           </div>
         ) : (
           <>
-          <Progress history={history} />
+          <Progress history={history} onStart={onStart} />
           <div className="pp-history-actions">
             <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost" onClick={() => downloadText(`pitchperfect-calls-${new Date().toISOString().slice(0, 10)}.csv`, historyToCsv(history, (c) => c.personaName ?? getPersona(c.personaId).name))}>
               Download call history (CSV)
@@ -119,9 +119,11 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
   )
 }
 
-function Progress({ history }) {
+function Progress({ history, onStart }) {
   const p = progressSummary(history)
   if (!p) return null
+  const drill = focusDrill(p)
+  const drillBuyer = drill && PERSONAS.find((x) => x.id === drill.buyerId)
   const trendText = p.trend == null ? 'Do one more call to see a trend' : `${p.trend >= 0 ? '+' : ''}${p.trend} points, latest calls vs your first`
   return (
     <div className="pp-progress kb-card kb-card--pad-sm" aria-label="Your progress">
@@ -137,6 +139,15 @@ function Progress({ history }) {
         </svg>
       )}
       <p className="muted small">{trendText}.{p.weakest && <> Focus next on <b>{p.weakest.label}</b> (average {p.weakest.avg}/5).</>}</p>
+      {drill && drillBuyer && (
+        <div className="pp-drill" aria-labelledby="pp-drill-title">
+          <h3 id="pp-drill-title" className="pp-drill__title">Next drill: {drill.label}. {drill.goal}</h3>
+          <ol className="pp-drill__steps">{drill.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <button type="button" className="kb-btn kb-btn--sm kb-btn--secondary" onClick={() => onStart(drillBuyer)}>
+            Practice it with {drillBuyer.name} ({drillBuyer.difficulty.toLowerCase()})
+          </button>
+        </div>
+      )}
     </div>
   )
 }
