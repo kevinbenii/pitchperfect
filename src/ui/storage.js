@@ -39,6 +39,17 @@ export const saveCall = (call) => write(KEY_HISTORY, [call, ...loadHistory().fil
 // Custom buyers are rebuilt and re-validated every time they are read back (storage is untrusted).
 export const loadCustomPersonas = () => sanitizeStoredPersonas(read(KEY_PERSONAS, []))
 export const saveCustomPersonas = (list) => write(KEY_PERSONAS, list.slice(0, LIMITS.saved))
+// Privacy controls: delete one call, or every saved call (and any hand scores made from them).
+export function deleteCall(id) {
+  write(KEY_HISTORY, loadHistory().filter((c) => c.id !== id))
+  write(KEY_LABELS, loadHandScores().filter((c) => c.id !== id))
+  return loadHistory()
+}
+export function clearHistory() {
+  localStorage.removeItem(KEY_HISTORY)
+  localStorage.removeItem(KEY_LABELS)
+  return []
+}
 export const loadHandScores = () => read(KEY_LABELS, [])
 export const saveHandScore = (call) => write(KEY_LABELS, [call, ...loadHandScores().filter((c) => c.id !== call.id)])
 

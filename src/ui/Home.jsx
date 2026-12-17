@@ -1,6 +1,7 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
 import { progressSummary, sparkPoints, historyToCsv, focusDrill } from '../core/progress.js'
 import { downloadText } from './storage.js'
+import { useState } from 'react'
 import { LIMITS } from '../core/customPersona.js'
 
 const STEPS = [
@@ -9,7 +10,15 @@ const STEPS = [
   ['Get scored', 'A 5-part rubric score, talk analytics and the three things to fix next.'],
 ]
 
-export default function Home({ history, customs = [], onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg }) {
+export default function Home({ history, customs = [], onDelete = () => {}, onClearAll = () => {}, onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg }) {
+  // Deleting asks once, inline (no browser dialogs): confirmId is a call id, or 'all'.
+  const [confirmId, setConfirmId] = useState(null)
+  const [deleteMsg, setDeleteMsg] = useState('')
+  const confirmDelete = () => {
+    if (confirmId === 'all') { onClearAll(); setDeleteMsg('All saved calls were deleted from this browser.') }
+    else { onDelete(confirmId); setDeleteMsg('Call deleted.') }
+    setConfirmId(null)
+  }
   return (
     <div className="home kb-container">
       <section className="pp-hero">
@@ -81,6 +90,7 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
 
       <section className="history">
         <h2 className="kb-section-title">Your past calls</h2>
+        <p className="pp-delete-msg small" role="status">{deleteMsg}</p>
         {history.length === 0 ? (
           <div className="kb-empty">
             <div className="kb-empty__icon" aria-hidden="true">🎧</div>
@@ -95,10 +105,19 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
               Download call history (CSV)
             </button>
             <span className="muted small">Scores per call and per rubric skill, for a spreadsheet or your coach.</span>
+            {confirmId === 'all' ? (
+              <span className="pp-confirm" role="group" aria-label="Confirm delete all calls">
+                <span className="small">Delete all {history.length} calls and their hand scores?</span>
+                <button type="button" className="kb-btn kb-btn--sm kb-btn--danger" onClick={confirmDelete}>Delete all</button>
+                <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost" onClick={() => setConfirmId(null)}>Cancel</button>
+              </span>
+            ) : (
+              <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost pp-clear" onClick={() => { setConfirmId('all'); setDeleteMsg('') }}>Delete all calls</button>
+            )}
           </div>
           <div className="kb-table-wrap">
             <table className="kb-table">
-              <thead><tr><th>When</th><th>Buyer</th><th>Outcome</th><th className="num">Score</th><th><span className="kb-sr">Open</span></th></tr></thead>
+              <thead><tr><th>When</th><th>Buyer</th><th>Outcome</th><th className="num">Score</th><th><span className="kb-sr">Actions</span></th></tr></thead>
               <tbody>
                 {history.map((c) => (
                   <tr key={c.id}>
@@ -106,7 +125,19 @@ export default function Home({ history, customs = [], onStart, onOpen, onSample,
                     <td>{c.personaName ?? getPersona(c.personaId).name}</td>
                     <td>{c.outcome === 'won' ? <span className="kb-pill kb-pill--good">Next step</span> : c.outcome === 'lost' ? <span className="kb-pill kb-pill--bad">Hung up</span> : <span className="kb-pill kb-pill--neutral">Open</span>}</td>
                     <td className="num"><b>{c.score.overall}</b>/100</td>
-                    <td><button className="kb-btn kb-btn--sm kb-btn--secondary" onClick={() => onOpen(c)}>Open</button></td>
+                    <td className="pp-row-actions">
+                      {confirmId === c.id ? (
+                        <>
+                          <button type="button" className="kb-btn kb-btn--sm kb-btn--danger" onClick={confirmDelete}>Confirm delete</button>
+                          <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost" onClick={() => setConfirmId(null)}>Cancel</button>
+                        </>
+                      ) : (
+                        <>
+                          <button type="button" className="kb-btn kb-btn--sm kb-btn--secondary" onClick={() => onOpen(c)}>Open</button>
+                          <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost" aria-label={`Delete call from ${new Date(c.createdAt).toLocaleString()}`} onClick={() => { setConfirmId(c.id); setDeleteMsg('') }}>Delete</button>
+                        </>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

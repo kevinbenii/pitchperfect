@@ -23,7 +23,7 @@
 - **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next
 - **Talk analytics**: talk share, questions asked, filler words, pace, longest monologue
 - **Progress tracking:** average, best score, trend and your weakest rubric skill across saved calls, with a score sparkline and a three-step drill for that skill (one click starts a call with the buyer who tests it hardest); download your call history as a CSV (overall + each rubric skill per call)
-- **Call history and a hand-scoring tool** for building a real validation set
+- **Call history and a hand-scoring tool** for building a real validation set; delete one call or all of them (with their hand scores) from this browser at any time
 - **Measured evaluation**: scripted strong vs weak reps and scorer-vs-label agreement, rebuilt with one command
 
 ## Results (v0.1)

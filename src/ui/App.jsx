@@ -3,7 +3,7 @@ import { PERSONAS, getPersona, setCustomPersonas } from '../core/personas.js'
 import { newSession, repTurn } from '../core/session.js'
 import { scoreWithJudge } from '../core/judge.js'
 import { SCRIPTS } from '../../eval/scripts.js'
-import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas, download } from './storage.js'
+import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas, download, deleteCall, clearHistory } from './storage.js'
 import { LIMITS, PERSONA_FILE, personaToFile, personaFromFile } from '../core/customPersona.js'
 import Home from './Home.jsx'
 import Call from './Call.jsx'
@@ -75,7 +75,7 @@ export default function App() {
         </button>
       </KbHeader>
       <main id="main" className="pp-main">
-        {view.name === 'home' && <Home history={history} customs={customs} onBuild={(persona) => setBuilder({ persona })} onExport={exportPersona} onImport={importPersona} importMsg={importMsg} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
+        {view.name === 'home' && <Home history={history} onDelete={(id) => setHistory(deleteCall(id))} onClearAll={() => setHistory(clearHistory())} customs={customs} onBuild={(persona) => setBuilder({ persona })} onExport={exportPersona} onImport={importPersona} importMsg={importMsg} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
         {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>
