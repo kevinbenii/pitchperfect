@@ -158,3 +158,20 @@ body { margin: 0; background: var(--kb-bg); }
 .pp-row-actions { white-space: nowrap; display: flex; gap: 0.375rem; justify-content: flex-end; }
 .pp-delete-msg { margin: 0 0 0.5rem; }
 .pp-delete-msg:empty { display: none; }
+
+/* Scorecard print / save as PDF: only the scorecard, no app chrome or controls */
+.print-only { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  .kb-header, .kb-footer, .kb-skip, .no-print, .score .row, .toast { display: none !important; }
+  .print-only { display: block; }
+  body, .kb-root { background: #fff !important; }
+  .score { max-width: none; padding: 0; }
+  .score-top, .card:not(.transcript), .dim { box-shadow: none !important; break-inside: avoid; }
+  .transcript { box-shadow: none !important; }
+  .score .grid2 { display: block !important; }
+  .score .grid2 > .card { margin-bottom: var(--kb-s3); }
+  .transcript { max-height: none !important; overflow: visible !important; }
+  .transcript p { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

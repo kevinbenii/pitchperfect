@@ -109,3 +109,15 @@ export function focusDrill(summary) {
   if (!w || !Object.hasOwn(DRILLS, w.id)) return null
   return { skill: w.id, label: w.label, avg: w.avg, ...DRILLS[w.id] }
 }
+
+/**
+ * Title used while printing a scorecard; browsers use it as the default PDF file name.
+ * Only letters, digits, spaces, dots and dashes are kept from the buyer name (max 40 chars);
+ * the date comes from call.createdAt (YYYY-MM-DD) and is left out when it is not a valid date.
+ */
+export function scorecardPrintTitle(call, buyerName) {
+  const name = String(buyerName ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} .-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 40).trim()
+  const t = Date.parse(call?.createdAt ?? '')
+  const date = Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : ''
+  return ['PitchPerfect scorecard', name, date].filter(Boolean).join(' - ')
+}

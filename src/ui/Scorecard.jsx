@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { RUBRIC, coachingTips } from '../core/rubric.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
+import { scorecardPrintTitle } from '../core/progress.js'
 
 const grade = (s) => (s >= 85 ? 'A' : s >= 70 ? 'B' : s >= 55 ? 'C' : s >= 40 ? 'D' : 'F')
 
@@ -13,6 +14,15 @@ export default function Scorecard({ call, onHome, onRetry }) {
   const [hand, setHand] = useState(() => loadHandScores().find((c) => c.id === call.id)?.labels ?? {})
   const [saved, setSaved] = useState(false)
   const handDone = RUBRIC.every((d) => hand[d.id])
+
+  // The print stylesheet shows only the scorecard; the title becomes the PDF file name.
+  const printScorecard = () => {
+    const before = document.title
+    const restore = () => { document.title = before; window.removeEventListener('afterprint', restore) }
+    window.addEventListener('afterprint', restore)
+    document.title = scorecardPrintTitle(call, call.personaName ?? p.name)
+    window.print()
+  }
 
   return (
     <div className="score kb-container">
@@ -26,10 +36,12 @@ export default function Scorecard({ call, onHome, onRetry }) {
             {call.outcome === 'won' ? <span className="kb-pill kb-pill--good">✓ Next step booked</span> : call.outcome === 'lost' ? <span className="kb-pill kb-pill--bad">Buyer hung up</span> : <span className="kb-pill kb-pill--neutral">No next step yet</span>}
             {call.sample && <span className="kb-pill">Sample call</span>}
           </div>
+          <div className="print-only muted small">PitchPerfect practice call{call.createdAt && Number.isFinite(Date.parse(call.createdAt)) ? ` · ${new Date(call.createdAt).toLocaleString()}` : ''}</div>
           <div className="muted small">Scored by {score.method === 'heuristic' ? 'the built-in heuristic rubric (offline)' : `LLM judge (${score.method.slice(4)})`}{score.judgeError ? ` · LLM judge failed (${score.judgeError}), heuristic used` : ''}{call.sample ? ' · sample call played by a scripted rep' : ''}</div>
           <div className="row">
             <button className="kb-btn kb-btn--primary" onClick={onRetry}>Try again</button>
             <button className="kb-btn kb-btn--secondary" onClick={() => download(`${call.id}.json`, call)}>Download transcript</button>
+            <button type="button" className="kb-btn kb-btn--secondary" onClick={printScorecard}>Print or save (PDF)</button>
             <button className="kb-btn kb-btn--ghost" onClick={onHome}>All buyers</button>
           </div>
         </div>
@@ -66,7 +78,7 @@ export default function Scorecard({ call, onHome, onRetry }) {
           <h3>Transcript</h3>
           {call.turns.map((t, i) => <p key={i}><b>{t.speaker === 'rep' ? 'You' : p.name.split(' ')[0]}:</b> {t.text}</p>)}
         </div>
-        <div className="card">
+        <div className="card no-print">
           <h3>Hand-score this call</h3>
           <p className="muted small">Scoring calls yourself builds the validation set for the AI judge. Score before you read the numbers above if you can.</p>
           {RUBRIC.map((d) => (

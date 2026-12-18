@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressSummary, sparkPoints, historyToCsv, csvCell } from '../src/core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle } from '../src/core/progress.js'
 
 const call = (day, overall, scores = {}) => ({ id: `c${day}`, createdAt: `2026-12-0${day}T10:00:00Z`, score: { overall, scores } })
 
@@ -75,5 +75,20 @@ describe('focusDrill', () => {
     expect(focusDrill(null)).toBeNull()
     expect(focusDrill({ weakest: null })).toBeNull()
     expect(focusDrill({ weakest: { id: 'constructor' } })).toBeNull()
+  })
+})
+
+describe('scorecardPrintTitle', () => {
+  it('builds a file-name-safe title from the buyer and date', () => {
+    expect(scorecardPrintTitle({ createdAt: '2026-12-18T14:05:00.000Z' }, 'Dana Cole')).toBe('PitchPerfect scorecard - Dana Cole - 2026-12-18')
+  })
+  it('strips path and markup characters and caps the length', () => {
+    const t = scorecardPrintTitle({ createdAt: '2026-12-18T00:00:00Z' }, '../<script>alert(1)</script>/x'.repeat(5))
+    expect(t).not.toMatch(/[<>/\\()]/)
+    expect(t.length).toBeLessThanOrEqual('PitchPerfect scorecard - '.length + 40 + ' - 2026-12-18'.length)
+  })
+  it('drops a missing name or bad date', () => {
+    expect(scorecardPrintTitle({ createdAt: 'nope' }, '')).toBe('PitchPerfect scorecard')
+    expect(scorecardPrintTitle(null, 'Kofi Mensah')).toBe('PitchPerfect scorecard - Kofi Mensah')
   })
 })
