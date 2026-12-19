@@ -1,4 +1,5 @@
 import { LIMITS, sanitizeStoredPersonas } from '../core/customPersona.js'
+import { parseWeeklyGoal } from '../core/progress.js'
 
 const KEY_SETTINGS = 'pp.settings.v1'
 const KEY_HISTORY = 'pp.history.v1'
@@ -6,6 +7,7 @@ const KEY_LABELS = 'pp.handScores.v1'
 
 const KEY_APIKEY = 'pp.apiKey.v1'
 const KEY_PERSONAS = 'pp.personas.v1'
+const KEY_GOAL = 'pp.weeklyGoal.v1'
 
 export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true }
 const read = (k, d, store = localStorage) => { try { return JSON.parse(store.getItem(k)) ?? d } catch { return d } }
@@ -50,6 +52,9 @@ export function clearHistory() {
   localStorage.removeItem(KEY_LABELS)
   return []
 }
+// Weekly practice goal (calls per week), re-validated on read.
+export const loadWeeklyGoal = () => parseWeeklyGoal(read(KEY_GOAL, undefined) ?? 'default')
+export const saveWeeklyGoal = (n) => write(KEY_GOAL, parseWeeklyGoal(n))
 export const loadHandScores = () => read(KEY_LABELS, [])
 export const saveHandScore = (call) => write(KEY_LABELS, [call, ...loadHandScores().filter((c) => c.id !== call.id)])
 

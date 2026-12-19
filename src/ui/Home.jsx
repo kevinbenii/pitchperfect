@@ -1,6 +1,6 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
-import { progressSummary, sparkPoints, historyToCsv, focusDrill } from '../core/progress.js'
-import { downloadText } from './storage.js'
+import { progressSummary, sparkPoints, historyToCsv, focusDrill, weeklyGoal, GOAL_LIMITS } from '../core/progress.js'
+import { downloadText, loadWeeklyGoal, saveWeeklyGoal } from './storage.js'
 import { useState } from 'react'
 import { LIMITS } from '../core/customPersona.js'
 
@@ -169,6 +169,7 @@ function Progress({ history, onStart }) {
           <polyline points={sparkPoints(p.series)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       )}
+      <WeeklyGoal history={history} />
       <p className="muted small">{trendText}.{p.weakest && <> Focus next on <b>{p.weakest.label}</b> (average {p.weakest.avg}/5).</>}</p>
       {drill && drillBuyer && (
         <div className="pp-drill" aria-labelledby="pp-drill-title">
@@ -179,6 +180,29 @@ function Progress({ history, onStart }) {
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+function WeeklyGoal({ history }) {
+  const [goal, setGoal] = useState(loadWeeklyGoal)
+  const w = weeklyGoal(history, goal)
+  const change = (v) => { saveWeeklyGoal(v); setGoal(loadWeeklyGoal()) }
+  const status = w.met
+    ? `Goal met for this week.${w.streak > 1 ? ` ${w.streak}-week streak.` : ''}`
+    : `${w.left} more ${w.left === 1 ? 'call' : 'calls'} to reach your goal this week.${w.streak ? ` ${w.streak}-week streak so far.` : ''}`
+  return (
+    <div className="pp-goal">
+      <div className="pp-goal__row">
+        <span className="small"><b>This week:</b> {w.done} of {w.goal} practice {w.goal === 1 ? 'call' : 'calls'}</span>
+        <label className="pp-goal__pick small">Weekly goal
+          <select className="kb-select" value={w.goal} onChange={(e) => change(e.target.value)}>
+            {Array.from({ length: GOAL_LIMITS.max }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+      </div>
+      <progress className="pp-goal__bar" max={w.goal} value={Math.min(w.done, w.goal)} aria-label={`${w.done} of ${w.goal} calls this week`} />
+      <p className="muted small" role="status">{status}</p>
     </div>
   )
 }

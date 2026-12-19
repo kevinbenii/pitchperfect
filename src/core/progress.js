@@ -121,3 +121,46 @@ export function scorecardPrintTitle(call, buyerName) {
   const date = Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : ''
   return ['PitchPerfect scorecard', name, date].filter(Boolean).join(' - ')
 }
+
+// --- Weekly practice goal -------------------------------------------------------------------
+// Weeks start on Monday, local time. A week counts towards the streak when it has at least
+// `goal` saved calls; the current week only extends the streak once its goal is met, and an
+// unfinished current week never breaks it.
+export const GOAL_LIMITS = { min: 1, max: 14, fallback: 3 }
+
+/** Coerce a stored or typed goal into a whole number of calls per week. */
+export function parseWeeklyGoal(v) {
+  const n = Math.round(Number(v))
+  if (!Number.isFinite(n)) return GOAL_LIMITS.fallback
+  return Math.max(GOAL_LIMITS.min, Math.min(GOAL_LIMITS.max, n))
+}
+
+/** Local-time Monday 00:00 of the week containing date `d`. */
+export function weekStart(d) {
+  const x = new Date(d)
+  x.setHours(0, 0, 0, 0)
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7))
+  return x
+}
+
+/** { goal, done, left, met, streak } for the week containing `now`. */
+export function weeklyGoal(history, goal, now = new Date()) {
+  const g = parseWeeklyGoal(goal)
+  const counts = new Map()
+  for (const c of Array.isArray(history) ? history : []) {
+    const t = Date.parse(c?.createdAt)
+    if (!Number.isFinite(t) || t > now.getTime()) continue
+    const k = weekStart(t).getTime()
+    counts.set(k, (counts.get(k) || 0) + 1)
+  }
+  const thisWeek = weekStart(now)
+  const done = counts.get(thisWeek.getTime()) || 0
+  let streak = done >= g ? 1 : 0
+  const w = new Date(thisWeek)
+  for (let i = 0; i < 520; i++) {
+    w.setDate(w.getDate() - 7)
+    if ((counts.get(weekStart(w).getTime()) || 0) >= g) streak++
+    else break
+  }
+  return { goal: g, done, left: Math.max(0, g - done), met: done >= g, streak }
+}

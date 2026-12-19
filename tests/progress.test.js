@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle } from '../src/core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal } from '../src/core/progress.js'
 
 const call = (day, overall, scores = {}) => ({ id: `c${day}`, createdAt: `2026-12-0${day}T10:00:00Z`, score: { overall, scores } })
 
@@ -90,5 +90,32 @@ describe('scorecardPrintTitle', () => {
   it('drops a missing name or bad date', () => {
     expect(scorecardPrintTitle({ createdAt: 'nope' }, '')).toBe('PitchPerfect scorecard')
     expect(scorecardPrintTitle(null, 'Kofi Mensah')).toBe('PitchPerfect scorecard - Kofi Mensah')
+  })
+})
+
+describe('weekly practice goal', () => {
+  // Wednesday 17 Dec 2025, local time; that week starts Monday 15 Dec.
+  const now = new Date(2025, 11, 17, 12, 0)
+  const at = (y, m, d, h = 10) => ({ createdAt: new Date(y, m, d, h).toISOString() })
+  it('parses goals into 1-14 whole calls', () => {
+    expect(parseWeeklyGoal('5')).toBe(5)
+    expect(parseWeeklyGoal(0)).toBe(1)
+    expect(parseWeeklyGoal(99)).toBe(14)
+    expect(parseWeeklyGoal('abc')).toBe(3)
+    expect(parseWeeklyGoal(null)).toBe(1)
+  })
+  it('weeks start on Monday', () => {
+    expect(weekStart(new Date(2025, 11, 21, 23)).getDate()).toBe(15)
+    expect(weekStart(new Date(2025, 11, 15, 0, 5)).getDate()).toBe(15)
+  })
+  it('counts this week and keeps the streak while the week is still open', () => {
+    const h = [at(2025, 11, 16), at(2025, 11, 9), at(2025, 11, 10), at(2025, 11, 2), at(2025, 11, 3)]
+    expect(weeklyGoal(h, 2, now)).toEqual({ goal: 2, done: 1, left: 1, met: false, streak: 2 })
+    expect(weeklyGoal([...h, at(2025, 11, 17, 9)], 2, now)).toMatchObject({ done: 2, met: true, streak: 3 })
+  })
+  it('a missed week breaks the streak; bad or future dates are ignored', () => {
+    const h = [at(2025, 11, 9), at(2025, 10, 25), { createdAt: 'nope' }, at(2025, 11, 19)]
+    expect(weeklyGoal(h, 1, now)).toMatchObject({ done: 0, streak: 1 })
+    expect(weeklyGoal(undefined, 3, now)).toEqual({ goal: 3, done: 0, left: 3, met: false, streak: 0 })
   })
 })
