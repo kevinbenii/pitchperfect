@@ -1,5 +1,5 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
-import { progressSummary, sparkPoints, historyToCsv, focusDrill, weeklyGoal, GOAL_LIMITS } from '../core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, buyerStats, focusDrill, weeklyGoal, GOAL_LIMITS } from '../core/progress.js'
 import { downloadText, loadWeeklyGoal, saveWeeklyGoal } from './storage.js'
 import { useState } from 'react'
 import { LIMITS } from '../core/customPersona.js'
@@ -170,6 +170,7 @@ function Progress({ history, onStart }) {
         </svg>
       )}
       <WeeklyGoal history={history} />
+      <ByBuyer history={history} />
       <p className="muted small">{trendText}.{p.weakest && <> Focus next on <b>{p.weakest.label}</b> (average {p.weakest.avg}/5).</>}</p>
       {drill && drillBuyer && (
         <div className="pp-drill" aria-labelledby="pp-drill-title">
@@ -180,6 +181,33 @@ function Progress({ history, onStart }) {
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+function ByBuyer({ history }) {
+  const rows = buyerStats(history, (c) => c.personaName ?? getPersona(c.personaId).name)
+  if (rows.length < 2) return null
+  return (
+    <div className="pp-buyers">
+      <h3 id="pp-buyers-title" className="pp-buyers__title">By buyer</h3>
+      <div className="kb-table-wrap">
+        <table className="kb-table" aria-labelledby="pp-buyers-title">
+          <thead><tr><th>Buyer</th><th className="num">Calls</th><th className="num">Average</th><th className="num">Best</th><th className="num">Latest</th><th className="num">Next step</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key}>
+                <td>{r.name}</td>
+                <td className="num">{r.calls}</td>
+                <td className="num"><b>{r.average}</b></td>
+                <td className="num">{r.best}</td>
+                <td className="num">{r.latest}</td>
+                <td className="num">{r.nextSteps} of {r.calls} ({r.nextStepRate}%)</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

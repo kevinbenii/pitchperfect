@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal } from '../src/core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal, buyerStats } from '../src/core/progress.js'
 
 const call = (day, overall, scores = {}) => ({ id: `c${day}`, createdAt: `2026-12-0${day}T10:00:00Z`, score: { overall, scores } })
 
@@ -117,5 +117,32 @@ describe('weekly practice goal', () => {
     const h = [at(2025, 11, 9), at(2025, 10, 25), { createdAt: 'nope' }, at(2025, 11, 19)]
     expect(weeklyGoal(h, 1, now)).toMatchObject({ done: 0, streak: 1 })
     expect(weeklyGoal(undefined, 3, now)).toEqual({ goal: 3, done: 0, left: 3, met: false, streak: 0 })
+  })
+})
+
+describe('buyerStats', () => {
+  const call = (personaId, overall, createdAt, outcome = 'open', personaName) => ({ personaId, personaName, outcome, createdAt, score: { overall } })
+  const history = [
+    call('cfo', 80, '2026-12-03T10:00:00Z', 'won'),
+    call('owner', 50, '2026-12-01T10:00:00Z'),
+    call('cfo', 60, '2026-12-02T10:00:00Z', 'lost'),
+    call('owner', 70, '2026-12-04T10:00:00Z', 'won'),
+    call('cfo', 120, '2026-12-05T10:00:00Z', 'won'),
+    { personaId: 'it', createdAt: '2026-12-06T10:00:00Z', score: {} },
+  ]
+  it('groups by buyer with average, best, latest and next-step rate', () => {
+    const rows = buyerStats(history)
+    expect(rows.map((r) => r.key)).toEqual(['cfo', 'owner'])
+    expect(rows[0]).toMatchObject({ calls: 3, average: 80, best: 100, latest: 100, nextSteps: 2, nextStepRate: 67 })
+    expect(rows[1]).toMatchObject({ calls: 2, average: 60, best: 70, latest: 70, nextSteps: 1, nextStepRate: 50 })
+  })
+  it('uses the given names and keeps custom buyers apart', () => {
+    const rows = buyerStats([call('custom-a', 40, '2026-12-01T00:00:00Z', 'open', 'Dana'), call('custom-b', 90, '2026-12-02T00:00:00Z', 'won', 'Dana')], (c) => c.personaName)
+    expect(rows).toHaveLength(2)
+    expect(rows.every((r) => r.name === 'Dana')).toBe(true)
+  })
+  it('is empty for missing or junk history', () => {
+    expect(buyerStats(undefined)).toEqual([])
+    expect(buyerStats([null, { score: { overall: 'x' } }])).toEqual([])
   })
 })

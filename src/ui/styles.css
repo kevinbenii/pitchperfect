@@ -184,3 +184,6 @@ body { margin: 0; background: var(--kb-bg); }
 .pp-goal__bar { width: 100%; height: 8px; accent-color: var(--kb-accent); }
 .pp-goal p { margin: 0; }
 @media print { .pp-goal { display: none; } }
+
+.pp-buyers { display: grid; gap: 6px; }
+.pp-buyers__title { font-size: 1rem; margin: 4px 0 0; }

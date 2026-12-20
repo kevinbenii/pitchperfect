@@ -77,6 +77,39 @@ export function historyToCsv(history, nameOf = (c) => c.personaName ?? c.persona
   return [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 
+// --- Per-buyer breakdown -------------------------------------------------------------------
+/**
+ * Scores grouped by buyer: calls, average, best, latest and how many ended with a next step.
+ * history: saved calls (any order). keyOf(call) groups (persona id), nameOf(call) labels the row.
+ * Rows are sorted by calls (most first), then name. Calls without a numeric score are skipped.
+ */
+export function buyerStats(history, nameOf = (c) => c.personaName ?? c.personaId ?? '', keyOf = (c) => c.personaId ?? nameOf(c)) {
+  const calls = (Array.isArray(history) ? history : [])
+    .filter((c) => num(c?.score?.overall) != null)
+    .slice()
+    .sort((a, b) => (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0))
+  const groups = new Map()
+  for (const c of calls) {
+    const key = String(keyOf(c) ?? '')
+    if (!groups.has(key)) groups.set(key, { key, name: String(nameOf(c) ?? '').slice(0, 80), scores: [], won: 0 })
+    const g = groups.get(key)
+    g.scores.push(Math.max(0, Math.min(100, c.score.overall)))
+    if (c.outcome === 'won') g.won += 1
+  }
+  return [...groups.values()]
+    .map((g) => ({
+      key: g.key,
+      name: g.name,
+      calls: g.scores.length,
+      average: Math.round(avg(g.scores)),
+      best: Math.max(...g.scores),
+      latest: g.scores[g.scores.length - 1],
+      nextSteps: g.won,
+      nextStepRate: Math.round((g.won / g.scores.length) * 100),
+    }))
+    .sort((a, b) => b.calls - a.calls || a.name.localeCompare(b.name))
+}
+
 // --- Focus drill ------------------------------------------------------------------------------
 // A short, concrete practice plan for the weakest rubric skill, with the built-in buyer that
 // tests that skill hardest. Steps follow the rubric's level-5 anchor so the scorer rewards them.
