@@ -155,6 +155,27 @@ export function scorecardPrintTitle(call, buyerName) {
   return ['PitchPerfect scorecard', name, date].filter(Boolean).join(' - ')
 }
 
+// Plain-text scorecard summary to paste into a message to a coach or manager.
+// Scores and tips only: the transcript is left out on purpose, so nothing the buyer or rep said is shared.
+export function scorecardSummaryText(call, buyerName, rubric, tips = []) {
+  const s = call?.score ?? {}
+  const clean = (v, max = 160) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max)
+  const overall = Number.isFinite(s.overall) ? Math.round(s.overall) : null
+  const t = Date.parse(call?.createdAt ?? '')
+  const outcome = call?.outcome === 'won' ? 'next step booked' : call?.outcome === 'lost' ? 'buyer hung up' : 'no next step yet'
+  const lines = [
+    `PitchPerfect practice call${buyerName ? ` with ${clean(buyerName, 60)}` : ''}${Number.isFinite(t) ? ` (${new Date(t).toISOString().slice(0, 10)})` : ''}`,
+    `Overall: ${overall == null ? 'n/a' : `${overall}/100`} · ${outcome}`,
+    ...(rubric || []).map((d) => {
+      const v = s.scores?.[d.id]
+      return `- ${clean(d.label, 40)}: ${Number.isInteger(v) && v >= 1 && v <= 5 ? `${v}/5` : 'n/a'}`
+    }),
+  ]
+  const fixes = (tips || []).slice(0, 3)
+  if (fixes.length) lines.push('Fix next:', ...fixes.map((x, i) => `${i + 1}. ${clean(x.label, 40)}: ${clean(x.tip)}`))
+  return lines.join('\n')
+}
+
 // --- Weekly practice goal -------------------------------------------------------------------
 // Weeks start on Monday, local time. A week counts towards the streak when it has at least
 // `goal` saved calls; the current week only extends the streak once its goal is met, and an

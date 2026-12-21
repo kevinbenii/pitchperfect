@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { RUBRIC, coachingTips } from '../core/rubric.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
-import { scorecardPrintTitle } from '../core/progress.js'
+import { scorecardPrintTitle, scorecardSummaryText } from '../core/progress.js'
 
 const grade = (s) => (s >= 85 ? 'A' : s >= 70 ? 'B' : s >= 55 ? 'C' : s >= 40 ? 'D' : 'F')
 
@@ -14,6 +14,18 @@ export default function Scorecard({ call, onHome, onRetry }) {
   const [hand, setHand] = useState(() => loadHandScores().find((c) => c.id === call.id)?.labels ?? {})
   const [saved, setSaved] = useState(false)
   const handDone = RUBRIC.every((d) => hand[d.id])
+  const [copyState, setCopyState] = useState('') // '' | 'copied' | 'manual'
+  const summary = scorecardSummaryText(call, call.personaName ?? p.name, RUBRIC, tips)
+
+  // Copies a short text summary (no transcript). If the clipboard is blocked, show the text to copy by hand.
+  const copySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(summary)
+      setCopyState('copied')
+    } catch {
+      setCopyState('manual')
+    }
+  }
 
   // The print stylesheet shows only the scorecard; the title becomes the PDF file name.
   const printScorecard = () => {
@@ -42,8 +54,15 @@ export default function Scorecard({ call, onHome, onRetry }) {
             <button className="kb-btn kb-btn--primary" onClick={onRetry}>Try again</button>
             <button className="kb-btn kb-btn--secondary" onClick={() => download(`${call.id}.json`, call)}>Download transcript</button>
             <button type="button" className="kb-btn kb-btn--secondary" onClick={printScorecard}>Print or save (PDF)</button>
+            <button type="button" className="kb-btn kb-btn--secondary no-print" onClick={copySummary}>{copyState === 'copied' ? 'Summary copied' : 'Copy summary'}</button>
             <button className="kb-btn kb-btn--ghost" onClick={onHome}>All buyers</button>
           </div>
+          <span className="kb-sr" role="status">{copyState === 'copied' ? 'Scorecard summary copied to clipboard' : ''}</span>
+          {copyState === 'manual' && (
+            <label className="kb-field no-print">Copy this summary (scores and tips only, no transcript)
+              <textarea className="kb-textarea" readOnly rows={8} value={summary} onFocus={(e) => e.target.select()} />
+            </label>
+          )}
         </div>
       </section>
 

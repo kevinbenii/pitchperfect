@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal, buyerStats } from '../src/core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal, buyerStats, scorecardSummaryText } from '../src/core/progress.js'
 
 const call = (day, overall, scores = {}) => ({ id: `c${day}`, createdAt: `2026-12-0${day}T10:00:00Z`, score: { overall, scores } })
 
@@ -144,5 +144,28 @@ describe('buyerStats', () => {
   it('is empty for missing or junk history', () => {
     expect(buyerStats(undefined)).toEqual([])
     expect(buyerStats([null, { score: { overall: 'x' } }])).toEqual([])
+  })
+})
+
+describe('scorecardSummaryText', () => {
+  const rubric = [{ id: 'discovery', label: 'Discovery' }, { id: 'close', label: 'Close' }]
+  const c = { createdAt: '2026-12-21T09:00:00Z', outcome: 'won', score: { overall: 82.4, scores: { discovery: 4, close: 9 } }, turns: [{ speaker: 'rep', text: 'SECRET PRICING' }] }
+  it('lists overall, outcome, each skill and up to three tips', () => {
+    const t = scorecardSummaryText(c, 'Dana Cole', rubric, [{ label: 'Close', tip: 'Ask for a date.' }, { label: 'a', tip: 'b' }, { label: 'c', tip: 'd' }, { label: 'e', tip: 'f' }])
+    expect(t).toContain('PitchPerfect practice call with Dana Cole (2026-12-21)')
+    expect(t).toContain('Overall: 82/100 · next step booked')
+    expect(t).toContain('- Discovery: 4/5')
+    expect(t).toContain('- Close: n/a')
+    expect(t).toContain('1. Close: Ask for a date.')
+    expect(t).not.toContain('e: f')
+  })
+  it('never includes the transcript and strips control characters', () => {
+    const t = scorecardSummaryText(c, 'Bad\u0007Name\nInjected', rubric, [])
+    expect(t).not.toContain('SECRET')
+    expect(t).not.toContain('\u0007')
+    expect(t.split('\n')[0]).toBe('PitchPerfect practice call with Bad Name Injected (2026-12-21)')
+  })
+  it('copes with a missing score', () => {
+    expect(scorecardSummaryText({}, '', rubric)).toContain('Overall: n/a · no next step yet')
   })
 })
