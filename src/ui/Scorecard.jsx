@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { RUBRIC, coachingTips } from '../core/rubric.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
-import { scorecardPrintTitle, scorecardSummaryText } from '../core/progress.js'
+import { scorecardPrintTitle, scorecardSummaryText, changeSinceLast } from '../core/progress.js'
 
 const grade = (s) => (s >= 85 ? 'A' : s >= 70 ? 'B' : s >= 55 ? 'C' : s >= 40 ? 'D' : 'F')
 
-export default function Scorecard({ call, onHome, onRetry }) {
+export default function Scorecard({ call, history, onHome, onRetry }) {
   const p = getPersona(call.personaId)
   const { score } = call
   const a = score.analytics
@@ -14,6 +14,7 @@ export default function Scorecard({ call, onHome, onRetry }) {
   const [hand, setHand] = useState(() => loadHandScores().find((c) => c.id === call.id)?.labels ?? {})
   const [saved, setSaved] = useState(false)
   const handDone = RUBRIC.every((d) => hand[d.id])
+  const since = changeSinceLast(call, history)
   const [copyState, setCopyState] = useState('') // '' | 'copied' | 'manual'
   const summary = scorecardSummaryText(call, call.personaName ?? p.name, RUBRIC, tips)
 
@@ -66,6 +67,8 @@ export default function Scorecard({ call, onHome, onRetry }) {
         </div>
       </section>
 
+      {since && <SinceLast since={since} />}
+
       <section className="dims">
         {RUBRIC.map((d) => (
           <div key={d.id} className="dim">
@@ -113,6 +116,24 @@ export default function Scorecard({ call, onHome, onRetry }) {
         </div>
       </section>
     </div>
+  )
+}
+
+const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0')
+const tone = (n) => (n > 0 ? 'kb-pill--good' : n < 0 ? 'kb-pill--bad' : 'kb-pill--neutral')
+
+function SinceLast({ since }) {
+  return (
+    <section className="card since" aria-labelledby="since-title">
+      <h3 id="since-title">Since your last call with this buyer</h3>
+      <p>
+        Overall {since.before} → <b>{since.after}</b> <span className={`kb-pill ${tone(since.change)}`}>{signed(since.change)}</span>
+        <span className="muted small"> compared with {new Date(since.date).toLocaleDateString()}</span>
+      </p>
+      <ul>
+        {since.dims.map((d) => <li key={d.id}>{d.label} <span className="muted">{d.before} → {d.after}</span> <span className={`kb-pill ${tone(d.change)}`}>{signed(d.change)}</span></li>)}
+      </ul>
+    </section>
   )
 }
 

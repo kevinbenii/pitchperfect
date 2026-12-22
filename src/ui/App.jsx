@@ -59,6 +59,9 @@ export default function App() {
     if (demo) sampleCall(PERSONAS.some((p) => p.id === demo) ? demo : 'cfo').then((call) => setView({ name: 'score', call }))
   }, [])
 
+  // A new screen starts at the top, even when it was opened from far down the page.
+  useEffect(() => { window.scrollTo(0, 0) }, [view])
+
   const updateSettings = (s) => { setSettings(s); saveSettings(s) }
   const finish = (call) => { if (!call.sample) { saveCall(call); setHistory(loadHistory()) } setView({ name: 'score', call }) }
 
@@ -77,7 +80,7 @@ export default function App() {
       <main id="main" className="pp-main">
         {view.name === 'home' && <Home history={history} onDelete={(id) => setHistory(deleteCall(id))} onClearAll={() => setHistory(clearHistory())} customs={customs} onBuild={(persona) => setBuilder({ persona })} onExport={exportPersona} onImport={importPersona} importMsg={importMsg} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
-        {view.name === 'score' && <Scorecard call={view.call} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
+        {view.name === 'score' && <Scorecard call={view.call} history={history} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>
       {builder && <PersonaBuilder persona={builder.persona} settings={settings} onSave={savePersona} onDelete={deletePersona} onClose={() => setBuilder(null)} />}
       {showSettings && <Settings settings={settings} onChange={updateSettings} onClose={() => setShowSettings(false)} />}

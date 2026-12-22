@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal, buyerStats, scorecardSummaryText } from '../src/core/progress.js'
+import { progressSummary, sparkPoints, historyToCsv, csvCell, scorecardPrintTitle, parseWeeklyGoal, weekStart, weeklyGoal, buyerStats, scorecardSummaryText, changeSinceLast } from '../src/core/progress.js'
 
 const call = (day, overall, scores = {}) => ({ id: `c${day}`, createdAt: `2026-12-0${day}T10:00:00Z`, score: { overall, scores } })
 
@@ -167,5 +167,21 @@ describe('scorecardSummaryText', () => {
   })
   it('copes with a missing score', () => {
     expect(scorecardSummaryText({}, '', rubric)).toContain('Overall: n/a · no next step yet')
+  })
+})
+
+describe('changeSinceLast', () => {
+  const mk = (id, day, overall, extra = {}) => ({ id, personaId: 'cfo', createdAt: `2026-12-${day}T10:00:00Z`, score: { overall, scores: { discovery: 3, close: 2 } }, ...extra })
+  const now = mk('now', '20', 71, { score: { overall: 71, scores: { discovery: 5, close: 1 } } })
+  it('uses the latest earlier call with the same buyer', () => {
+    const r = changeSinceLast(now, [now, mk('later', '21', 99), mk('other', '19', 10, { personaId: 'it' }), mk('old', '10', 40), mk('prev', '18', 60)])
+    expect(r).toMatchObject({ before: 60, after: 71, change: 11, date: '2026-12-18T10:00:00Z' })
+    expect(r.dims.map((d) => [d.id, d.change])).toEqual([['discovery', 2], ['close', -1]])
+  })
+  it('returns null for samples, first calls and broken history', () => {
+    expect(changeSinceLast({ ...now, sample: true }, [mk('prev', '18', 60)])).toBeNull()
+    expect(changeSinceLast(now, [now])).toBeNull()
+    expect(changeSinceLast(now, [null, { personaId: 'cfo' }, mk('x', '18', 'high'), mk('s', '18', 60, { sample: true })])).toBeNull()
+    expect(changeSinceLast(null, null)).toBeNull()
   })
 })

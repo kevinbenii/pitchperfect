@@ -218,3 +218,30 @@ export function weeklyGoal(history, goal, now = new Date()) {
   }
   return { goal: g, done, left: Math.max(0, g - done), met: done >= g, streak }
 }
+
+// --- Change since the last call with the same buyer ------------------------------------------
+/**
+ * Compares a scored call with the most recent earlier saved call with the same buyer.
+ * Returns { date, before, after, change, dims: [{ id, label, before, after, change }] }, or null
+ * when there is nothing fair to compare (sample call, no earlier call, or no numeric score).
+ */
+export function changeSinceLast(call, history) {
+  const t = Date.parse(call?.createdAt ?? '')
+  const after = num(call?.score?.overall)
+  if (call?.sample || !call?.personaId || !Number.isFinite(t) || after == null) return null
+  let prev = null
+  for (const c of Array.isArray(history) ? history : []) {
+    const ct = Date.parse(c?.createdAt ?? '')
+    if (c?.id === call.id || c?.sample || c?.personaId !== call.personaId) continue
+    if (!Number.isFinite(ct) || ct >= t || num(c.score?.overall) == null) continue
+    if (!prev || ct > Date.parse(prev.createdAt)) prev = c
+  }
+  if (!prev) return null
+  const dims = RUBRIC.map((d) => {
+    const a = num(prev.score.scores?.[d.id])
+    const b = num(call.score.scores?.[d.id])
+    return a == null || b == null ? null : { id: d.id, label: d.label, before: a, after: b, change: b - a }
+  }).filter(Boolean)
+  const before = prev.score.overall
+  return { date: prev.createdAt, before, after, change: Math.round(after - before), dims }
+}

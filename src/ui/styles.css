@@ -187,3 +187,8 @@ body { margin: 0; background: var(--kb-bg); }
 
 .pp-buyers { display: grid; gap: 6px; }
 .pp-buyers__title { font-size: 1rem; margin: 4px 0 0; }
+
+/* Scorecard: change since the last call with the same buyer */
+.since { margin-bottom: var(--kb-s4); }
+.since p { margin: 0 0 var(--kb-s3); }
+.since ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--kb-s2) var(--kb-s5); font-size: var(--kb-text-sm); }
