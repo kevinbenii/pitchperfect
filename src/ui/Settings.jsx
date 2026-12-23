@@ -39,6 +39,7 @@ export default function Settings({ settings, onChange, onClose }) {
           </select>
         </label>
         <label className="check"><input type="checkbox" checked={settings.tts} onChange={(e) => set('tts', e.target.checked)} /> Speak the buyer's replies out loud</label>
+        <label className="check"><input type="checkbox" checked={settings.blindFirst} onChange={(e) => set('blindFirst', e.target.checked)} /> Score my calls myself first (hides the coach's scores until I do)</label>
         <div className="row"><button className="kb-btn kb-btn--primary" onClick={onClose}>Done</button></div>
       </div>
     </div>

@@ -10,7 +10,9 @@ Target: 30 calls, scored blind, before the Feb 7 demo.
 2. Use at least 10 calls with an LLM buyer (Groq or Gemini free tier) so the set isn't all offline-engine text.
 
 ## Score (blind)
-1. On the scorecard, use **Hand-score this call** *before* reading the app's scores (cover the top of the screen).
+1. In Settings, tick **Score my calls myself first**. After each call the app shows only the transcript and the rubric,
+   and reveals its own scores once you save yours. Those labels are exported with `"blind": true`; calls you skipped
+   or re-scored after the reveal are not. Home counts your progress towards 30.
 2. Use the anchors in `src/core/rubric.js` (1, 3 and 5 are defined; 2 and 4 are in between).
 3. For a second rater, export, have them score the same calls, and report inter-rater agreement too.
    If two humans only reach QWK ~0.6, a judge at 0.6 is human-level.

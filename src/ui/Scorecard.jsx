@@ -3,17 +3,23 @@ import { RUBRIC, coachingTips } from '../core/rubric.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
 import { scorecardPrintTitle, scorecardSummaryText, changeSinceLast } from '../core/progress.js'
+import { isComplete, needsBlindScore, compareScores } from '../core/handScore.js'
 
 const grade = (s) => (s >= 85 ? 'A' : s >= 70 ? 'B' : s >= 55 ? 'C' : s >= 40 ? 'D' : 'F')
 
-export default function Scorecard({ call, history, onHome, onRetry }) {
+export default function Scorecard({ call, history, blindFirst = false, onReveal = () => {}, onHome, onRetry }) {
   const p = getPersona(call.personaId)
   const { score } = call
   const a = score.analytics
   const tips = coachingTips(score.scores).map((t) => ({ ...t, tip: score.tips?.[t.id] || t.tip }))
   const [hand, setHand] = useState(() => loadHandScores().find((c) => c.id === call.id)?.labels ?? {})
   const [saved, setSaved] = useState(false)
-  const handDone = RUBRIC.every((d) => hand[d.id])
+  const [hidden, setHidden] = useState(() => needsBlindScore(call, blindFirst, loadHandScores()))
+  const handDone = isComplete(hand)
+  const savedLabels = loadHandScores().find((c) => c.id === call.id)
+  const versus = savedLabels && compareScores(savedLabels.labels, score)
+  // Re-scoring after the reveal is no longer blind, so the flag is only set while scores are hidden.
+  const saveHand = () => { saveHandScore({ id: call.id, personaId: call.personaId, source: 'hand', blind: hidden, labels: hand, turns: call.turns }); setSaved(true) }
   const since = changeSinceLast(call, history)
   const [copyState, setCopyState] = useState('') // '' | 'copied' | 'manual'
   const summary = scorecardSummaryText(call, call.personaName ?? p.name, RUBRIC, tips)
@@ -35,6 +41,15 @@ export default function Scorecard({ call, history, onHome, onRetry }) {
     window.addEventListener('afterprint', restore)
     document.title = scorecardPrintTitle(call, call.personaName ?? p.name)
     window.print()
+  }
+
+  if (hidden) {
+    return (
+      <BlindScore call={call} buyer={call.personaName ?? p.name} hand={hand} done={handDone}
+        onPick={(id, n) => setHand({ ...hand, [id]: n })}
+        onSave={() => { saveHand(); setHidden(false); window.scrollTo(0, 0) }}
+        onSkip={() => { onReveal(call.id); setHidden(false); window.scrollTo(0, 0) }} onHome={onHome} />
+    )
   }
 
   return (
@@ -66,6 +81,8 @@ export default function Scorecard({ call, history, onHome, onRetry }) {
           )}
         </div>
       </section>
+
+      {versus && <Versus versus={versus} blind={savedLabels.blind === true} />}
 
       {since && <SinceLast since={since} />}
 
@@ -110,7 +127,7 @@ export default function Scorecard({ call, history, onHome, onRetry }) {
             </div>
           ))}
           <div className="row">
-            <button className="kb-btn kb-btn--primary" disabled={!handDone} onClick={() => { saveHandScore({ id: call.id, personaId: call.personaId, source: 'hand', labels: hand, turns: call.turns }); setSaved(true) }}>{saved ? 'Saved ✓' : 'Save score'}</button>
+            <button className="kb-btn kb-btn--primary" disabled={!handDone} onClick={saveHand}>{saved ? 'Saved ✓' : 'Save score'}</button>
             <button className="kb-btn kb-btn--secondary" onClick={() => download('hand_scored_calls.json', loadHandScores())}>Export all ({loadHandScores().length})</button>
           </div>
         </div>
@@ -121,6 +138,53 @@ export default function Scorecard({ call, history, onHome, onRetry }) {
 
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0')
 const tone = (n) => (n > 0 ? 'kb-pill--good' : n < 0 ? 'kb-pill--bad' : 'kb-pill--neutral')
+
+function BlindScore({ call, buyer, hand, done, onPick, onSave, onSkip, onHome }) {
+  return (
+    <div className="score kb-container">
+      <section className="blind-head">
+        <span className="kb-eyebrow">Score it yourself first</span>
+        <h1 className="score-title">Call with {buyer}</h1>
+        <p className="muted">Read the transcript and rate each skill. The coach's scores appear when you save, next to yours.</p>
+      </section>
+      <section className="grid2">
+        <div className="card transcript transcript--tall" tabIndex={0} role="region" aria-label="Transcript">
+          <h2 className="blind-h">Transcript</h2>
+          {call.turns.map((t, i) => <p key={i}><b>{t.speaker === 'rep' ? 'You' : buyer.split(' ')[0]}:</b> {t.text}</p>)}
+        </div>
+        <div className="card">
+          <h2 className="blind-h">Your scores</h2>
+          {RUBRIC.map((d) => (
+            <fieldset key={d.id} className="blind-dim">
+              <legend>{d.label}</legend>
+              <div className="blind-dim__pills">
+                {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" className={`pill ${hand[d.id] === n ? 'on' : ''}`} aria-pressed={hand[d.id] === n} aria-label={`${d.label} ${n}`} onClick={() => onPick(d.id, n)}>{n}</button>)}
+              </div>
+              <ul className="muted small">{[1, 3, 5].map((n) => <li key={n}><b>{n}</b> {d.anchors[n]}</li>)}</ul>
+            </fieldset>
+          ))}
+          <div className="row">
+            <button type="button" className="kb-btn kb-btn--primary" disabled={!done} onClick={onSave}>Save and see the coach's scores</button>
+            <button type="button" className="kb-btn kb-btn--ghost" onClick={onSkip}>Skip and show scores</button>
+            <button type="button" className="kb-btn kb-btn--ghost" onClick={onHome}>Score it later</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function Versus({ versus, blind }) {
+  return (
+    <section className="card since" aria-labelledby="versus-title">
+      <h3 id="versus-title">Your scores and the coach's</h3>
+      <p>You gave this call <b>{versus.you}</b>, the coach gave it <b>{versus.coach}</b>. <span className="muted small">{versus.withinOne} of {versus.dims.length} skills within one point{blind ? ', scored blind' : ''}.</span></p>
+      <ul>
+        {versus.dims.map((d) => <li key={d.id}>{d.label} <span className="muted">you {d.you}, coach {d.coach}</span></li>)}
+      </ul>
+    </section>
+  )
+}
 
 function SinceLast({ since }) {
   return (

@@ -9,7 +9,7 @@ const KEY_APIKEY = 'pp.apiKey.v1'
 const KEY_PERSONAS = 'pp.personas.v1'
 const KEY_GOAL = 'pp.weeklyGoal.v1'
 
-export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true }
+export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true, blindFirst: false }
 const read = (k, d, store = localStorage) => { try { return JSON.parse(store.getItem(k)) ?? d } catch { return d } }
 const write = (k, v, store = localStorage) => store.setItem(k, JSON.stringify(v))
 
@@ -45,6 +45,11 @@ export const saveCustomPersonas = (list) => write(KEY_PERSONAS, list.slice(0, LI
 export function deleteCall(id) {
   write(KEY_HISTORY, loadHistory().filter((c) => c.id !== id))
   write(KEY_LABELS, loadHandScores().filter((c) => c.id !== id))
+  return loadHistory()
+}
+// The rep chose to see the coach's scores without scoring the call first, so it no longer counts as blind.
+export function markRevealed(id) {
+  write(KEY_HISTORY, loadHistory().map((c) => (c.id === id ? { ...c, revealed: true } : c)))
   return loadHistory()
 }
 export function clearHistory() {

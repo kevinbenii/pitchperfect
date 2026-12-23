@@ -192,3 +192,12 @@ body { margin: 0; background: var(--kb-bg); }
 .since { margin-top: var(--kb-s4); }
 .since p { margin: 0 0 var(--kb-s3); }
 .since ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--kb-s2) var(--kb-s5); font-size: var(--kb-text-sm); }
+
+/* Blind hand-scoring (Settings > Score my calls myself first) */
+.blind-head { margin: var(--kb-s5) 0 var(--kb-s4); }
+.blind-h { font-size: 1rem; margin: 0 0 var(--kb-s3); }
+.transcript--tall { max-height: 80vh; }
+.blind-dim { border: 0; border-bottom: 1px solid var(--kb-line); margin: 0 0 var(--kb-s3); padding: 0 0 var(--kb-s3); min-width: 0; }
+.blind-dim legend { font-weight: 600; padding: 0 0 6px; }
+.blind-dim__pills { display: flex; gap: 6px; }
+.blind-dim ul { list-style: none; margin: 8px 0 0; padding: 0; } .blind-dim li { margin: 0 0 2px; }

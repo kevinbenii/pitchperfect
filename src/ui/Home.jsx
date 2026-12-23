@@ -1,6 +1,7 @@
 import { PERSONAS, getPersona } from '../core/personas.js'
 import { progressSummary, sparkPoints, historyToCsv, buyerStats, focusDrill, weeklyGoal, GOAL_LIMITS } from '../core/progress.js'
-import { downloadText, loadWeeklyGoal, saveWeeklyGoal } from './storage.js'
+import { needsBlindScore, handScoreProgress } from '../core/handScore.js'
+import { downloadText, loadWeeklyGoal, saveWeeklyGoal, loadHandScores } from './storage.js'
 import { useState } from 'react'
 import { LIMITS } from '../core/customPersona.js'
 
@@ -10,10 +11,14 @@ const STEPS = [
   ['Get scored', 'A 5-part rubric score, talk analytics and the three things to fix next.'],
 ]
 
-export default function Home({ history, customs = [], onDelete = () => {}, onClearAll = () => {}, onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg }) {
+export default function Home({ history, blindFirst = false, customs = [], onDelete = () => {}, onClearAll = () => {}, onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg }) {
   // Deleting asks once, inline (no browser dialogs): confirmId is a call id, or 'all'.
   const [confirmId, setConfirmId] = useState(null)
   const [deleteMsg, setDeleteMsg] = useState('')
+  // Calls still waiting for a blind hand score keep their number hidden here too.
+  const handScores = loadHandScores()
+  const pending = new Set(history.filter((c) => needsBlindScore(c, blindFirst, handScores)).map((c) => c.id))
+  const handDone = handScoreProgress(handScores)
   const confirmDelete = () => {
     if (confirmId === 'all') { onClearAll(); setDeleteMsg('All saved calls were deleted from this browser.') }
     else { onDelete(confirmId); setDeleteMsg('Call deleted.') }
@@ -99,7 +104,10 @@ export default function Home({ history, customs = [], onDelete = () => {}, onCle
           </div>
         ) : (
           <>
-          <Progress history={history} onStart={onStart} />
+          <Progress history={history.filter((c) => !pending.has(c.id))} allCalls={history} onStart={onStart} />
+          {(blindFirst || handDone.done > 0) && (
+            <p className="muted small">Hand-scored calls: <b>{handDone.done}</b> of {handDone.target} for the validation set ({handDone.blind} scored blind).{pending.size > 0 && ` ${pending.size} waiting for your score.`}</p>
+          )}
           <div className="pp-history-actions">
             <button type="button" className="kb-btn kb-btn--sm kb-btn--ghost" onClick={() => downloadText(`pitchperfect-calls-${new Date().toISOString().slice(0, 10)}.csv`, historyToCsv(history, (c) => c.personaName ?? getPersona(c.personaId).name))}>
               Download call history (CSV)
@@ -124,7 +132,7 @@ export default function Home({ history, customs = [], onDelete = () => {}, onCle
                     <td>{new Date(c.createdAt).toLocaleString()}</td>
                     <td>{c.personaName ?? getPersona(c.personaId).name}</td>
                     <td>{c.outcome === 'won' ? <span className="kb-pill kb-pill--good">Next step</span> : c.outcome === 'lost' ? <span className="kb-pill kb-pill--bad">Hung up</span> : <span className="kb-pill kb-pill--neutral">Open</span>}</td>
-                    <td className="num"><b>{c.score.overall}</b>/100</td>
+                    <td className="num">{pending.has(c.id) ? <span className="kb-pill kb-pill--neutral">Score it first</span> : <><b>{c.score.overall}</b>/100</>}</td>
                     <td className="pp-row-actions">
                       {confirmId === c.id ? (
                         <>
@@ -150,7 +158,7 @@ export default function Home({ history, customs = [], onDelete = () => {}, onCle
   )
 }
 
-function Progress({ history, onStart }) {
+function Progress({ history, allCalls, onStart }) {
   const p = progressSummary(history)
   if (!p) return null
   const drill = focusDrill(p)
@@ -169,7 +177,7 @@ function Progress({ history, onStart }) {
           <polyline points={sparkPoints(p.series)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       )}
-      <WeeklyGoal history={history} />
+      <WeeklyGoal history={allCalls} />
       <ByBuyer history={history} />
       <p className="muted small">{trendText}.{p.weakest && <> Focus next on <b>{p.weakest.label}</b> (average {p.weakest.avg}/5).</>}</p>
       {drill && drillBuyer && (
