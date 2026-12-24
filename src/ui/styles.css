@@ -201,3 +201,10 @@ body { margin: 0; background: var(--kb-bg); }
 .blind-dim legend { font-weight: 600; padding: 0 0 6px; }
 .blind-dim__pills { display: flex; gap: 6px; }
 .blind-dim ul { list-style: none; margin: 8px 0 0; padding: 0; } .blind-dim li { margin: 0 0 2px; }
+
+/* Scorecard: every question asked, open or closed */
+.questions { margin-bottom: var(--kb-s4); }
+.questions ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kb-s2); }
+.questions li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--kb-s3); align-items: start; margin: 0; overflow-wrap: anywhere; }
+.questions li .kb-pill { justify-self: start; }
+.questions__hint { display: block; }

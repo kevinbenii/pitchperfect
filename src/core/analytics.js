@@ -1,6 +1,6 @@
 // Transcript analytics: the numbers a sales manager looks at after a call.
 // Transcript shape: { personaId, turns: [{ speaker: 'rep'|'buyer', text, startMs?, endMs?, typed? }] }
-import { wordCount, questions, isOpenQuestion, fillerCount } from './text.js'
+import { wordCount, questions, isOpenQuestion, reopenHint, fillerCount } from './text.js'
 
 export function analyze(transcript) {
   const turns = transcript.turns ?? []
@@ -37,4 +37,15 @@ export function analyze(transcript) {
     wpm,
     durationMs,
   }
+}
+
+/** Every question the rep asked, in order: { text, open, hint }. `hint` shows how to reopen a closed one. */
+export function questionReview(turns) {
+  return (turns ?? [])
+    .filter((t) => t.speaker === 'rep')
+    .flatMap((t) => questions(t.text))
+    .map((text) => {
+      const open = isOpenQuestion(text)
+      return { text, open, hint: open ? null : reopenHint(text) }
+    })
 }

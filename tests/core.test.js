@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { PERSONAS, getPersona } from '../src/core/personas.js'
-import { analyze } from '../src/core/analytics.js'
+import { analyze, questionReview } from '../src/core/analytics.js'
 import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
 import { scoreHeuristic, overallScore, coachingTips, RUBRIC } from '../src/core/rubric.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
@@ -156,5 +156,40 @@ describe('evaluation harness', () => {
     expect(spearman([1, 2, 3], [10, 20, 30])).toBeCloseTo(1)
     expect(qwk([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])).toBeCloseTo(1)
     expect(mae([1, 2], [2, 4])).toBe(1.5)
+  })
+})
+
+describe('question review', () => {
+  it('lists the rep\'s questions in order and hints at how to reopen closed ones', () => {
+    const r = questionReview([
+      { speaker: 'buyer', text: 'Who is this?' },
+      { speaker: 'rep', text: 'Hi Priya! How are you? So, do you use Excel?' },
+      { speaker: 'rep', text: 'What does month end look like? Is it slow?' },
+    ])
+    expect(r.map((q) => [q.text, q.open])).toEqual([
+      ['So, do you use Excel?', false], ['What does month end look like?', true], ['Is it slow?', false],
+    ])
+    expect(r[0].hint).toMatch(/How do you/)
+    expect(r[1].hint).toBeNull()
+    expect(r[2].hint).toMatch(/What does/)
+  })
+  it('matches the counts in the talk analytics and handles empty calls', () => {
+    const turns = [{ speaker: 'rep', text: 'Can we meet? When does it renew? Tell me about your team?' }]
+    const a = analyze({ turns })
+    const r = questionReview(turns)
+    expect([r.filter((q) => q.open).length, r.filter((q) => !q.open).length]).toEqual([a.openQuestions, a.closedQuestions])
+    expect(r.every((q) => q.open || q.hint)).toBe(true)
+    expect(questionReview(undefined)).toEqual([])
+  })
+})
+
+describe('open questions behind a set-up clause', () => {
+  it('judges the question itself, not the words before it', () => {
+    expect(isOpenQuestion('Before I say anything about us, what does fuel spend look like?')).toBe(true)
+    expect(isOpenQuestion('And when the board asks about cost, how do you measure that today?')).toBe(true)
+    expect(isOpenQuestion('If we fixed that, would you switch?')).toBe(false)
+    expect(isOpenQuestion('When does the contract renew?')).toBe(false)
+    expect(isOpenQuestion('Do you use Excel, or what?')).toBe(false)
+    expect(questionReview([{ speaker: 'rep', text: 'If we fixed that, would you switch?' }])[0].hint).toMatch(/What would/)
   })
 })

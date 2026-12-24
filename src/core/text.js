@@ -17,7 +17,24 @@ const PLEASANTRY = /^(hi|hey|hello)?[ ,!a-z]*\b(how are you|how's it going|how i
 export function questions(text) {
   return sentences(text).filter((s) => (s.endsWith('?') || (QUESTION_START.test(s) && s.length < 160 && !/\.$/.test(s))) && !PLEASANTRY.test(s))
 }
-export const isOpenQuestion = (q) => OPEN_STARTERS.test(q.replace(/^(so|and|ok|okay|great|got it|right|well)[, ]+/i, ''))
+const LEAD_IN = /^(so|and|ok|okay|great|got it|right|well)[, ]+/i
+const SET_UP = /^(before|after|when|if|since|given|while|once|as|with|for|out of curiosity|quick question)\b/i
+// "Before I pitch, what does...?" is open: skip a set-up clause and judge the question itself.
+const mainClause = (q) => {
+  const main = q.replace(LEAD_IN, '')
+  const rest = SET_UP.test(main) && main.split(/,\s+/).slice(1).find((part) => QUESTION_START.test(part.replace(LEAD_IN, '')))
+  return (rest || main).replace(LEAD_IN, '')
+}
+export const isOpenQuestion = (q) => OPEN_STARTERS.test(mainClause(q))
+
+// How to reopen a closed question, by its first word. Shown next to the rep's own question.
+const REOPEN = [
+  [/^(do|does|did|have|has)\b/i, 'Try "How do you..." or "Walk me through..."'],
+  [/^(is|are|was|were)\b/i, 'Try "What does ... look like today?"'],
+  [/^(can|could|would|will|should)\b/i, 'Try "What would it take to..."'],
+  [/^when\b/i, 'Try "What is driving the timing?"'],
+]
+export const reopenHint = (q) => REOPEN.find(([re]) => re.test(mainClause(q)))?.[1] ?? 'Try starting with "What" or "How".'
 
 export const FILLERS = ['um', 'uh', 'umm', 'uhh', 'erm', 'like', 'you know', 'basically', 'actually', 'literally', 'sort of', 'kind of', 'i mean']
 export function fillerCount(text) {

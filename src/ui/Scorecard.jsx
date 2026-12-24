@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { RUBRIC, coachingTips } from '../core/rubric.js'
+import { questionReview } from '../core/analytics.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
 import { scorecardPrintTitle, scorecardSummaryText, changeSinceLast } from '../core/progress.js'
@@ -112,6 +113,8 @@ export default function Scorecard({ call, history, blindFirst = false, onReveal 
         </div>
       </section>
 
+      <Questions items={questionReview(call.turns)} />
+
       <section className="grid2">
         <div className="card transcript">
           <h3>Transcript</h3>
@@ -182,6 +185,25 @@ function Versus({ versus, blind }) {
       <ul>
         {versus.dims.map((d) => <li key={d.id}>{d.label} <span className="muted">you {d.you}, coach {d.coach}</span></li>)}
       </ul>
+    </section>
+  )
+}
+
+function Questions({ items }) {
+  return (
+    <section className="card questions" aria-labelledby="questions-title">
+      <h3 id="questions-title">Your questions</h3>
+      {items.some((q) => !q.open) && <p className="muted small">Closed questions are fine for confirming a detail or booking the next step. Use open ones to learn.</p>}
+      {items.length === 0 ? <p>You asked no questions on this call. Open with one, such as "How do you handle this today?"</p> : (
+        <ul>
+          {items.map((q, i) => (
+            <li key={i}>
+              <span className={`kb-pill ${q.open ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{q.open ? 'Open' : 'Closed'}</span>
+              <span>{q.text}{q.hint && <span className="muted small questions__hint">{q.hint}</span>}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }
