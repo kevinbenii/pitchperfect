@@ -208,3 +208,5 @@ body { margin: 0; background: var(--kb-bg); }
 .questions li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--kb-s3); align-items: start; margin: 0; overflow-wrap: anywhere; }
 .questions li .kb-pill { justify-self: start; }
 .questions__hint { display: block; }
+.objections li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: var(--kb-s3); border-top: 1px solid var(--kb-line); }
+.objections__steps { display: flex; flex-wrap: wrap; gap: 6px; }

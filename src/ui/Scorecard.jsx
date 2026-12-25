@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RUBRIC, coachingTips } from '../core/rubric.js'
+import { RUBRIC, coachingTips, objectionReview } from '../core/rubric.js'
 import { questionReview } from '../core/analytics.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
@@ -115,6 +115,8 @@ export default function Scorecard({ call, history, blindFirst = false, onReveal 
 
       <Questions items={questionReview(call.turns)} />
 
+      <Objections items={objectionReview(call.turns)} />
+
       <section className="grid2">
         <div className="card transcript">
           <h3>Transcript</h3>
@@ -204,6 +206,41 @@ function Questions({ items }) {
           ))}
         </ul>
       )}
+    </section>
+  )
+}
+
+const OBJECTION_STEPS = [
+  ['acknowledged', 'Acknowledged', 'show you heard it ("That\'s fair.")'],
+  ['clarified', 'Asked back', 'ask what is behind it ("What would you need to see?")'],
+  ['proof', 'Gave proof', 'back your answer with a number, a customer or a trial'],
+]
+
+function Objections({ items }) {
+  if (!items.length) return null
+  return (
+    <section className="card questions objections" aria-labelledby="objections-title">
+      <h3 id="objections-title">Objections and concerns</h3>
+      <p className="muted small">A strong answer does three things: acknowledge it, ask a question back, then give proof. These moments are picked out by keywords, so a plain concern can show up here too.</p>
+      <ul>
+        {items.map((o, i) => {
+          const missing = OBJECTION_STEPS.filter(([key]) => !o[key])
+          return (
+            <li key={i}>
+              <span><b>Buyer:</b> {o.objection}</span>
+              {o.reply === null ? <span className="muted">The call ended before you answered.</span> : (
+                <>
+                  <span><b>You:</b> {o.reply}</span>
+                  <span className="objections__steps">
+                    {OBJECTION_STEPS.map(([key, label]) => <span key={key} className={`kb-pill ${o[key] ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{o[key] ? '✓ ' : ''}{label}{o[key] ? '' : ': no'}</span>)}
+                  </span>
+                  {missing.length > 0 && <span className="muted small">Next time, {missing.map(([, , how]) => how).join('; ')}.</span>}
+                </>
+              )}
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }

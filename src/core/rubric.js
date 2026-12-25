@@ -32,6 +32,26 @@ export function isObjection(text) {
   return includesAny(text, OBJECTION_MARKERS) && (text.includes('?') || /\b(but|too|can't|won't|don't|not|tight|real money|adds up|disaster)\b/i.test(text))
 }
 
+/**
+ * Every buyer objection with the rep's next reply and which parts of a good answer it had:
+ * [{ objection, reply, acknowledged, clarified, proof, grade }]. reply is null (grade null) when the
+ * call ended before the rep answered. The rubric's objection score is the average grade.
+ */
+export function objectionReview(turns) {
+  return (turns ?? []).flatMap((t, i) => {
+    if (t.speaker !== 'buyer' || !isObjection(t.text)) return []
+    const reply = turns.slice(i + 1).find((x) => x.speaker === 'rep')
+    if (!reply) return [{ objection: t.text, reply: null, acknowledged: false, clarified: false, proof: false, grade: null }]
+    const acknowledged = includesAny(reply.text, ACK)
+    const clarified = questions(reply.text).length > 0
+    const proof = hasNumber(reply.text) || includesAny(reply.text, EVIDENCE)
+    const objectionWords = contentWords(t.text)
+    const overlap = [...contentWords(reply.text)].some((w) => objectionWords.has(w))
+    const grade = 1 + 1.3 * acknowledged + 1.0 * clarified + 1.4 * proof + (overlap ? 0.3 : 0)
+    return [{ objection: t.text, reply: reply.text, acknowledged, clarified, proof, grade }]
+  })
+}
+
 export function scoreHeuristic(transcript) {
   const turns = transcript.turns ?? []
   const a = analyze(transcript)
@@ -73,17 +93,7 @@ export function scoreHeuristic(transcript) {
   evidence.value = `${tied} statements tied to the buyer's words, ${quantified} with numbers or proof, ${mirrored} both.`
 
   // Objections: grade the rep's reply to each buyer objection on acknowledge / clarify / evidence.
-  const grades = []
-  turns.forEach((t, i) => {
-    if (t.speaker !== 'buyer' || !isObjection(t.text)) return
-    const reply = turns.slice(i + 1).find((x) => x.speaker === 'rep')
-    if (!reply) return
-    const ack = includesAny(reply.text, ACK)
-    const clarify = questions(reply.text).length > 0
-    const proof = hasNumber(reply.text) || includesAny(reply.text, EVIDENCE)
-    const overlap = [...contentWords(reply.text)].filter((w) => contentWords(t.text).has(w)).length
-    grades.push(1 + 1.3 * ack + 1.0 * clarify + 1.4 * proof + (overlap >= 1 ? 0.3 : 0))
-  })
+  const grades = objectionReview(turns).filter((o) => o.reply !== null).map((o) => o.grade)
   const objections = grades.length ? clamp(grades.reduce((x, y) => x + y, 0) / grades.length) : 3
   evidence.objections = grades.length ? `${grades.length} objections; average reply quality ${(grades.reduce((x, y) => x + y, 0) / grades.length).toFixed(1)}/5 (acknowledge, clarify, evidence).` : 'No objections came up, so this is scored neutral (3).'
 

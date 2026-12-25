@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { PERSONAS, getPersona } from '../src/core/personas.js'
 import { analyze, questionReview } from '../src/core/analytics.js'
 import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
-import { scoreHeuristic, overallScore, coachingTips, RUBRIC } from '../src/core/rubric.js'
+import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview } from '../src/core/rubric.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
 import { chat, resolveConfig } from '../src/core/providers.js'
 import { parseJudge, scoreWithJudge } from '../src/core/judge.js'
@@ -191,5 +191,27 @@ describe('open questions behind a set-up clause', () => {
     expect(isOpenQuestion('When does the contract renew?')).toBe(false)
     expect(isOpenQuestion('Do you use Excel, or what?')).toBe(false)
     expect(questionReview([{ speaker: 'rep', text: 'If we fixed that, would you switch?' }])[0].hint).toMatch(/What would/)
+  })
+})
+
+describe('objection review', () => {
+  const turn = (speaker, text) => ({ speaker, text })
+  it('pairs each objection with the next reply and marks what the reply did', () => {
+    const r = objectionReview([
+      turn('buyer', 'That sounds too expensive for us.'),
+      turn('rep', "That's fair. What budget did you have in mind? Customers save 20% on average."),
+      turn('buyer', "I'm not sure, we already have a tool."),
+      turn('rep', 'It is great though.'),
+    ])
+    expect(r).toHaveLength(2)
+    expect(r[0]).toMatchObject({ acknowledged: true, clarified: true, proof: true })
+    expect(r[1]).toMatchObject({ acknowledged: false, clarified: false, proof: false, reply: 'It is great though.' })
+    expect(r[0].grade).toBeGreaterThan(r[1].grade)
+  })
+  it('keeps an unanswered objection without grading it, and copes with no turns', () => {
+    const turns = [turn('buyer', 'That is too expensive.')]
+    expect(objectionReview(turns)).toEqual([{ objection: 'That is too expensive.', reply: null, acknowledged: false, clarified: false, proof: false, grade: null }])
+    expect(scoreHeuristic({ turns }).scores.objections).toBe(3)
+    expect(objectionReview(undefined)).toEqual([])
   })
 })
