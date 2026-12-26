@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RUBRIC, coachingTips, objectionReview } from '../core/rubric.js'
+import { RUBRIC, coachingTips, objectionReview, nextStepReview } from '../core/rubric.js'
 import { questionReview } from '../core/analytics.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
@@ -116,6 +116,8 @@ export default function Scorecard({ call, history, blindFirst = false, onReveal 
       <Questions items={questionReview(call.turns)} />
 
       <Objections items={objectionReview(call.turns)} />
+
+      <NextSteps items={nextStepReview(call.turns)} />
 
       <section className="grid2">
         <div className="card transcript">
@@ -241,6 +243,33 @@ function Objections({ items }) {
           )
         })}
       </ul>
+    </section>
+  )
+}
+
+function NextSteps({ items }) {
+  return (
+    <section className="card questions objections" aria-labelledby="next-steps-title">
+      <h3 id="next-steps-title">Asking for the next step</h3>
+      {items.length === 0 ? <p>You never asked for a next step. Before you hang up, propose one with a day and time, such as "Can we book 30 minutes Thursday at 2?"</p> : (
+        <>
+          <p className="muted small">A strong ask names a day or time and gets a clear yes. These moments are picked out by keywords, so check them against what you meant.</p>
+          <ul>
+            {items.map((s, i) => (
+              <li key={i}>
+                <span><b>You:</b> {s.ask}</span>
+                {s.reply === null ? <span className="muted">The call ended before the buyer answered.</span> : <span><b>Buyer:</b> {s.reply}</span>}
+                <span className="objections__steps">
+                  <span className={`kb-pill ${s.specific ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{s.specific ? '✓ Day or time named' : 'Day or time named: no'}</span>
+                  <span className={`kb-pill ${s.confirmed ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{s.confirmed ? '✓ Buyer agreed' : 'Buyer agreed: no'}</span>
+                </span>
+                {!s.specific && <span className="muted small">Next time, offer a day, a time and a length ("Thursday at 2, 30 minutes").</span>}
+                {s.reply !== null && !s.confirmed && <span className="muted small">No clear yes yet: ask what is in the way, then offer a smaller step.</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   )
 }

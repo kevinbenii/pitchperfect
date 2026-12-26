@@ -52,6 +52,25 @@ export function objectionReview(turns) {
   })
 }
 
+/**
+ * Every time the rep asked for a next step, in order: [{ ask, specific, reply, confirmed }].
+ * specific = named a day, time or length; confirmed = the buyer's next reply said yes without
+ * raising an objection. reply is null when the call ended there. The rubric's close score uses this.
+ */
+export function nextStepReview(turns) {
+  return (turns ?? []).flatMap((t, i) => {
+    if (t.speaker !== 'rep' || !includesAny(t.text, NEXT_STEP)) return []
+    if (!questions(t.text).length && !/\b(let's|i'll send|i will send|how about|i can)\b/i.test(t.text)) return []
+    const reply = turns.slice(i + 1).find((x) => x.speaker === 'buyer')
+    return [{
+      ask: t.text,
+      specific: includesAny(t.text, SPECIFIC),
+      reply: reply?.text ?? null,
+      confirmed: Boolean(reply) && includesAny(reply.text, BUYER_YES) && !isObjection(reply.text),
+    }]
+  })
+}
+
 export function scoreHeuristic(transcript) {
   const turns = transcript.turns ?? []
   const a = analyze(transcript)
@@ -98,15 +117,8 @@ export function scoreHeuristic(transcript) {
   evidence.objections = grades.length ? `${grades.length} objections; average reply quality ${(grades.reduce((x, y) => x + y, 0) / grades.length).toFixed(1)}/5 (acknowledge, clarify, evidence).` : 'No objections came up, so this is scored neutral (3).'
 
   // Close: asked for a next step? specific? confirmed?
-  let asked = false, specific = false, confirmed = false
-  turns.forEach((t, i) => {
-    if (t.speaker !== 'rep' || !includesAny(t.text, NEXT_STEP)) return
-    if (!questions(t.text).length && !/\b(let's|i'll send|i will send|how about|i can)\b/i.test(t.text)) return
-    asked = true
-    if (includesAny(t.text, SPECIFIC)) specific = true
-    const nextBuyer = turns.slice(i + 1).find((x) => x.speaker === 'buyer')
-    if (nextBuyer && includesAny(nextBuyer.text, BUYER_YES) && !isObjection(nextBuyer.text)) confirmed = true
-  })
+  const asks = nextStepReview(turns)
+  const asked = asks.length > 0, specific = asks.some((x) => x.specific), confirmed = asks.some((x) => x.confirmed)
   const close = !asked ? 1 : clamp(2 + (specific ? 1 : 0) + (confirmed ? 2 : 0))
   evidence.close = !asked ? 'No next step was asked for.' : `Next step asked${specific ? ', specific (day/time)' : ', not time-bound'}${confirmed ? ', and the buyer agreed.' : ', buyer did not clearly agree.'}`
 

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { PERSONAS, getPersona } from '../src/core/personas.js'
 import { analyze, questionReview } from '../src/core/analytics.js'
 import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
-import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview } from '../src/core/rubric.js'
+import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview, nextStepReview } from '../src/core/rubric.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
 import { chat, resolveConfig } from '../src/core/providers.js'
 import { parseJudge, scoreWithJudge } from '../src/core/judge.js'
@@ -213,5 +213,29 @@ describe('objection review', () => {
     expect(objectionReview(turns)).toEqual([{ objection: 'That is too expensive.', reply: null, acknowledged: false, clarified: false, proof: false, grade: null }])
     expect(scoreHeuristic({ turns }).scores.objections).toBe(3)
     expect(objectionReview(undefined)).toEqual([])
+  })
+})
+
+describe('nextStepReview', () => {
+  const rep = (text) => ({ speaker: 'rep', text })
+  const buyer = (text) => ({ speaker: 'buyer', text })
+  it('marks each ask as specific and confirmed from the buyer reply', () => {
+    const r = nextStepReview([
+      rep('Can we set up a demo?'), buyer('That is too expensive for us, but maybe.'),
+      rep('How about a pilot on Thursday at 2?'), buyer('Sounds good, send me the invite.'),
+    ])
+    expect(r.map((x) => [x.specific, x.confirmed])).toEqual([[false, false], [true, true]])
+    expect(r[1].reply).toBe('Sounds good, send me the invite.')
+  })
+  it('handles a call that ends on the ask, no ask, and missing turns', () => {
+    expect(nextStepReview([rep('Can we book a meeting tomorrow?')])).toEqual([{ ask: 'Can we book a meeting tomorrow?', specific: true, reply: null, confirmed: false }])
+    expect(nextStepReview([rep('What do you use today?'), buyer('Spreadsheets.')])).toEqual([])
+    expect(nextStepReview(undefined)).toEqual([])
+  })
+  it('feeds the close score', () => {
+    const close = (turns) => scoreHeuristic({ turns }).scores.close
+    expect(close([rep('Hello there.'), buyer('Hi.')])).toBe(1)
+    expect(close([rep('Can we set up a demo?'), buyer('I will think it over.')])).toBe(2)
+    expect(close([rep('Can we set up a demo Thursday?'), buyer('Yes.')])).toBe(5)
   })
 })
