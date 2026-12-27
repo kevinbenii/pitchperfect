@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { PERSONAS, getPersona } from '../src/core/personas.js'
 import { analyze, questionReview } from '../src/core/analytics.js'
 import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
-import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview, nextStepReview } from '../src/core/rubric.js'
+import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview, nextStepReview, valueReview } from '../src/core/rubric.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
 import { chat, resolveConfig } from '../src/core/providers.js'
 import { parseJudge, scoreWithJudge } from '../src/core/judge.js'
@@ -237,5 +237,30 @@ describe('nextStepReview', () => {
     expect(close([rep('Hello there.'), buyer('Hi.')])).toBe(1)
     expect(close([rep('Can we set up a demo?'), buyer('I will think it over.')])).toBe(2)
     expect(close([rep('Can we set up a demo Thursday?'), buyer('Yes.')])).toBe(5)
+  })
+})
+
+describe('valueReview', () => {
+  const rep = (text) => ({ speaker: 'rep', text })
+  const buyer = (text) => ({ speaker: 'buyer', text })
+  it("marks statements that use the buyer's words, give proof, or both", () => {
+    const r = valueReview([
+      rep('We have a modern platform. Our customers save 20%.'),
+      buyer('Month-end reporting takes my finance team forever.'),
+      rep('You mentioned reporting is slow. Finance teams cut month-end reporting by 5 days. What would that change?'),
+    ])
+    expect(r).toEqual([
+      { text: 'Our customers save 20%.', tied: false, proof: true },
+      { text: 'You mentioned reporting is slow.', tied: true, proof: false },
+      { text: 'Finance teams cut month-end reporting by 5 days.', tied: true, proof: true },
+    ])
+  })
+  it('only counts words the buyer has already said', () => {
+    expect(valueReview([rep('We fix reporting for finance.'), buyer('Finance reporting is slow.')])).toEqual([])
+  })
+  it('handles empty calls and feeds the value score', () => {
+    expect(valueReview(undefined)).toEqual([])
+    const turns = [rep('Our customers save 20%.'), buyer('Okay.')]
+    expect(scoreHeuristic({ turns }).evidence.value).toBe("0 statements tied to the buyer's words, 1 with numbers or proof, 0 both.")
   })
 })

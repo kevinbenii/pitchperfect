@@ -71,6 +71,27 @@ export function nextStepReview(turns) {
   })
 }
 
+/**
+ * Every rep statement that made a case for value, in order: [{ text, tied, proof }].
+ * tied = uses the buyer's own words so far (or says so: "you mentioned"); proof = has a number or evidence.
+ * Questions and statements with neither are left out. The rubric's value score counts these.
+ */
+export function valueReview(turns) {
+  const buyerVocab = new Set()
+  const out = []
+  for (const t of turns ?? []) {
+    if (t.speaker === 'buyer') { contentWords(t.text).forEach((w) => buyerVocab.add(w)); continue }
+    for (const s of sentences(t.text)) {
+      if (s.endsWith('?')) continue
+      const overlap = [...contentWords(s)].filter((w) => buyerVocab.has(w)).length
+      const tied = overlap >= 2 || /\byou (mentioned|said|told me)\b|\bsince you\b|\bfor (you|your team)\b/i.test(s)
+      const proof = hasNumber(s) || includesAny(s, EVIDENCE)
+      if (tied || proof) out.push({ text: s, tied, proof })
+    }
+  }
+  return out
+}
+
 export function scoreHeuristic(transcript) {
   const turns = transcript.turns ?? []
   const a = analyze(transcript)
@@ -96,18 +117,10 @@ export function scoreHeuristic(transcript) {
   evidence.listening = `Rep talked ${(100 * r).toFixed(0)}% of words; longest turn ${a.longestMonologue} words.`
 
   // Value: rep sentences that reuse the buyer's own words AND carry a number or proof.
-  const buyerVocab = new Set()
-  let tied = 0, quantified = 0, mirrored = 0
-  for (const t of turns) {
-    if (t.speaker === 'buyer') { contentWords(t.text).forEach((w) => buyerVocab.add(w)); continue }
-    for (const s of sentences(t.text)) {
-      if (s.endsWith('?')) continue
-      const overlap = [...contentWords(s)].filter((w) => buyerVocab.has(w)).length
-      const isTied = overlap >= 2 || /\byou (mentioned|said|told me)\b|\bsince you\b|\bfor (you|your team)\b/i.test(s)
-      if (isTied) tied++
-      if (hasNumber(s) || includesAny(s, EVIDENCE)) { quantified++; if (isTied) mirrored++ }
-    }
-  }
+  const claims = valueReview(turns)
+  const tied = claims.filter((c) => c.tied).length
+  const quantified = claims.filter((c) => c.proof).length
+  const mirrored = claims.filter((c) => c.tied && c.proof).length
   const value = clamp(1 + 0.6 * Math.min(tied, 4) + 0.5 * Math.min(quantified, 3) + 0.6 * Math.min(mirrored, 2))
   evidence.value = `${tied} statements tied to the buyer's words, ${quantified} with numbers or proof, ${mirrored} both.`
 

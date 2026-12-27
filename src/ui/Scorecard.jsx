@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RUBRIC, coachingTips, objectionReview, nextStepReview } from '../core/rubric.js'
+import { RUBRIC, coachingTips, objectionReview, nextStepReview, valueReview } from '../core/rubric.js'
 import { questionReview } from '../core/analytics.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
@@ -115,6 +115,8 @@ export default function Scorecard({ call, history, blindFirst = false, onReveal 
 
       <Questions items={questionReview(call.turns)} />
 
+      <ValueClaims items={valueReview(call.turns)} />
+
       <Objections items={objectionReview(call.turns)} />
 
       <NextSteps items={nextStepReview(call.turns)} />
@@ -207,6 +209,39 @@ function Questions({ items }) {
             </li>
           ))}
         </ul>
+      )}
+    </section>
+  )
+}
+
+const VALUE_STEPS = [
+  ['tied', "Buyer's words", 'start from something the buyer told you ("You said...")'],
+  ['proof', 'Number or proof', 'add a number, a customer or a trial'],
+]
+
+function ValueClaims({ items }) {
+  const both = items.filter((c) => c.tied && c.proof).length
+  return (
+    <section className="card questions objections" aria-labelledby="value-title">
+      <h3 id="value-title">Making the case</h3>
+      {items.length === 0 ? <p>Nothing you said used the buyer's own words or gave proof. Try "You said X. Customers like you see Y% less of it."</p> : (
+        <>
+          <p className="muted small">The strongest statements use the buyer's own words and back them with proof. {both} of {items.length} did both. These are picked out by keywords, so check them against what you meant.</p>
+          <ul>
+            {items.map((c, i) => {
+              const missing = VALUE_STEPS.find(([key]) => !c[key])
+              return (
+                <li key={i}>
+                  <span><b>You:</b> {c.text}</span>
+                  <span className="objections__steps">
+                    {VALUE_STEPS.map(([key, label]) => <span key={key} className={`kb-pill ${c[key] ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{c[key] ? '✓ ' : ''}{label}{c[key] ? '' : ': no'}</span>)}
+                  </span>
+                  {missing && <span className="muted small">To make it stronger, {missing[2]}.</span>}
+                </li>
+              )
+            })}
+          </ul>
+        </>
       )}
     </section>
   )
