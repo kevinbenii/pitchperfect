@@ -92,6 +92,39 @@ export function valueReview(turns) {
   return out
 }
 
+// About 25 seconds of talking. Past this a buyer usually stops taking it in.
+export const LONG_TURN_WORDS = 60
+const REACTION = /^(so|ok|okay|wow|right|yes|yeah)?[ ,]*that('s| is| sounds| must)\b(?! (great|good|fine|ok|okay|cool|nice|awesome|perfect)\b)/i
+const sameWord = (a, b) => a.replace(/s$/, '') === b.replace(/s$/, '') || (a.length > 5 && a.slice(0, 6) === b.slice(0, 6))
+
+/**
+ * How well each rep reply built on the buyer turn just before it, in order:
+ * [{ buyer, reply, words, long, picked, responded }]. picked = the buyer's words the rep reused;
+ * responded = opened by reacting to the point ("That's a big jump") or asked a question about "that".
+ * Stock praise ("That's great") does not count. The opening hello and
+ * very short buyer turns ("OK, go ahead.") are left out: there is nothing in them to build on. Shown on the scorecard only: the listening score stays talk share
+ * and longest turn.
+ */
+export function listeningReview(turns) {
+  return (turns ?? []).flatMap((t, i) => {
+    const before = turns[i - 1]
+    if (t.speaker !== 'rep' || before?.speaker !== 'buyer' || wordCount(before.text) < 5) return []
+    if (!turns.slice(0, i).some((x) => x.speaker === 'rep')) return []
+    const said = [...contentWords(before.text)]
+    if (!said.length) return []
+    const used = [...contentWords(t.text)]
+    const n = wordCount(t.text)
+    return [{
+      buyer: before.text,
+      reply: t.text,
+      words: n,
+      long: n > LONG_TURN_WORDS,
+      picked: said.filter((w) => used.some((u) => sameWord(u, w))),
+      responded: REACTION.test(t.text) || questions(t.text).some((q) => /\b(that|those)\b/i.test(q)),
+    }]
+  })
+}
+
 export function scoreHeuristic(transcript) {
   const turns = transcript.turns ?? []
   const a = analyze(transcript)

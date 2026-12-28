@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { PERSONAS, getPersona } from '../src/core/personas.js'
 import { analyze, questionReview } from '../src/core/analytics.js'
 import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
-import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview, nextStepReview, valueReview } from '../src/core/rubric.js'
+import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview, nextStepReview, valueReview, listeningReview, LONG_TURN_WORDS } from '../src/core/rubric.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
 import { chat, resolveConfig } from '../src/core/providers.js'
 import { parseJudge, scoreWithJudge } from '../src/core/judge.js'
@@ -262,5 +262,33 @@ describe('valueReview', () => {
     expect(valueReview(undefined)).toEqual([])
     const turns = [rep('Our customers save 20%.'), buyer('Okay.')]
     expect(scoreHeuristic({ turns }).evidence.value).toBe("0 statements tied to the buyer's words, 1 with numbers or proof, 0 both.")
+  })
+})
+
+describe('listeningReview', () => {
+  const rep = (text) => ({ speaker: 'rep', text })
+  const buyer = (text) => ({ speaker: 'buyer', text })
+  const hello = rep('Hi there.')
+  it("finds the buyer's words in the reply, including plurals and longer forms", () => {
+    const [r] = listeningReview([hello, buyer('Our invoices and reports are always late.'), rep('Which invoice is late, and who does the reporting?')])
+    expect(r.picked).toEqual(['invoices', 'reports', 'late'])
+    expect(r.long).toBe(false)
+  })
+  it('counts a reaction or a question about "that", but not a change of subject or stock praise', () => {
+    const r = listeningReview([
+      hello, buyer('Our spreadsheets break every quarter.'), rep('What does that cost you?'),
+      buyer('Two people lose a week.'), rep('Our platform has a modern design.'),
+      buyer('Fuel costs went up 14% this year.'), rep("That's a big jump."),
+      buyer('Fuel costs went up 14% this year.'), rep("That's great. We have dashboards."),
+    ])
+    expect(r.map((x) => [x.picked.length, x.responded])).toEqual([[0, true], [0, false], [0, true], [0, false]])
+  })
+  it('flags only replies over the long-turn limit', () => {
+    const say = (n) => listeningReview([hello, buyer('Payroll is painful for us.'), rep(Array(n).fill('word').join(' '))])[0].long
+    expect([say(LONG_TURN_WORDS), say(LONG_TURN_WORDS + 1)]).toEqual([false, true])
+  })
+  it('skips openers and buyer turns with nothing to pick up, and copes with no turns', () => {
+    expect(listeningReview([buyer('This is Priya, what can I do for you?'), hello, buyer('OK, go ahead.'), rep('We sell software.')])).toEqual([])
+    expect(listeningReview(undefined)).toEqual([])
   })
 })

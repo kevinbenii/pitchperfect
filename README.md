@@ -22,6 +22,7 @@
 - **Offline mode with no API key**, or bring your own key for Groq, Gemini, OpenRouter, Ollama, OpenAI or Anthropic
 - **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next; from your second call with a buyer it also shows what changed since the last one, skill by skill; print it or save it as a PDF (just the scorecard, analytics and transcript) to share with a manager or coach, or copy a short text summary (scores and tips, no transcript) to paste into a message
 - **Question review**: every question you asked on the call, marked open or closed, with a way to reopen each closed one
+- **Listening review**: how many of your replies built on what the buyer had just said, with the ones that changed the subject or ran past 60 words
 - **Value review**: the statements where you made your case, showing which used the buyer's own words, which gave a number or proof, and how to strengthen the rest
 - **Objection review**: each objection or concern the buyer raised next to your answer, showing whether you acknowledged it, asked a question back and gave proof
 - **Next-step review**: every time you asked for a next step, the buyer's answer, and whether you named a day or time and got a clear yes

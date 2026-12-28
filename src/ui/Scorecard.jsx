@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RUBRIC, coachingTips, objectionReview, nextStepReview, valueReview } from '../core/rubric.js'
+import { RUBRIC, coachingTips, objectionReview, nextStepReview, valueReview, listeningReview } from '../core/rubric.js'
 import { questionReview } from '../core/analytics.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
@@ -115,6 +115,8 @@ export default function Scorecard({ call, history, blindFirst = false, onReveal 
 
       <Questions items={questionReview(call.turns)} />
 
+      <Listening items={listeningReview(call.turns)} />
+
       <ValueClaims items={valueReview(call.turns)} />
 
       <Objections items={objectionReview(call.turns)} />
@@ -206,6 +208,34 @@ function Questions({ items }) {
             <li key={i}>
               <span className={`kb-pill ${q.open ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{q.open ? 'Open' : 'Closed'}</span>
               <span>{q.text}{q.hint && <span className="muted small questions__hint">{q.hint}</span>}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function Listening({ items }) {
+  if (!items.length) return null
+  const built = (r) => r.picked.length > 0 || r.responded
+  const fix = items.filter((r) => r.long || !built(r))
+  return (
+    <section className="card questions objections" aria-labelledby="listening-title">
+      <h3 id="listening-title">Building on what you heard</h3>
+      <p className="muted small">You picked up on what the buyer had just said in {items.filter(built).length} of {items.length} replies. This looks for the buyer's words, a reaction or a follow-up question, so check it against what you meant. It does not change your listening score.</p>
+      {fix.length === 0 ? <p>Every reply built on the buyer's last point and stayed short. Keep doing that.</p> : (
+        <ul>
+          {fix.map((r, i) => (
+            <li key={i}>
+              <span><b>Buyer:</b> {r.buyer}</span>
+              <span><b>You:</b> {r.reply}</span>
+              <span className="objections__steps">
+                <span className={`kb-pill ${built(r) ? 'kb-pill--good' : 'kb-pill--neutral'}`}>{r.picked.length ? `✓ Picked up: ${r.picked.slice(0, 3).join(', ')}` : r.responded ? '✓ Responded to their point' : 'Picked up their point: no'}</span>
+                {r.long && <span className="kb-pill kb-pill--neutral">Long: {r.words} words</span>}
+              </span>
+              {!built(r) && <span className="muted small">Next time, repeat a few of their words before you move on ("You said...").</span>}
+              {r.long && <span className="muted small">Make one point, then stop and ask a question.</span>}
             </li>
           ))}
         </ul>
