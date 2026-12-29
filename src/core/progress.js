@@ -20,7 +20,11 @@ export function progressSummary(history, window = 3) {
   const trend = w ? Math.round(avg(overall.slice(-w)) - avg(overall.slice(0, w))) : null
   const dims = RUBRIC.map((d) => {
     const xs = calls.map((c) => num(c.score.scores?.[d.id])).filter((x) => x != null)
-    return { id: d.id, label: d.label, avg: round1(avg(xs)) }
+    // Same comparison as the overall trend: the first few scored calls against the latest few.
+    const k = Math.min(window, Math.floor(xs.length / 2))
+    const first = k ? round1(avg(xs.slice(0, k))) : null
+    const latest = k ? round1(avg(xs.slice(-k))) : null
+    return { id: d.id, label: d.label, avg: round1(avg(xs)), first, latest, change: k ? round1(latest - first) : null, compared: k }
   }).filter((d) => d.avg != null)
   const weakest = dims.length ? dims.reduce((a, b) => (b.avg < a.avg ? b : a)) : null
   return {

@@ -178,6 +178,7 @@ function Progress({ history, allCalls, onStart }) {
         </svg>
       )}
       <WeeklyGoal history={allCalls} />
+      <BySkill dims={p.dims} />
       <ByBuyer history={history} />
       <p className="muted small">{trendText}.{p.weakest && <> Focus next on <b>{p.weakest.label}</b> (average {p.weakest.avg}/5).</>}</p>
       {drill && drillBuyer && (
@@ -189,6 +190,37 @@ function Progress({ history, allCalls, onStart }) {
           </button>
         </div>
       )}
+    </div>
+  )
+}
+
+// How each rubric skill has moved: first scored calls against the latest ones.
+function BySkill({ dims }) {
+  const rows = dims.filter((d) => d.change != null)
+  if (!rows.length) return null
+  const n = Math.max(...rows.map((d) => d.compared))
+  const span = n === 1 ? 'first call with your latest call' : `first ${n} calls with your latest ${n}`
+  const move = (c) => (c === 0 ? 'No change' : `${c > 0 ? '▲ +' : '▼ −'}${Math.abs(c)}`)
+  return (
+    <div className="pp-buyers">
+      <h3 id="pp-skills-title" className="pp-buyers__title">By skill</h3>
+      <div className="kb-table-wrap">
+        <table className="kb-table" aria-labelledby="pp-skills-title">
+          <thead><tr><th>Skill</th><th className="num">First</th><th className="num">Latest</th><th className="num">Change</th><th className="num">Average</th></tr></thead>
+          <tbody>
+            {rows.map((d) => (
+              <tr key={d.id}>
+                <td>{d.label}</td>
+                <td className="num">{d.first}</td>
+                <td className="num"><b>{d.latest}</b></td>
+                <td className={`num ${d.change > 0 ? 'pp-up' : d.change < 0 ? 'pp-down' : ''}`}>{move(d.change)}</td>
+                <td className="num">{d.avg}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted small">Scores out of 5. Compares your {span}.</p>
     </div>
   )
 }

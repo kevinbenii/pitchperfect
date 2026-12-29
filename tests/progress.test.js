@@ -21,6 +21,13 @@ describe('progressSummary', () => {
     expect(p.weakest.id).toBe('discovery')
     expect(p.dims.find((d) => d.id === 'close').avg).toBe(3.8)
   })
+  it('compares the first and latest calls for each skill', () => {
+    const scores = [1, 2, 3, 3, 4, 5, 5]
+    const p = progressSummary(scores.map((v, i) => call(i + 1, 50, { discovery: v, close: 3, ...(i === 6 && { value: 2 }) })))
+    expect(p.dims.find((d) => d.id === 'discovery')).toMatchObject({ first: 2, latest: 4.7, change: 2.7, compared: 3 })
+    expect(p.dims.find((d) => d.id === 'close')).toMatchObject({ first: 3, latest: 3, change: 0 })
+    expect(p.dims.find((d) => d.id === 'value')).toMatchObject({ avg: 2, first: null, latest: null, change: null, compared: 0 })
+  })
   it('has no trend with a single call and clamps bad scores', () => {
     const p = progressSummary([call(1, 150)])
     expect(p.trend).toBeNull()
