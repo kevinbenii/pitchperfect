@@ -3,8 +3,9 @@ import { PERSONAS, getPersona, setCustomPersonas } from '../core/personas.js'
 import { newSession, repTurn } from '../core/session.js'
 import { scoreWithJudge } from '../core/judge.js'
 import { SCRIPTS } from '../../eval/scripts.js'
-import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas, download, deleteCall, clearHistory, markRevealed } from './storage.js'
+import { loadSettings, saveSettings, loadHistory, saveCall, loadCustomPersonas, saveCustomPersonas, download, deleteCall, clearHistory, markRevealed, loadBackup, restoreBackup } from './storage.js'
 import { LIMITS, PERSONA_FILE, personaToFile, personaFromFile } from '../core/customPersona.js'
+import { BACKUP, readBackup, restoreMessage } from '../core/backup.js'
 import Home from './Home.jsx'
 import Call from './Call.jsx'
 import Scorecard from './Scorecard.jsx'
@@ -50,6 +51,21 @@ export default function App() {
     updateCustoms([...customs, persona])
     setImportMsg(`Imported ${persona.name}.`)
   }
+  const [backupMsg, setBackupMsg] = useState('')
+  const saveBackup = () => { download(`pitchperfect-backup-${new Date().toISOString().slice(0, 10)}.json`, loadBackup()); setBackupMsg('Backup saved. Keep the file private: it holds your transcripts.') }
+  const restore = async (file) => {
+    if (!file) return
+    if (file.size > BACKUP.maxBytes) { setBackupMsg('The file is too large to be a PitchPerfect backup.'); return }
+    const { data, error } = readBackup(await file.text())
+    if (error) { setBackupMsg(error); return }
+    try {
+      const r = restoreBackup(data)
+      setCustomPersonas(r.personas)
+      setCustoms(r.personas)
+      setHistory(r.history)
+      setBackupMsg(restoreMessage(r))
+    } catch { setBackupMsg('This browser has no room for that backup. Nothing was changed.') }
+  }
   const deletePersona = (id) => { updateCustoms(customs.filter((x) => x.id !== id)); setBuilder(null) }
 
   useEffect(() => {
@@ -78,7 +94,7 @@ export default function App() {
         </button>
       </KbHeader>
       <main id="main" className="pp-main">
-        {view.name === 'home' && <Home history={history} blindFirst={settings.blindFirst} onDelete={(id) => setHistory(deleteCall(id))} onClearAll={() => setHistory(clearHistory())} customs={customs} onBuild={(persona) => setBuilder({ persona })} onExport={exportPersona} onImport={importPersona} importMsg={importMsg} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
+        {view.name === 'home' && <Home history={history} blindFirst={settings.blindFirst} onDelete={(id) => setHistory(deleteCall(id))} onClearAll={() => setHistory(clearHistory())} customs={customs} onBuild={(persona) => setBuilder({ persona })} onExport={exportPersona} onImport={importPersona} importMsg={importMsg} onBackup={saveBackup} onRestore={restore} backupMsg={backupMsg} onStart={(persona) => setView({ name: 'call', persona })} onOpen={(call) => setView({ name: 'score', call })} onSample={async (id) => setView({ name: 'score', call: await sampleCall(id) })} />}
         {view.name === 'call' && <Call persona={view.persona} settings={settings} onFinish={finish} onCancel={() => setView({ name: 'home' })} />}
         {view.name === 'score' && <Scorecard key={view.call.id} call={view.call} history={history} blindFirst={settings.blindFirst} onReveal={(id) => setHistory(markRevealed(id))} onHome={() => setView({ name: 'home' })} onRetry={() => setView({ name: 'call', persona: getPersona(view.call.personaId) })} />}
       </main>

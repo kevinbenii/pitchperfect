@@ -11,7 +11,7 @@ const STEPS = [
   ['Get scored', 'A 5-part rubric score, talk analytics and the three things to fix next.'],
 ]
 
-export default function Home({ history, blindFirst = false, customs = [], onDelete = () => {}, onClearAll = () => {}, onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg }) {
+export default function Home({ history, blindFirst = false, customs = [], onDelete = () => {}, onClearAll = () => {}, onStart, onOpen, onSample, onBuild, onExport, onImport, importMsg, onBackup, onRestore, backupMsg }) {
   // Deleting asks once, inline (no browser dialogs): confirmId is a call id, or 'all'.
   const [confirmId, setConfirmId] = useState(null)
   const [deleteMsg, setDeleteMsg] = useState('')
@@ -153,6 +153,17 @@ export default function Home({ history, blindFirst = false, customs = [], onDele
           </div>
           </>
         )}
+        <div className="pp-backup" role="group" aria-labelledby="pp-backup-title">
+          <h3 id="pp-backup-title" className="pp-buyers__title">Back up your practice</h3>
+          <div className="pp-import">
+            <button type="button" className="kb-btn kb-btn--sm kb-btn--secondary" disabled={!history.length && !customs.length} onClick={onBackup}>Save a backup file</button>
+            <label className="kb-btn kb-btn--sm kb-btn--secondary">
+              Restore from a backup
+              <input type="file" accept=".json,application/json" className="pp-import__input" onChange={(e) => { onRestore(e.target.files?.[0]); e.target.value = '' }} />
+            </label>
+            <span className="muted small" role="status">{backupMsg || 'Calls, hand scores, your own buyers and your weekly goal, to keep safe or move to another browser. Restoring only adds; it never replaces what is here. Your API key is not included.'}</span>
+          </div>
+        </div>
       </section>
     </div>
   )

@@ -1,5 +1,6 @@
 import { LIMITS, sanitizeStoredPersonas } from '../core/customPersona.js'
 import { parseWeeklyGoal } from '../core/progress.js'
+import { makeBackup, mergeBackup } from '../core/backup.js'
 
 const KEY_SETTINGS = 'pp.settings.v1'
 const KEY_HISTORY = 'pp.history.v1'
@@ -62,6 +63,27 @@ export const loadWeeklyGoal = () => parseWeeklyGoal(read(KEY_GOAL, undefined) ??
 export const saveWeeklyGoal = (n) => write(KEY_GOAL, parseWeeklyGoal(n))
 export const loadHandScores = () => read(KEY_LABELS, [])
 export const saveHandScore = (call) => write(KEY_LABELS, [call, ...loadHandScores().filter((c) => c.id !== call.id)])
+
+const practiceData = () => ({ history: loadHistory(), handScores: loadHandScores(), personas: loadCustomPersonas(), weeklyGoal: read(KEY_GOAL, null) })
+/** Calls, hand scores, custom buyers and the weekly goal. Never the settings or the API key. */
+export const loadBackup = () => makeBackup(practiceData())
+/** Add a backup (already checked by readBackup) to this browser. All of it is saved, or none of it. */
+export function restoreBackup(data) {
+  const next = mergeBackup(practiceData(), data)
+  const keys = [KEY_HISTORY, KEY_LABELS, KEY_PERSONAS, KEY_GOAL]
+  const before = keys.map((k) => localStorage.getItem(k))
+  try {
+    write(KEY_HISTORY, next.history)
+    write(KEY_LABELS, next.handScores)
+    write(KEY_PERSONAS, next.personas)
+    if (next.weeklyGoal != null) write(KEY_GOAL, next.weeklyGoal)
+  } catch (err) { // storage is full: put everything back as it was
+    keys.forEach((k) => localStorage.removeItem(k))
+    keys.forEach((k, i) => { if (before[i] !== null) localStorage.setItem(k, before[i]) })
+    throw err
+  }
+  return next
+}
 
 export function download(name, data) {
   const a = document.createElement('a')

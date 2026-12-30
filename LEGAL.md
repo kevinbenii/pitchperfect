@@ -3,6 +3,7 @@
 ## Privacy (what happens to your voice, text and key)
 PitchPerfect has no server, no accounts, no cookies and no analytics. The author receives nothing.
 - **Call history and hand scores** stay in your browser's local storage. Clear them by clearing site data.
+  A backup file, if you save one, contains your transcripts and scores (not your API key) and stays wherever you put it.
 - **Your API key** is kept in this browser tab only (sessionStorage) unless you tick "Remember the key",
   which stores it in this browser's local storage. It is sent only to the provider you picked.
   The site's Content-Security-Policy blocks requests to any other host.
