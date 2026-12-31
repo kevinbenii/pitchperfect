@@ -10,7 +10,7 @@ const KEY_APIKEY = 'pp.apiKey.v1'
 const KEY_PERSONAS = 'pp.personas.v1'
 const KEY_GOAL = 'pp.weeklyGoal.v1'
 
-export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true, blindFirst: false }
+export const DEFAULT_SETTINGS = { provider: 'offline', apiKey: '', rememberKey: false, model: '', baseUrl: '', stt: 'browser', tts: true, llmJudge: true, blindFirst: false, liveTips: true }
 const read = (k, d, store = localStorage) => { try { return JSON.parse(store.getItem(k)) ?? d } catch { return d } }
 const write = (k, v, store = localStorage) => store.setItem(k, JSON.stringify(v))
 

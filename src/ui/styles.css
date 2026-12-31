@@ -218,3 +218,6 @@ body { margin: 0; background: var(--kb-bg); }
 /* Per-skill change on Home; the arrow and sign carry the meaning, color only supports it */
 .pp-up { color: var(--kb-good); font-weight: 600; }
 .pp-down { color: var(--kb-bad); font-weight: 600; }
+
+/* One coaching tip above the reply box during a call */
+.pp-tip p { margin: 0; padding: 8px var(--kb-s4); font-size: var(--kb-text-sm); background: var(--kb-surface-2); border-top: 1px solid var(--kb-line); }

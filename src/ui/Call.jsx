@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { newSession, repTurn } from '../core/session.js'
 import { scoreWithJudge } from '../core/judge.js'
 import { analyze } from '../core/analytics.js'
+import { liveTip } from '../core/liveTip.js'
 import { transcribe } from '../core/providers.js'
 import { usePushToTalk, speak, stopSpeaking, browserSttSupported } from './speech.js'
 
@@ -49,6 +50,8 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
   }
 
   const a = analyze(session)
+  // No tips while building the blind validation set: those calls should show the rep's own skill.
+  const tip = settings.liveTips && !settings.blindFirst && !busy ? liveTip(session) : null
   const st = session.buyerState
   const offline = settings.provider === 'offline'
 
@@ -79,6 +82,7 @@ export default function Call({ persona, settings, onFinish, onCancel }) {
           <div ref={bottom} />
         </div>
         {error && <div className="kb-callout kb-callout--bad call-error" role="alert">{error}</div>}
+        <div className="pp-tip" role="status">{tip && <p><b>Tip:</b> {tip.text}</p>}</div>
         <div className="controls">
           {sttMode !== 'typing' && (
             <button className={`mic ${ptt.listening ? 'on' : ''}`} disabled={busy || session.ended}

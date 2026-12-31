@@ -20,6 +20,7 @@
 - **Draft a buyer from a description**: describe the buyer in a sentence or two and your own AI provider fills in the builder form for you to review (model output is parsed strictly and length-capped; nothing is saved until you press Save)
 - **Push-to-talk voice calls**: speech-to-text in, spoken buyer replies out; typing always works too
 - **Offline mode with no API key**, or bring your own key for Groq, Gemini, OpenRouter, Ollama, OpenAI or Anthropic
+- **Live tips**: one short suggestion during the call for your next turn (answer the concern, ask an open question, ask for a next step); turn it off in Settings, and it stays off while you score calls yourself first
 - **Weighted rubric scorecard** (discovery, listening, value, objections, close) with the evidence behind every score and the three things to fix next; from your second call with a buyer it also shows what changed since the last one, skill by skill; print it or save it as a PDF (just the scorecard, analytics and transcript) to share with a manager or coach, or copy a short text summary (scores and tips, no transcript) to paste into a message
 - **Question review**: every question you asked on the call, marked open or closed, with a way to reopen each closed one
 - **Listening review**: how many of your replies built on what the buyer had just said, with the ones that changed the subject or ran past 60 words
