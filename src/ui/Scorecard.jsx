@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { RUBRIC, coachingTips, objectionReview, nextStepReview, valueReview, listeningReview } from '../core/rubric.js'
-import { questionReview } from '../core/analytics.js'
+import { questionReview, fillerReview } from '../core/analytics.js'
 import { getPersona } from '../core/personas.js'
 import { download, saveHandScore, loadHandScores } from './storage.js'
 import { scorecardPrintTitle, scorecardSummaryText, changeSinceLast } from '../core/progress.js'
@@ -122,6 +122,8 @@ export default function Scorecard({ call, history, blindFirst = false, onReveal 
       <Objections items={objectionReview(call.turns)} />
 
       <NextSteps items={nextStepReview(call.turns)} />
+
+      <Fillers review={fillerReview(call.turns)} />
 
       <section className="grid2">
         <div className="card transcript">
@@ -335,6 +337,27 @@ function NextSteps({ items }) {
           </ul>
         </>
       )}
+    </section>
+  )
+}
+
+function Fillers({ review }) {
+  if (!review) return null
+  const times = (n) => `${n} ${n === 1 ? 'time' : 'times'}`
+  return (
+    <section className="card questions objections" aria-labelledby="fillers-title">
+      <h3 id="fillers-title">Filler words</h3>
+      <p>You used {review.total} filler {review.total === 1 ? 'word' : 'words'}, or {review.per100.toFixed(1)} per 100 words. {review.per100 > 4 ? 'Aim for under 4 per 100.' : 'That is under the 4 per 100 to aim for.'}</p>
+      <p className="objections__steps">{review.words.map((w) => <span key={w.word} className="kb-pill kb-pill--neutral">"{w.word}" {times(w.count)}</span>)}</p>
+      <p className="muted small">{review.replies.length > 1 ? 'These replies had the most' : 'This reply had them'}. When you feel one coming, pause instead. Fillers are matched by word, so a normal use of "like" or "actually" can be counted too.</p>
+      <ul>
+        {review.replies.map((r, i) => (
+          <li key={i}>
+            <span><b>You:</b> {r.text}</span>
+            <span className="muted small">{r.count} here: {r.words.map((w) => `"${w}"`).join(', ')}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

@@ -37,15 +37,18 @@ const REOPEN = [
 export const reopenHint = (q) => REOPEN.find(([re]) => re.test(mainClause(q)))?.[1] ?? 'Try starting with "What" or "How".'
 
 export const FILLERS = ['um', 'uh', 'umm', 'uhh', 'erm', 'like', 'you know', 'basically', 'actually', 'literally', 'sort of', 'kind of', 'i mean']
-export function fillerCount(text) {
+/** Fillers used in a text, as { word: count }. Words that were not used are left out. */
+export function fillerWords(text) {
   const t = ` ${text.toLowerCase().replace(/[^a-z' ]/g, ' ')} `
-  let n = 0
+  const found = {}
   for (const f of FILLERS) {
     // "like" only counts when it isn't a verb ("I'd like", "would like", "looks like")
     const re = f === 'like' ? /(?<!(i'd|would|you'd|we'd|looks|sounds|feel|feels|i|we|they|you) )\blike\b/g : new RegExp(`\\b${f}\\b`, 'g')
-    n += (t.match(re) ?? []).length
+    const n = (t.match(re) ?? []).length
+    if (n) found[f] = n
   }
-  return n
+  return found
 }
+export const fillerCount = (text) => Object.values(fillerWords(text)).reduce((a, n) => a + n, 0)
 
 export const hasNumber = (s) => /(\$\s?\d|\d+\s?(%|percent|x\b|k\b|weeks?|months?|days?|hours?|minutes?)|\d[\d,.]*\s?(million|thousand)|\bpercent\b)/i.test(s)

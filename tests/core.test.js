@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { PERSONAS, getPersona } from '../src/core/personas.js'
 import { analyze, questionReview } from '../src/core/analytics.js'
-import { questions, isOpenQuestion, fillerCount } from '../src/core/text.js'
+import { questions, isOpenQuestion, fillerCount, fillerWords } from '../src/core/text.js'
+import { fillerReview } from '../src/core/analytics.js'
 import { scoreHeuristic, overallScore, coachingTips, RUBRIC, objectionReview, nextStepReview, valueReview, listeningReview, LONG_TURN_WORDS } from '../src/core/rubric.js'
 import { createBuyerState, offlineReply } from '../src/core/offlineBuyer.js'
 import { chat, resolveConfig } from '../src/core/providers.js'
@@ -290,5 +291,24 @@ describe('listeningReview', () => {
   it('skips openers and buyer turns with nothing to pick up, and copes with no turns', () => {
     expect(listeningReview([buyer('This is Priya, what can I do for you?'), hello, buyer('OK, go ahead.'), rep('We sell software.')])).toEqual([])
     expect(listeningReview(undefined)).toEqual([])
+  })
+})
+
+describe('filler review', () => {
+  const rep = (text) => ({ speaker: 'rep', text })
+  it('names each filler and how often it was used', () => {
+    expect(fillerWords('Um, it is like, you know, like great')).toEqual({ um: 1, like: 2, 'you know': 1 })
+    expect(fillerWords('I would like to show you')).toEqual({})
+  })
+  it('totals the call and lists the worst replies in call order', () => {
+    const r = fillerReview([rep('Um, hello there.'), { speaker: 'buyer', text: 'Um, um, basically hi.' }, rep('Clean reply.'), rep('Um, um, basically yes.'), rep('Actually no.'), rep('Um, actually, maybe.')])
+    expect(r.total).toBe(7)
+    expect(r.words[0]).toEqual({ word: 'um', count: 4 })
+    expect(r.replies.map((x) => x.count)).toEqual([1, 3, 2])
+    expect(r.per100).toBeCloseTo((100 * 7) / 14)
+  })
+  it('is null when there is nothing to show', () => {
+    expect(fillerReview([rep('How do you handle this today?')])).toBeNull()
+    expect(fillerReview(undefined)).toBeNull()
   })
 })

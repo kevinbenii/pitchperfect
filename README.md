@@ -27,6 +27,7 @@
 - **Value review**: the statements where you made your case, showing which used the buyer's own words, which gave a number or proof, and how to strengthen the rest
 - **Objection review**: each objection or concern the buyer raised next to your answer, showing whether you acknowledged it, asked a question back and gave proof
 - **Next-step review**: every time you asked for a next step, the buyer's answer, and whether you named a day or time and got a clear yes
+- **Filler-word review**: which filler words you lean on, how often, and the replies that held the most of them
 - **Talk analytics**: talk share, questions asked, filler words, pace, longest monologue
 - **Progress tracking:** average, best score, trend and your weakest rubric skill across saved calls, with a score sparkline and a three-step drill for that skill (one click starts a call with the buyer who tests it hardest); a per-skill table comparing your first and latest calls; a per-buyer table (calls, average, best, latest, next-step rate); a weekly practice goal with streak; download your call history as a CSV (overall + each rubric skill per call)
 - **Call history and a hand-scoring tool** for building a real validation set, with a blind mode (Settings) that hides the coach's scores until you have rated the call yourself, then shows both side by side; delete one call or all of them (with their hand scores) from this browser at any time
